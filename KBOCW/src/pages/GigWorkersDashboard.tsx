@@ -399,9 +399,6 @@ export function GigWorkersDashboard() {
     )
   }
 
-  const head = base ?? overview
-  const staleSources = (head?.sources ?? []).filter((source) => source.status === "stale")
-
   return (
     <div className="mx-auto min-w-0 max-w-[1440px] space-y-5">
       <p className="sr-only" aria-live="polite">
@@ -426,12 +423,6 @@ export function GigWorkersDashboard() {
               <span className="text-xs text-slate-500">Reporting date {base.reportingDate} · Last refreshed {base.lastRefreshed}</span>
             </div>
           </ScopeBand>
-          {staleSources.length > 0 ? (
-            <p className="rounded-2xl border border-[color:var(--c-border-fed0bb)] bg-[color:var(--c-bg-ffe9e0)] px-4 py-3 text-sm leading-6 text-[color:var(--c-text-8c2f39)]">
-              {staleSources.map((source) => source.name).join(", ")} {staleSources.length === 1 ? "has" : "have"} not been updated within the expected interval, so figures that depend on {staleSources.length === 1 ? "it" : "them"} may be out of date. See the data sources at the end of this page.
-            </p>
-          ) : null}
-
           {overviewBlock(base, baseCharts)}
         </div>
       ) : null}

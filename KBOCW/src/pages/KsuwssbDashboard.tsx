@@ -250,9 +250,6 @@ export function KsuwssbDashboard() {
   )
   const namesOf = useCallback((sourceIds: string[]) => (overview?.sources ?? []).filter((source) => sourceIds.includes(source.id)).map((source) => source.name).join(", "), [overview])
 
-  const head = base ?? overview
-  const staleSources = (head?.sources ?? []).filter((source) => source.status === "stale")
-
   const districtColumns: KsuColumn<KsuDistrictRow>[] = [
     { key: "name", label: "District", sort: (row) => row.name, render: (row) => row.name },
     { key: "registered", label: "Registered workers", align: "right", sort: (row) => row.registered, render: (row) => formatCount(row.registered) },
@@ -532,12 +529,6 @@ export function KsuwssbDashboard() {
               <button type="button" className={linkButton} onClick={() => downloadKsuSummary(overview ?? base)}>Export summary (CSV)</button>
             </p>
           </ScopeBand>
-          {staleSources.length > 0 ? (
-            <p className="rounded-2xl border border-[color:var(--c-border-fed0bb)] bg-[color:var(--c-bg-ffe9e0)] px-4 py-3 text-sm leading-6 text-[color:var(--c-text-8c2f39)]">
-              {staleSources.map((source) => source.name).join(", ")} {staleSources.length === 1 ? "has" : "have"} not been updated within the expected interval, so figures that depend on {staleSources.length === 1 ? "it" : "them"} may be out of date. See the data sources at the end of this page.
-            </p>
-          ) : null}
-
           {overviewBlock(base, baseCharts)}
         </div>
       ) : null}
