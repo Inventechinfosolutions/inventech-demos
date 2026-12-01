@@ -14,11 +14,11 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { LAYOUT } from "@/content/facts"
 import { PhotoFrame, ScreenShell } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const ZONE_ICONS: CessIcon[] = [Scales, Cube, GearSix, Stack, Warning, BatteryCharging, Truck, UsersThree]
 const ease = [0.22, 1, 0.36, 1] as const
-const asset = (path: string) => `${path}?v=1`
 
 /** Beats: 0 map → 1 area legend → 2 facility zones */
 export function FacilityLayout({ step }: { step: number }) {

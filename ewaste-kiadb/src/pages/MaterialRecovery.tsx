@@ -11,12 +11,12 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { RECOVERY } from "@/content/facts"
 import { FlowArrow, ScreenShell } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const OUTCOME_ICONS: CessIcon[] = [Stack, Leaf, ChartLineUp, Recycle, HandHeart]
 const RESIDUAL_ICONS: CessIcon[] = [Warning, Trash]
 const ease = [0.22, 1, 0.36, 1] as const
-const asset = (path: string) => `${path}?v=1`
 
 /** Beats: 0 materials → 1 flow+residuals → 2 outcomes */
 export function MaterialRecovery({ step }: { step: number }) {

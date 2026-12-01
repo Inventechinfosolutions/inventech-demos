@@ -2,6 +2,7 @@ import { motion } from "motion/react"
 import { ArrowLeft, MapPin } from "@/lib/icons"
 import { Floaty } from "@/components/graphics"
 import { BRAND, PROJECT } from "@/content/facts"
+import { asset } from "@/lib/asset"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -12,13 +13,13 @@ export function ThankYou({ onBack }: { onBack?: () => void }) {
       <div className="pointer-events-none absolute -top-16 -right-10 size-[320px] rounded-full bg-mint/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 -left-16 size-[360px] rounded-full bg-leaf/20 blur-3xl" />
       <img
-        src="/ref/decor-leaves.png?v=1"
+        src={asset("/ref/decor-leaves.png")}
         alt=""
         aria-hidden
         className="pointer-events-none absolute right-0 bottom-0 w-[220px] opacity-30 select-none"
       />
       <img
-        src="/ref/decor-skyline.png?v=1"
+        src={asset("/ref/decor-skyline.png")}
         alt=""
         aria-hidden
         className="pointer-events-none absolute bottom-6 left-[8%] h-[90px] w-auto object-contain opacity-25 select-none"
@@ -44,7 +45,7 @@ export function ThankYou({ onBack }: { onBack?: () => void }) {
             className="mb-8 flex flex-col items-start gap-3"
           >
             <img
-              src="/ref/inventech-logo-light.png?v=5"
+              src={asset("/ref/inventech-logo-light.png", 5)}
               alt={`${BRAND.name} logo`}
               className="h-28 w-auto max-w-full object-contain object-left drop-shadow-[0_0_18px_rgba(14,165,233,0.45)]"
             />
@@ -100,7 +101,7 @@ export function ThankYou({ onBack }: { onBack?: () => void }) {
           />
           <Floaty amp={8} duration={5}>
             <img
-              src="/ref/earth-logo.png?v=1"
+              src={asset("/ref/earth-logo.png")}
               alt=""
               className="relative z-10 h-[280px] w-auto object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.45)]"
             />

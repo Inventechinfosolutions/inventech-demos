@@ -11,11 +11,11 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { PROCESS } from "@/content/facts"
 import { FlowArrow, ScreenShell } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const FLOW_ICONS: CessIcon[] = [Truck, Scales, Stack, Wrench, GearSix, Recycle, Truck]
 const ease = [0.22, 1, 0.36, 1] as const
-const asset = (path: string) => `${path}?v=3`
 
 /** Beats: 0 stages → 1 flow → 2 outcomes */
 export function RecyclingProcess({ step }: { step: number }) {

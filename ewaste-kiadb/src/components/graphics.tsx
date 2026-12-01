@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { motion } from "motion/react"
 import { CaretRight } from "@/lib/icons"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 /** Sliding/pulsing flow arrow between process steps */
@@ -152,7 +153,7 @@ export function LeafDecor({
 
   return (
     <motion.img
-      src="/ref/decor-leaves.png?v=1"
+      src={asset("/ref/decor-leaves.png")}
       alt=""
       aria-hidden
       className={cn(
@@ -169,7 +170,7 @@ export function LeafDecor({
 export function SkylineDecor({ className }: { className?: string }) {
   return (
     <img
-      src="/ref/decor-skyline.png?v=1"
+      src={asset("/ref/decor-skyline.png")}
       alt=""
       aria-hidden
       className={cn(

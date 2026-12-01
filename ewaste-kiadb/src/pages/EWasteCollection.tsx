@@ -14,11 +14,11 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { COLLECTION } from "@/content/facts"
 import { FlowChip, ScreenShell } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const OUTCOME_ICONS: CessIcon[] = [Recycle, Stack, ShieldCheck, Leaf, ArrowsClockwise]
 const ease = [0.22, 1, 0.36, 1] as const
-const asset = (path: string) => `${path}?v=4`
 
 /** Beats: 0 sources+categories → 1 process → 2 outcomes */
 export function EWasteCollection({ step }: { step: number }) {

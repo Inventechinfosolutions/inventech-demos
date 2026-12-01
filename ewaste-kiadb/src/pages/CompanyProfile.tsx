@@ -19,6 +19,7 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { COMPANY } from "@/content/facts"
 import { FlowArrow, PhotoFrame, ScreenShell } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const FOCUS_ICONS: CessIcon[] = [Truck, Cube, Wrench, Recycle, Laptop]
@@ -83,7 +84,7 @@ export function CompanyProfile({ step }: { step: number }) {
             <CardTitle title={COMPANY.aboutTitle} bar />
             <div className="grid min-h-0 flex-1 grid-cols-[1.15fr_1fr] gap-3.5">
               <PhotoFrame
-                src="/ref/company-building.jpg?v=2"
+                src={asset("/ref/company-building.jpg", 2)}
                 alt="Inventech facility"
                 className="min-h-0 rounded-xl"
                 imgClassName="object-center"
@@ -200,7 +201,7 @@ export function CompanyProfile({ step }: { step: number }) {
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease }}>
               <Card className="grid grid-cols-[9.5rem_1fr] overflow-hidden shadow-[0_8px_22px_rgba(10,61,46,0.1)]">
                 <div className="relative min-h-[108px] overflow-hidden">
-                  <img src="/ref/company-earth-hands.jpg?v=2" alt="E-waste to resources" className="h-full w-full object-cover object-center" />
+                  <img src={asset("/ref/company-earth-hands.jpg", 2)} alt="E-waste to resources" className="h-full w-full object-cover object-center" />
                   <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent to-forest/20" />
                 </div>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-2 bg-forest px-4 py-3 text-white">

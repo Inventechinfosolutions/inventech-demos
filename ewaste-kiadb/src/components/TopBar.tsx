@@ -1,5 +1,6 @@
 import { MapPin } from "@/lib/icons"
 import { PROJECT } from "@/content/facts"
+import { asset } from "@/lib/asset"
 
 export function TopBar() {
   return (
@@ -12,7 +13,7 @@ export function TopBar() {
       </div>
 
       <img
-        src="/ref/header-decor.png?v=2"
+        src={asset("/ref/header-decor.png", 2)}
         alt=""
         className="pointer-events-none absolute top-1/2 right-1 h-11 w-auto -translate-y-1/2 object-contain"
       />

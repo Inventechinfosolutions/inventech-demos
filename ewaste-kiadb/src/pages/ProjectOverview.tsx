@@ -19,6 +19,7 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { ACTIVITIES, PROJECT, STATS } from "@/content/facts"
 import { FlowArrow, Floaty, PhotoFrame, PulseRing, ScreenShell } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const STAT_STYLE: Record<string, { bg: string; icon: string; Icon: CessIcon }> = {
@@ -97,7 +98,7 @@ export function ProjectOverview({ step }: { step: number }) {
             style={{ clipPath: "polygon(8% 0, 100% 0, 100% 100%, 0 100%)" }}
           >
             <motion.img
-              src="/ref/hero-facility.jpg?v=2"
+              src={asset("/ref/hero-facility.jpg", 2)}
               alt="E-waste recycling facility"
               className="h-full w-full object-cover object-[center_35%]"
               animate={{ scale: [1.02, 1.08, 1.02] }}
@@ -157,7 +158,7 @@ export function ProjectOverview({ step }: { step: number }) {
             <div className="grid min-h-0 flex-1 grid-cols-[48%_1fr]">
               <div className="relative min-h-0 overflow-hidden border-r border-line p-3">
                 <PhotoFrame
-                  src="/ref/location-map.jpg?v=2"
+                  src={asset("/ref/location-map.jpg", 2)}
                   alt="Koorgally Industrial Area site"
                   className="h-full min-h-[160px] rounded-xl"
                   imgClassName="object-center"

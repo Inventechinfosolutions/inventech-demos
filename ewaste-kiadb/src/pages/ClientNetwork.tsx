@@ -20,13 +20,13 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { CLIENTS } from "@/content/facts"
 import { FlowArrow, ScreenShell } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const CATEGORY_ICONS: CessIcon[] = [Monitor, Factory, Buildings, Briefcase, GraduationCap, Storefront]
 const FLOW_ICONS: CessIcon[] = [Desktop, Truck, Scales, Factory]
 const VALUE_ICONS: CessIcon[] = [Leaf, Recycle, ShieldCheck, HandHeart]
 const ease = [0.22, 1, 0.36, 1] as const
-const ASSET = (path: string) => `${path}?v=2`
 
 /** Beats: 0 categories → 1 supply flow → 2 engagement → 3 value */
 export function ClientNetwork({ step }: { step: number }) {
@@ -61,7 +61,7 @@ export function ClientNetwork({ step }: { step: number }) {
               className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[#c6e3b4]/80 bg-card shadow-[0_8px_20px_rgba(10,61,46,0.08)]"
             >
               <div className={cn("relative overflow-hidden bg-canvas", step === 0 ? "min-h-0 flex-[1.35]" : "h-[110px] shrink-0")}>
-                <img src={ASSET(cat.image)} alt="" className="h-full w-full scale-[1.03] object-cover" />
+                <img src={asset(cat.image)} alt="" className="h-full w-full scale-[1.03] object-cover" />
                 <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-forest/35 via-transparent to-white/5" />
                 <span className="absolute bottom-2.5 left-1/2 inline-flex size-9 -translate-x-1/2 items-center justify-center rounded-full bg-forest text-mint shadow-lg ring-2 ring-white/80">
                   <Icon weight="bold" className="size-4" />
@@ -103,7 +103,7 @@ export function ClientNetwork({ step }: { step: number }) {
                     >
                       <span className="inline-flex size-14 items-center justify-center overflow-hidden rounded-full bg-white text-forest shadow-sm ring-1 ring-[#c6e3b4]">
                         {item.id === "facility" ? (
-                          <img src={ASSET("/ref/client-facility.jpg")} alt="" className="h-full w-full object-cover" />
+                          <img src={asset("/ref/client-facility.jpg")} alt="" className="h-full w-full object-cover" />
                         ) : (
                           <Icon weight="duotone" className="size-7" />
                         )}
@@ -162,7 +162,7 @@ export function ClientNetwork({ step }: { step: number }) {
           className="grid shrink-0 grid-cols-[11rem_1fr] overflow-hidden rounded-2xl border border-line shadow-[0_8px_20px_rgba(10,61,46,0.08)]"
         >
           <div className="relative min-h-[108px] overflow-hidden bg-forest">
-            <img src={ASSET("/ref/client-recycle-key.jpg")} alt="" className="h-full w-full object-cover" />
+            <img src={asset("/ref/client-recycle-key.jpg")} alt="" className="h-full w-full object-cover" />
             <p className="absolute top-2.5 left-2.5 rounded-md bg-forest/85 px-2 py-1 text-[10px] font-bold tracking-wide text-mint uppercase">
               Value to Clients
             </p>

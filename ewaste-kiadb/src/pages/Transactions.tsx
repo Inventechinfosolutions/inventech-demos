@@ -17,12 +17,12 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { TRANSACTIONS } from "@/content/facts"
 import { FlowArrow, ScreenShell } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const DETAIL_ICONS: CessIcon[] = [Tag, CalendarBlank, Scales, Buildings, Truck, ClipboardText]
 const OUTCOME_ICONS: CessIcon[] = [Recycle, Stack, Trash, Leaf]
 const ease = [0.22, 1, 0.36, 1] as const
-const asset = (path: string) => `${path}?v=1`
 
 /** Beats: 0 flow → 1 register → 2 details → 3 outcomes */
 export function Transactions({ step }: { step: number }) {

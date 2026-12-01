@@ -14,6 +14,7 @@ import {
 import type { CessIcon } from "@/lib/icons"
 import { BRAND, NAV, type NavId } from "@/content/facts"
 import { Floaty } from "@/components/graphics"
+import { asset } from "@/lib/asset"
 import { cn } from "@/lib/utils"
 
 const ICONS: Record<NavId, CessIcon> = {
@@ -43,7 +44,7 @@ export function Sidebar({
 
       <div className="relative flex flex-col gap-1 px-3.5 pt-4 pb-3">
         <img
-          src="/ref/inventech-logo-light.png?v=5"
+          src={asset("/ref/inventech-logo-light.png", 5)}
           alt={`${BRAND.name} logo`}
           className="h-9 w-auto max-w-full object-contain object-left drop-shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
         />
@@ -75,7 +76,7 @@ export function Sidebar({
         <div className="flex flex-col items-center gap-1">
           <Floaty amp={4} duration={4.5}>
             <img
-              src="/ref/earth-logo.png?v=1"
+              src={asset("/ref/earth-logo.png")}
               alt=""
               className="h-[84px] w-auto object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.35)]"
             />
