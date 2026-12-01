@@ -59,7 +59,7 @@ export function Transactions({ step }: { step: number }) {
               >
                 <div className={cn("relative overflow-hidden bg-canvas", step === 0 ? "min-h-0 flex-1" : "h-[72px] shrink-0")}>
                   <img src={asset(item.image)} alt="" className="h-full w-full object-cover" />
-                  {item.badge ? (
+                  {"badge" in item && item.badge ? (
                     <span className="absolute top-1.5 right-1.5 rounded-md bg-forest px-1.5 py-0.5 text-[9px] font-bold text-mint shadow">
                       {item.badge}
                     </span>
