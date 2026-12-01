@@ -96,7 +96,8 @@
     </main>
 
     <script>
-      const DEMOS = [
+      // Catalog is written by scripts/build.mjs from scripts/demos.config.mjs (enabled demos only).
+      const FALLBACK_DEMOS = [
         {
           client: "Government of Karnataka",
           title: "Integrated Monitoring Portal",
@@ -112,60 +113,11 @@
           image: "previews/labour-cess.jpg",
         },
         {
-          client: "Global Connect",
-          title: "Global Connect",
-          summary: "Multi-page portal demo for investors, talent and partners, with themes and page transitions.",
-          href: "global-connect/",
-          image: "previews/global-connect.jpg",
-        },
-        {
-          client: "Karnataka Silk Industries Corporation",
-          title: "KSIC · Design Gallery",
-          summary: "Eight home page concepts for Mysore Silk, with simple and pleasant animation.",
-          href: "ksic/",
-          image: "previews/ksic.jpg",
-        },
-        {
-          client: "Bangalore Development Authority",
-          title: "BDA · Main Web App",
-          summary: "Nine interactive home page designs for BDA, from photo and illustrated to showcase, modern, geometric, orbit, a citizen portal with a new sitemap, a citizen services portal and a watercolour portal, with live content from bdakarnataka.in: services, e-auction, layouts, announcements and news, in English and Kannada.",
-          href: "bda/",
-          image: "previews/bda.jpg",
-        },
-        {
-          client: "Rajiv Gandhi University of Health Sciences",
-          title: "RGUHS FMS · Finance Management System",
-          summary: "Finance management for bills, receipts, budgets, payments and bank reconciliation, with a dashboard for each role.",
-          href: "fms/",
-          image: "previews/fms.jpg",
-        },
-        {
-          client: "Renewable energy · Solar and wind",
-          title: "Solar PMIS · Project Management",
-          summary: "Approvals portal for solar and wind projects, from developer applications to officer review, approval and milestones, with dashboards for each role.",
-          href: "solar/",
-          image: "previews/solar.jpg",
-        },
-        {
-          client: "Government guest houses",
-          title: "Guest House Booking",
-          summary: "Book guest house rooms by city, building and floor, with payment, digital room access and an admin console.",
-          href: "guest-house/",
-          image: "previews/guest-house.jpg",
-        },
-        {
-          client: "Government of Karnataka · KPID Competent Authority",
-          title: "CSMS · Claim Settlement Management System",
-          summary: "Executive dashboard for settling investor claims, with victims, eligibility, payments, settlement and audit reports and a Karnataka district map.",
-          href: "ocss/",
-          image: "previews/ocss.jpg",
-        },
-        {
-          client: "Pension departments",
-          title: "PensionFlow AI · Pension Recovery Management",
-          summary: "Pensioner records, life verification, documents and recovery of excess pension in instalments, with a dashboard for each role.",
-          href: "pension/",
-          image: "previews/pension.jpg",
+          client: "Inventech · KIADB land allotment",
+          title: "E-Waste Facility · KIADB Proposal Deck",
+          summary: "Visual-first presenter deck for the e-waste dismantling and recycling facility proposal — capacity, process, land, cost and finance from the project report.",
+          href: "ewaste-kiadb/",
+          image: "previews/ewaste-kiadb.jpg",
         },
         {
           client: "Government of Karnataka · DIPR",
@@ -174,27 +126,22 @@
           href: "dpir/",
           image: "previews/dpir.jpg",
         },
-        {
-          client: "Inventech · KIADB land allotment",
-          title: "E-Waste Facility · KIADB Proposal Deck",
-          summary: "Visual-first presenter deck for the e-waste dismantling and recycling facility proposal — capacity, process, land, cost and finance from the project report.",
-          href: "ewaste-kiadb/",
-          image: "previews/ewaste-kiadb.jpg",
-        },
       ];
 
       const PAGE_SIZE = 6;
-      const pages = Math.ceil(DEMOS.length / PAGE_SIZE);
       const grid = document.getElementById("demos");
       const pager = document.getElementById("pager");
+      let DEMOS = FALLBACK_DEMOS;
 
-      const pageFromHash = () => {
+      const pageFromHash = (pages) => {
         const n = Number(location.hash.match(/^#page-(\d+)$/)?.[1] || 1);
-        return Math.min(Math.max(n, 1), pages);
+        return Math.min(Math.max(n, 1), Math.max(pages, 1));
       };
 
       function render(page, scroll) {
-        const start = (page - 1) * PAGE_SIZE;
+        const pages = Math.max(1, Math.ceil(DEMOS.length / PAGE_SIZE));
+        const safePage = Math.min(page, pages);
+        const start = (safePage - 1) * PAGE_SIZE;
         grid.innerHTML = DEMOS.slice(start, start + PAGE_SIZE).map(
           (d, i) => `
             <a class="demo rv" style="--i: ${scroll ? i : i + 3}" href="${d.href}">
@@ -208,20 +155,39 @@
             </a>`,
         ).join("");
 
-        if (pages < 2) return (pager.innerHTML = "");
+        if (pages < 2) {
+          pager.innerHTML = `<span class="count">${DEMOS.length} demo${DEMOS.length === 1 ? "" : "s"}</span>`;
+          if (scroll) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
         const btn = (label, target, attrs = "") =>
           `<a href="#page-${target}" ${attrs}>${label}</a>`;
         pager.innerHTML =
-          (page > 1 ? btn("← Previous", page - 1, 'class="step"') : `<span class="step off">← Previous</span>`) +
-          Array.from({ length: pages }, (_, i) => btn(i + 1, i + 1, i + 1 === page ? 'class="num on" aria-current="page"' : 'class="num"')).join("") +
-          (page < pages ? btn("Next →", page + 1, 'class="step"') : `<span class="step off">Next →</span>`) +
+          (safePage > 1 ? btn("← Previous", safePage - 1, 'class="step"') : `<span class="step off">← Previous</span>`) +
+          Array.from({ length: pages }, (_, i) => btn(i + 1, i + 1, i + 1 === safePage ? 'class="num on" aria-current="page"' : 'class="num"')).join("") +
+          (safePage < pages ? btn("Next →", safePage + 1, 'class="step"') : `<span class="step off">Next →</span>`) +
           `<span class="count">${start + 1}–${Math.min(start + PAGE_SIZE, DEMOS.length)} of ${DEMOS.length} demos</span>`;
 
         if (scroll) grid.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      render(pageFromHash(), false);
-      addEventListener("hashchange", () => render(pageFromHash(), true));
+      async function boot() {
+        try {
+          const res = await fetch("demos.json", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length) DEMOS = data;
+          }
+        } catch {
+          /* use FALLBACK_DEMOS when opened without a build */
+        }
+        render(pageFromHash(Math.ceil(DEMOS.length / PAGE_SIZE)), false);
+        addEventListener("hashchange", () =>
+          render(pageFromHash(Math.ceil(DEMOS.length / PAGE_SIZE)), true),
+        );
+      }
+
+      boot();
     </script>
   </body>
 </html>

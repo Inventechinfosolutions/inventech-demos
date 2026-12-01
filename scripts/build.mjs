@@ -1,24 +1,46 @@
-import { execSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
-
-const VITE_APPS = ["labour-cess", "global-connect", "bda", "fms", "solar", "guest-house", "ocss", "pension", "dpir", "KBOCW", "ewaste-kiadb"];
-const STATIC_SITES = { KSIC: "ksic" };
+import { execSync } from "node:child_process"
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
+import { DEMOS, resolveDemos } from "./demos.config.mjs"
 
 const run = (cmd, cwd, env = {}) =>
-  execSync(cmd, { cwd, stdio: "inherit", env: { ...process.env, ...env } });
+  execSync(cmd, { cwd, stdio: "inherit", env: { ...process.env, ...env } })
 
-rmSync("dist", { recursive: true, force: true });
-mkdirSync("dist");
-cpSync("home", "dist", { recursive: true });
+const selected = resolveDemos()
+const skipped = DEMOS.filter((d) => !selected.some((s) => s.id === d.id))
 
-for (const app of VITE_APPS) {
-  if (!existsSync(`${app}/node_modules`)) run("npm ci", app);
-  run("npm run build", app, { DEMO_BASE: `/${app}/` });
-  cpSync(`${app}/dist`, `dist/${app}`, { recursive: true });
+console.log(`Building ${selected.length} demo(s): ${selected.map((d) => d.id).join(", ") || "(none)"}`)
+if (skipped.length) {
+  console.log(`Skipping ${skipped.length} disabled demo(s): ${skipped.map((d) => d.id).join(", ")}`)
+  console.log("Tip: set enabled:true in scripts/demos.config.mjs, or DEMOS_ENABLED=all / DEMOS_ENABLED=id1,id2")
 }
 
-for (const [folder, path] of Object.entries(STATIC_SITES)) {
-  cpSync(folder, `dist/${path}`, { recursive: true });
+rmSync("dist", { recursive: true, force: true })
+mkdirSync("dist")
+cpSync("home", "dist", { recursive: true })
+
+writeFileSync(
+  "dist/demos.json",
+  JSON.stringify(
+    selected.map((d) => ({
+      client: d.client,
+      title: d.title,
+      summary: d.summary,
+      href: `${d.distPath}/`,
+      image: d.image,
+    })),
+    null,
+    2,
+  ),
+)
+
+for (const app of selected.filter((d) => d.kind === "vite")) {
+  if (!existsSync(`${app.folder}/node_modules`)) run("npm ci", app.folder)
+  run("npm run build", app.folder, { DEMO_BASE: `/${app.distPath}/` })
+  cpSync(`${app.folder}/dist`, `dist/${app.distPath}`, { recursive: true })
 }
 
-console.log("\nBuilt all demos into dist/");
+for (const site of selected.filter((d) => d.kind === "static")) {
+  cpSync(site.folder, `dist/${site.distPath}`, { recursive: true })
+}
+
+console.log(`\nBuilt ${selected.length} demo(s) into dist/`)

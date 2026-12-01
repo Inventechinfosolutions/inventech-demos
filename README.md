@@ -24,13 +24,30 @@ cd labour-cess && npm install && npm run dev
 
 KSIC needs no build. Open `KSIC/index.html` in a browser.
 
-## Build and deploy everything
+## Build and deploy
 
 ```bash
-npm run build     # builds every demo into dist/
+npm run build     # builds enabled demos into dist/
 npm run preview   # serves dist/ locally with Cloudflare's runtime
 npm run deploy    # builds and deploys to Cloudflare
 ```
+
+### Faster Cloudflare builds (enable / disable demos)
+
+Every Vite app in the monorepo used to build on every deploy (~4–7+ minutes).  
+Toggle demos in [`scripts/demos.config.mjs`](scripts/demos.config.mjs):
+
+- set `enabled: false` on unused / temp projects → they are **not** built and are hidden from the home page
+- set `enabled: true` when you need that demo live again
+
+CI overrides (optional Cloudflare env var `DEMOS_ENABLED`):
+
+```bash
+DEMOS_ENABLED=all                    # force every demo
+DEMOS_ENABLED=ewaste-kiadb,KBOCW     # only these ids
+```
+
+Default right now builds only: **KBOCW**, **labour-cess**, **ewaste-kiadb**, **dpir**.
 
 ## Access
 
@@ -46,7 +63,7 @@ Set three secrets on the Worker (Cloudflare dashboard → Worker → Settings �
 ## Add a new demo
 
 1. Add the demo in its own folder.
-2. Register it in `scripts/build.mjs`. Vite apps go in `VITE_APPS` and static sites go in `STATIC_SITES`.
+2. Register it in [`scripts/demos.config.mjs`](scripts/demos.config.mjs) (`kind: "vite"` or `"static"`, plus home-card fields). Set `enabled: true` when it should ship.
 3. Vite apps must set `base: process.env.DEMO_BASE ?? "/"` (or `"./"` for hash-routed apps) and load public files through `import.meta.env.BASE_URL`, not from `/`.
 4. Add it to `DEMOS` in `worker/demos.js` (set `spa: true` if it uses browser routes instead of hash routes).
-5. Add a card to `DEMOS` in `home/index.html`, with a preview image in `home/previews/`.
+5. Add a preview image in `home/previews/`.
