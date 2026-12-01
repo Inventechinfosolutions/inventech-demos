@@ -1,10 +1,6 @@
-# Inventech E-Waste · KIADB Land-Allotment Deck
+# Inventech E-Waste · KIADB Proposal
 
-Visual-first 16:9 HTML presentation for the KIADB land-allotment proposal, built in the same presenter style as `labour-cess` / `dpir`.
-
-**Applicant:** Inventech Info Solutions Private Limited  
-**Source:** `docs/EWaste_Project_Report_Final.pdf` (facts locked in `src/content/facts.ts`)  
-**Design rule:** `docs/content-design-source-locked.md`
+Dashboard-style proposal UI matching the green Inventech reference design, with progressive click reveals on Project Overview.
 
 ## Run
 
@@ -14,10 +10,12 @@ npm install
 npm run dev
 ```
 
-Controls: click / → next beat, ← previous, `O` overview, `F` fullscreen, `?` help.
+## Interaction
 
-## Slides
+- **Project Overview** reveals in 4 clicks: hero → stats → location → key activities
+- Click the main area, or press `→` / Space / Enter; `←` goes back
+- Other sidebar sections are placeholders until detailed content is provided
 
-01 Cover · 02 Glance · 03 Applicant · 04 Context · 05 Sourcing · 06 Ramp-up · 07 Process · 08 Machinery · 09 Material balance · 10 Land · 11 Environment · 12 Manpower · 13 Schedule · 14 Cost · 15 Finance · 16 Summary
+## Source
 
-Assumptions, projections, estimates and “to be verified” items keep visible qualifier chips on slide.
+Reference mock + simplified figures (₹26 Cr, 2 acres, 60 employment, 24 months, 250 KVA, 5,000 LPD, Koorgally Industrial Area, Mysore).
