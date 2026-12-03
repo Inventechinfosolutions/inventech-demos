@@ -148,7 +148,7 @@ export const DEMOS = [
     kind: "vite",
     folder: "pension",
     distPath: "pension",
-    enabled: false,
+    enabled: true,
     client: "Pension departments",
     title: "PensionFlow AI · Pension Recovery Management",
     summary:
