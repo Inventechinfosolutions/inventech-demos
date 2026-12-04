@@ -153,6 +153,7 @@ export { HandHeart } from "@phosphor-icons/react/dist/csr/HandHeart";
 export { Trash } from "@phosphor-icons/react/dist/csr/Trash";
 export { NotePencil } from "@phosphor-icons/react/dist/csr/NotePencil";
 export { BatteryCharging } from "@phosphor-icons/react/dist/csr/BatteryCharging";
+export { Printer } from "@phosphor-icons/react/dist/csr/Printer";
 export { ForkKnife } from "@phosphor-icons/react/dist/csr/ForkKnife";
 export { Truck } from "@phosphor-icons/react/dist/csr/Truck";
 export { Pulse } from "@phosphor-icons/react/dist/csr/Pulse";
