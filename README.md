@@ -5,6 +5,7 @@ All Inventech demo sites live in this repo and deploy together as one Cloudflare
 | Folder | URL path | Type |
 |---|---|---|
 | `labour-cess/` | `/labour-cess/` | Vite + React presenter deck |
+| `kctu/` | `/kctu/` | Vite + React presenter deck (KCTU) |
 | `global-connect/` | `/global-connect/` | Vite + React site |
 | `KSIC/` | `/ksic/` | Static HTML designs |
 | `bda/` | `/bda/` | Vite + React site (English and Kannada) |
@@ -47,7 +48,7 @@ DEMOS_ENABLED=all                    # force every demo
 DEMOS_ENABLED=ewaste-kiadb,KBOCW     # only these ids
 ```
 
-Default right now builds only: **KBOCW**, **labour-cess**, **ewaste-kiadb**, **dpir**.
+Default right now builds only: **KBOCW**, **labour-cess**, **ewaste-kiadb**, **kctu**, **dpir**.
 
 ## Access
 

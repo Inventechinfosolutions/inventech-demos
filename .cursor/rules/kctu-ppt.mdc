@@ -1,0 +1,34 @@
+---
+description: KCTU PPT deck — assets, icons, components first, then reuse
+globs: kctu/**
+alwaysApply: false
+---
+
+# KCTU presenter deck
+
+Build slides from reference images as a **1440×810** presenter deck in `kctu/`.
+
+## Order of work
+
+When the user provides an image to generate a slide:
+
+1. Save the reference image under `kctu/public/ref/`.
+2. Create or crop **image assets** first (`public/ref/…`).
+3. Add any new **icons** to `src/lib/icons.ts` and `src/content/registry.ts`.
+4. Extract **reusable components** into `src/components/` before writing the slide.
+5. Build the slide from those shared pieces. Do not inline one-off copies of existing stamps, frames, chips, headers or arrows.
+6. Compare the finished slide to the reference image and adjust until layout, content, colours, and spacing match.
+7. Update `kctu/KIT.md` and `src/content/registry.ts` with every new reusable asset, icon, component and slide.
+
+## Match the reference
+
+- Recreate the given image exactly: same regions, order, labels, colours, icons, illustrations, and visual hierarchy.
+- Use the 1440×810 stage fully. Fill the available width and height with balanced gaps; keep related items grouped and avoid leftover empty bands or cramped clusters.
+- Align columns, cards, and bars to the reference proportions. Side panels, centre content, and footer bars should occupy the same relative space as in the image.
+- Keep on-slide text readable (about 13px+ at stage size) while preserving the reference wording and line breaks where they fit.
+
+## Reuse
+
+- Load public files through `asset()` from `src/lib/asset.ts`, never raw `/ref/…` URLs.
+- Prefer existing `KctuMark`, `PhotoFrame`, `IconStamp`, `FlowArrow`, `Chip`, `SlideHeader`, `SlideFooter`.
+- Advance with beats only when a slide needs progressive reveal.

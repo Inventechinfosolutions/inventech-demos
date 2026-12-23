@@ -61,4 +61,5 @@ export const DEMOS = [
   { id: "dpir", name: "DPIR", pinVersion: 1 },
   { id: "KBOCW", name: "Integrated Monitoring Portal", pinVersion: 1, spa: true },
   { id: "ewaste-kiadb", name: "E-Waste Facility · KIADB Proposal Deck", pinVersion: 1 },
+  { id: "kctu", name: "KCTU · Presenter Deck", pinVersion: 1 },
 ];

@@ -50,6 +50,18 @@ export const DEMOS = [
     image: "previews/ewaste-kiadb.jpg",
   },
   {
+    id: "kctu",
+    kind: "vite",
+    folder: "kctu",
+    distPath: "kctu",
+    enabled: true,
+    client: "Government of Karnataka · KCTU",
+    title: "KCTU · Presenter Deck",
+    summary:
+      "Visual-first presenter deck for the Karnataka Council for Technological Upgradation — schemes, technology support and MSME programmes.",
+    image: "previews/kctu.jpg",
+  },
+  {
     id: "dpir",
     kind: "vite",
     folder: "dpir",

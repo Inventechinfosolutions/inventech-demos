@@ -1,0 +1,149 @@
+import { useCallback, useEffect, useState } from "react"
+import { AnimatePresence, motion } from "motion/react"
+import { SLIDES, type SlideId } from "@/content/facts"
+import { TitleSlide } from "@/slides/TitleSlide"
+import { AssessmentSlide } from "@/slides/AssessmentSlide"
+import { EcosystemSlide } from "@/slides/EcosystemSlide"
+import { BenefitsSlide } from "@/slides/BenefitsSlide"
+import { CmsSlide } from "@/slides/CmsSlide"
+import { AccessSlide } from "@/slides/AccessSlide"
+import { ProfileSlide } from "@/slides/ProfileSlide"
+import { HubSlide } from "@/slides/HubSlide"
+import { ThanksSlide } from "@/slides/ThanksSlide"
+
+const STAGE_W = 1440
+const STAGE_H = 810
+const ease = [0.22, 1, 0.36, 1] as const
+const capture = new URLSearchParams(window.location.search).has("capture")
+
+function beatsFor(id: SlideId) {
+  return SLIDES.find((item) => item.id === id)?.beats ?? 1
+}
+
+function syncUrl(id: SlideId, beat: number) {
+  const params = new URLSearchParams()
+  params.set("slide", id)
+  if (beatsFor(id) > 1) params.set("beat", String(beat))
+  if (capture) params.set("capture", "1")
+  const next = `?${params.toString()}`
+  if (`${window.location.search}` !== next) {
+    window.history.replaceState(null, "", next)
+  }
+}
+
+function initialSlide(): SlideId {
+  const raw = new URLSearchParams(window.location.search).get("slide") as SlideId | null
+  if (raw && SLIDES.some((item) => item.id === raw)) return raw
+  return "title"
+}
+
+function initialBeat(slide: SlideId) {
+  const total = beatsFor(slide)
+  const raw = new URLSearchParams(window.location.search).get("beat")
+  const n = raw == null ? 0 : Number(raw)
+  return Number.isFinite(n) ? Math.min(Math.max(Math.trunc(n), 0), Math.max(total - 1, 0)) : 0
+}
+
+export default function App() {
+  const [slide, setSlide] = useState<SlideId>(initialSlide)
+  const [beat, setBeat] = useState(() => initialBeat(initialSlide()))
+  const [scale, setScale] = useState(1)
+  const index = SLIDES.findIndex((item) => item.id === slide)
+  const totalBeats = beatsFor(slide)
+
+  const goTo = useCallback((id: SlideId, nextBeat = 0) => {
+    setSlide(id)
+    const max = Math.max(beatsFor(id) - 1, 0)
+    setBeat(Math.min(Math.max(nextBeat, 0), max))
+  }, [])
+
+  const next = useCallback(() => {
+    if (beat < totalBeats - 1) {
+      setBeat(beat + 1)
+      return
+    }
+    if (index < SLIDES.length - 1) goTo(SLIDES[index + 1].id, 0)
+  }, [beat, goTo, index, totalBeats])
+
+  const prev = useCallback(() => {
+    if (beat > 0) {
+      setBeat(beat - 1)
+      return
+    }
+    if (index > 0) {
+      const previous = SLIDES[index - 1]
+      goTo(previous.id, Math.max(previous.beats - 1, 0))
+    }
+  }, [beat, goTo, index])
+
+  useEffect(() => {
+    syncUrl(slide, beat)
+  }, [slide, beat])
+
+  useEffect(() => {
+    const fit = () => setScale(Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H))
+    fit()
+    window.addEventListener("resize", fit)
+    return () => window.removeEventListener("resize", fit)
+  }, [])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
+        e.preventDefault()
+        next()
+      }
+      if (e.key === "ArrowLeft" || e.key === "Backspace") {
+        e.preventDefault()
+        prev()
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [next, prev])
+
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-[#2a1614]">
+      <div
+        className="absolute top-1/2 left-1/2 shrink-0 origin-center overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
+        style={{
+          width: STAGE_W,
+          height: STAGE_H,
+          transform: `translate(-50%, -50%) scale(${scale})`,
+        }}
+        onClick={next}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={slide}
+            className="h-full w-full"
+            initial={capture ? false : { opacity: 0, x: 36 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -28 }}
+            transition={{ duration: capture ? 0 : 0.38, ease }}
+          >
+            {slide === "thanks" ? (
+              <ThanksSlide />
+            ) : slide === "hub" ? (
+              <HubSlide beat={beat} />
+            ) : slide === "profile" ? (
+              <ProfileSlide beat={beat} />
+            ) : slide === "access" ? (
+              <AccessSlide beat={beat} />
+            ) : slide === "cms" ? (
+              <CmsSlide beat={beat} />
+            ) : slide === "benefits" ? (
+              <BenefitsSlide beat={beat} />
+            ) : slide === "ecosystem" ? (
+              <EcosystemSlide beat={beat} />
+            ) : slide === "assessment" ? (
+              <AssessmentSlide beat={beat} />
+            ) : (
+              <TitleSlide beat={beat} />
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  )
+}

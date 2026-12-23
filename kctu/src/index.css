@@ -1,0 +1,52 @@
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-sans/500.css";
+@import "@fontsource/noto-sans/600.css";
+@import "@fontsource/noto-sans/700.css";
+@import "@fontsource/noto-sans/800.css";
+@import "@fontsource/noto-sans-kannada/500.css";
+@import "@fontsource/noto-sans-kannada/700.css";
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Noto Sans", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #0b3a6e;
+  --color-navy-deep: #07284d;
+  --color-navy-mid: #155a9a;
+  --color-gold: #d4a017;
+  --color-gold-soft: #f4e3b0;
+  --color-saffron: #e07a1f;
+  --color-maroon: #8d1d2c;
+  --color-maroon-deep: #6f1522;
+  --color-ink: #10233a;
+  --color-muted: #5b6b7c;
+  --color-line: #d5dee8;
+  --color-canvas: #eef3f8;
+  --color-card: #ffffff;
+  --color-mint: #e8f4ea;
+  --color-cream: #f7f1e6;
+  --color-cream-deep: #efe4d2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #2a1614;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+}
