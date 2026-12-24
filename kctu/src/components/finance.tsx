@@ -10,13 +10,13 @@ import { SectionPill } from "@/components/assessment"
 
 const capture = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("capture")
 
-const PARTNER_LOGOS = [
+export const PARTNER_LOGOS = [
   { id: "sidbi", src: ASSETS.financeLogoSidbi, className: "h-10" },
   { id: "nabard", src: ASSETS.financeLogoNabard, className: "h-12" },
   { id: "ksfc", src: ASSETS.financeLogoKsfc, className: "h-9" },
 ] as const
 
-const BUREAU_LOGOS = [
+export const BUREAU_LOGOS = [
   { id: "cibil", src: ASSETS.financeLogoCibil, className: "h-8" },
   { id: "crif", src: ASSETS.financeLogoCrif, className: "h-6" },
   { id: "equifax", src: ASSETS.financeLogoEquifax, className: "h-6" },

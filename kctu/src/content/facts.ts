@@ -518,6 +518,13 @@ export const HUB = {
   howSub: "(for MSME)",
 } as const
 
+/** The service hub slide split for presenting. Lists reuse the HUB_ data. */
+export const HUB_SPLIT = {
+  first: { titleRight: "Service Hub: Support, Policies and Industry", highlight: "For MSMEs", subtitle: "government support, rules and the industrial ecosystem" },
+  second: { titleRight: "Service Hub: Quality, Learning and Resources", highlight: "For MSMEs", subtitle: "certification, skills and documents to grow the business" },
+  use: { titleRight: "Service Hub: How an MSME Uses It", highlight: "4 steps", subtitle: "from a search to the right agency or service" },
+} as const
+
 export const HUB_SERVICES = [
   {
     id: "support",
@@ -850,6 +857,34 @@ export const FINANCE = {
   products: "Key Financial Products (Illustrative)",
   process: "MSME Loan Application Process",
   points: "Important Points",
+} as const
+
+/** The finance slide split for presenting. Lists reuse the FINANCE_ data. */
+export const FINANCE_SPLIT = {
+  find: { titleRight: "Finance: Find Options and Check Your Credit", highlight: "For MSMEs", subtitle: "to compare finance options and see their credit report" },
+  apply: {
+    titleRight: "Finance: How an MSME Applies for a Loan",
+    highlight: "5 steps",
+    subtitle: "for the MSME to send one loan request to several banks",
+    cards: [
+      { role: "MSME", title: "Log In", note: "Selects\n“Apply for\nNew Loan”" },
+      { role: "MSME", title: "Fill the\nApplication", note: "Loan type, amount,\npurpose, business,\npromoter and\ncollateral details" },
+      { role: "MSME", title: "Upload\nDocuments", note: "PAN, Aadhaar, Udyam,\nbank statements,\nGST returns, project\nreports and others" },
+      { role: "MSME", title: "Choose\nBanks", note: "One or more\nfrom the partner\nbank directory" },
+      { role: "MSME", title: "Submit", note: "Sends the loan\nrequest" },
+    ],
+  },
+  after: {
+    titleRight: "Finance: What Happens After You Apply",
+    highlight: "No re-filing",
+    subtitle: "one submission reaches every bank the MSME chose",
+    cards: [
+      { role: "Portal", title: "Create\nthe PDF", note: "With all details\nand uploaded\ndocuments" },
+      { role: "Portal", title: "Email the\nBanks", note: "Sends it to each\nselected bank" },
+      { role: "Bank", title: "Contact\nthe MSME", note: "For further loan\nprocessing" },
+    ],
+  },
+  banks: "Banks and financial institutions log in to upload their products and services",
 } as const
 
 export const FINANCE_DISCOVER = [
@@ -2533,7 +2568,9 @@ export const DIVIDERS = {
   "topic-cms": { title: "Content Management", line: "Publishing, microsites and content tools" },
   "topic-registration": { title: "Registration and Profile", line: "Sign-up and secure access" },
   "topic-profile": { title: "MSME Business Profile", line: "Details, verification, activation and discovery" },
-  "topic-services": { title: "Services for MSMEs", line: "Central hub, government schemes and finance" },
+  "topic-services": { title: "MSME Central Service Hub", line: "One place for support, policies, learning and resources" },
+  "topic-schemes": { title: "Government Schemes", line: "Publishing, search, eligibility and application" },
+  "topic-finance": { title: "Access to Finance", line: "Finance options, loan requests and partner banks" },
   "topic-linkages": { title: "Business Linkages and Promotion", line: "Service providers, connections, directories, awards and Brand Karnataka" },
   "topic-ramp": { title: "RAMP Programme and Events", line: "Setup, proposals, events and fund tracking" },
   "topic-tools": { title: "Forms, Grievances and DPR", line: "Applications, feedback and project reports" },
@@ -2610,6 +2647,9 @@ export const RELEASE_TAGS = {
   proposal: "Release 2 as per RFP",
   execution: "Release 2 as per RFP",
   tracker: "Release 2 as per RFP",
+  finfind: "Release 2 as per RFP",
+  finapply: "Release 2 as per RFP",
+  finafter: "Release 2 as per RFP",
   dirpairs: "Release 2 as per RFP",
   direxport: "Release 2 as per RFP",
   dirsearch: "Release 2 as per RFP",
@@ -2619,7 +2659,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "bdsp" | "connect" | "directories" | "dirpairs" | "direxport" | "dirsearch" | "dirflow" |  "circular" | "awards" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "connect" | "directories" | "dirpairs" | "direxport" | "dirsearch" | "dirflow" |  "circular" | "awards" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -2644,12 +2684,18 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "profverify", label: "Profile: Verify & Activate", beats: 4 },
   { id: "profmanage", label: "Profile: Manage & Grow", beats: 3 },
   { id: "topic-services", label: "Topic: Services for MSMEs", beats: 1 },
-  { id: "hub", label: "MSME Central Service Hub", beats: 4 },
+  { id: "hubfirst", label: "Hub: Support, Policies, Industry", beats: 4 },
+  { id: "hubsecond", label: "Hub: Quality, Learning, Resources", beats: 4 },
+  { id: "hubuse", label: "Hub: How MSMEs Use It", beats: 5 },
+  { id: "topic-schemes", label: "Topic: Government Schemes", beats: 1 },
   { id: "schemepublish", label: "Schemes: Publishing", beats: 4 },
   { id: "schemesearch", label: "Schemes: Search & Filter", beats: 4 },
   { id: "schemematch", label: "Schemes: Match to Application", beats: 5 },
   { id: "schemelist", label: "Schemes: What MSMEs Find", beats: 3 },
-  { id: "finance", label: "Access to Finance", beats: 5 },
+  { id: "topic-finance", label: "Topic: Access to Finance", beats: 1 },
+  { id: "finfind", label: "Finance: Find Options", beats: 4 },
+  { id: "finapply", label: "Finance: Apply for a Loan", beats: 6 },
+  { id: "finafter", label: "Finance: After You Apply", beats: 5 },
   { id: "topic-linkages", label: "Topic: Business Linkages and Promotion", beats: 1 },
   { id: "bdsp", label: "BDSP Marketplace", beats: 5 },
   { id: "connect", label: "SME Connect", beats: 5 },
@@ -2705,4 +2751,6 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },
+  { id: "hub", label: "Appendix: MSME Central Service Hub", beats: 4 },
+  { id: "finance", label: "Appendix: Access to Finance", beats: 5 },
 ]

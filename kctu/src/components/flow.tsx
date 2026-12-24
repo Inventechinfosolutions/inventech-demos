@@ -1,7 +1,7 @@
 /** Large, low-text flow pieces for presenting. Positions are in the 1672×941 space used by `RefSlide`. */
 import { FinanceReveal } from "@/components/finance"
 import { at } from "@/components/refSlide"
-import { ArrowRight, CheckCircle, ShieldCheck, type KctuIcon } from "@/lib/icons"
+import { ArrowRight, CheckCircle, ShieldCheck, WarningCircle, type KctuIcon } from "@/lib/icons"
 
 const TONES = ["#0a4296", "#4f1d9e", "#15700d", "#d9540a", "#0b6b8f"]
 const LEFT = 60
@@ -10,7 +10,7 @@ const WIDTH = 1552
 type Card = { title: string; note: string; role?: string }
 
 /** One colour per role, so the same actor reads the same on every slide. */
-const ROLE_TONES: Record<string, string> = { MSME: "#15700d", Portal: "#0a4296", "Portal + Udyam": "#0a4296", Agency: "#d9540a", "Agency + KCTU": "#d9540a", "CERT-In auditor": "#0b6b8f", Department: "#4f1d9e", Officials: "#4f1d9e", "KCTU / Dept": "#4f1d9e", Creator: "#0a4296", "Reviewer + Approver": "#4f1d9e", Publisher: "#15700d" }
+const ROLE_TONES: Record<string, string> = { MSME: "#15700d", Portal: "#0a4296", "Portal + Udyam": "#0a4296", Agency: "#d9540a", "Agency + KCTU": "#d9540a", "CERT-In auditor": "#0b6b8f", Department: "#4f1d9e", Officials: "#4f1d9e", "KCTU / Dept": "#4f1d9e", Creator: "#0a4296", "Reviewer + Approver": "#4f1d9e", Publisher: "#15700d", Bank: "#0b6b8f" }
 
 /**
  * One card per click: card `i` shows from beat `i + 1`.
@@ -63,10 +63,12 @@ export function TakeawayRow({ items, y }: { items: readonly string[]; y: number 
   )
 }
 
-export function Banner({ text, y }: { text: string; y: number }) {
+/** `warn` is for limits and disclaimers: orange with a warning sign instead of green. */
+export function Banner({ text, y, warn = false }: { text: string; y: number; warn?: boolean }) {
+  const Icon = warn ? WarningCircle : ShieldCheck
   return (
-    <div className="flex items-center justify-center gap-4 rounded-[20px] bg-[linear-gradient(180deg,#1d7a14,#0d5408)] text-[32px] font-extrabold whitespace-nowrap text-white" style={at(LEFT, y, WIDTH, 92)}>
-      <ShieldCheck size={50} weight="fill" />
+    <div className={`flex items-center justify-center gap-4 rounded-[20px] text-[32px] font-extrabold whitespace-nowrap text-white ${warn ? "bg-[linear-gradient(180deg,#d9540a,#b23f00)]" : "bg-[linear-gradient(180deg,#1d7a14,#0d5408)]"}`} style={at(LEFT, y, WIDTH, 92)}>
+      <Icon size={50} weight="fill" />
       {text}
     </div>
   )

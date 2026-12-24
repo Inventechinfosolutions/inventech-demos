@@ -56,6 +56,8 @@ import { DirectoryExportSlide, DirectoryFlowSlide, DirectoryPairsSlide, Director
 import { BenefitGetsSlide, BenefitVisitSlide, JourneySlide } from "@/slides/BenefitSplitSlides"
 import { CmsContentSlide, CmsFlowSlide, CmsToolsSlide } from "@/slides/CmsSplitSlides"
 import { ProfileCreateSlide, ProfileManageSlide, ProfileVerifySlide } from "@/slides/ProfileSplitSlides"
+import { HubFirstSlide, HubSecondSlide, HubUseSlide } from "@/slides/HubSplitSlides"
+import { FinanceAfterSlide, FinanceApplySlide, FinanceFindSlide } from "@/slides/FinanceSplitSlides"
 import { ThanksSlide } from "@/slides/ThanksSlide"
 
 const STAGE_W = 1440
@@ -206,7 +208,7 @@ export default function App() {
               <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
-            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
               <DividerSlide id={slide} />
             ) : slide === "aiask" ? (
               <AiAskSlide beat={beat} />
@@ -278,6 +280,18 @@ export default function App() {
               <ProfileVerifySlide beat={beat} />
             ) : slide === "profmanage" ? (
               <ProfileManageSlide beat={beat} />
+            ) : slide === "hubfirst" ? (
+              <HubFirstSlide beat={beat} />
+            ) : slide === "hubsecond" ? (
+              <HubSecondSlide beat={beat} />
+            ) : slide === "hubuse" ? (
+              <HubUseSlide beat={beat} />
+            ) : slide === "finfind" ? (
+              <FinanceFindSlide beat={beat} />
+            ) : slide === "finapply" ? (
+              <FinanceApplySlide beat={beat} />
+            ) : slide === "finafter" ? (
+              <FinanceAfterSlide beat={beat} />
             ) : slide === "brand" ? (
               <BrandSlide beat={beat} />
             ) : slide === "awards" ? (

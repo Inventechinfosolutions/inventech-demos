@@ -58,7 +58,7 @@ export function JourneySlide({ beat }: { beat: number }) {
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
       <FlowCards cards={t.cards} icons={[IdentificationCard, NotePencil, MagnifyingGlass, ArrowSquareOut, Bell, GraduationCap]} beat={beat} y={255} h={450} gap={44} noteSize={20} />
       <FinanceReveal show={beat >= 7}>
-        <Banner text={t.banner} y={760} />
+        <Banner warn text={t.banner} y={760} />
       </FinanceReveal>
     </RefSlide>
   )

@@ -16,7 +16,7 @@ export function AiExpectSlide({ beat }: { beat: number }) {
         ))}
       </FinanceReveal>
       <FinanceReveal show={beat >= 2}>
-        <Banner text={AI_EXPECT.banner} y={620} />
+        <Banner warn text={AI_EXPECT.banner} y={620} />
       </FinanceReveal>
       <FinanceReveal show={beat >= 3}>
         <div className="flex items-center justify-center gap-4 rounded-[20px] bg-[#f4ecfd] text-[28px] font-extrabold text-[#4f1d9e]" style={at(60, 726, 1552, 76)}>

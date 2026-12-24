@@ -686,6 +686,12 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `profcreate` | 3 — business profile split, log in and details | `src/slides/ProfileSplitSlides.tsx` |
 | `profverify` | 4 — business profile split, checks and activation | `src/slides/ProfileSplitSlides.tsx` |
 | `profmanage` | 3 — business profile split, features and outcomes | `src/slides/ProfileSplitSlides.tsx` |
+| `hubfirst` | 4 — service hub split, support, policies, industry | `src/slides/HubSplitSlides.tsx` |
+| `hubsecond` | 4 — service hub split, quality, learning, resources | `src/slides/HubSplitSlides.tsx` |
+| `hubuse` | 5 — service hub split, how an MSME uses it | `src/slides/HubSplitSlides.tsx` |
+| `finfind` | 4 — finance split, options and credit score | `src/slides/FinanceSplitSlides.tsx` |
+| `finapply` | 6 — finance split, loan application | `src/slides/FinanceSplitSlides.tsx` |
+| `finafter` | 5 — finance split, after submission | `src/slides/FinanceSplitSlides.tsx` |
 | `products` | 9 — title, one product step per click, note, takeaways | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |

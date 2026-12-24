@@ -70,7 +70,7 @@ export function SchemeMatchSlide({ beat }: { beat: number }) {
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
       <ListCards cards={cards} icons={[MagnifyingGlass, Bell, ArrowSquareOut]} beat={beat} y={236} h={520} />
       <FinanceReveal show={beat >= 4}>
-        <Banner text={LIMIT.text.replace(/\.$/, "")} y={772} />
+        <Banner warn text={LIMIT.text.replace(/\.$/, "")} y={772} />
         <Note text={FINAL.text} y={878} />
       </FinanceReveal>
     </RefSlide>
