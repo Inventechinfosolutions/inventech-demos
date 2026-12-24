@@ -9,6 +9,26 @@ import { CmsSlide } from "@/slides/CmsSlide"
 import { AccessSlide } from "@/slides/AccessSlide"
 import { ProfileSlide } from "@/slides/ProfileSlide"
 import { HubSlide } from "@/slides/HubSlide"
+import { SchemesSlide } from "@/slides/SchemesSlide"
+import { FinanceSlide } from "@/slides/FinanceSlide"
+import { BdspSlide } from "@/slides/BdspSlide"
+import { ConnectSlide } from "@/slides/ConnectSlide"
+import { DirectoriesSlide } from "@/slides/DirectoriesSlide"
+import { CircularSlide } from "@/slides/CircularSlide"
+import { AwardsSlide } from "@/slides/AwardsSlide"
+import { BrandSlide } from "@/slides/BrandSlide"
+import { RampSlide } from "@/slides/RampSlide"
+import { ProposalSlide } from "@/slides/ProposalSlide"
+import { EventsSlide } from "@/slides/EventsSlide"
+import { ExecutionSlide } from "@/slides/ExecutionSlide"
+import { TrackerSlide } from "@/slides/TrackerSlide"
+import { FormsSlide } from "@/slides/FormsSlide"
+import { GrievanceSlide } from "@/slides/GrievanceSlide"
+import { DprSlide } from "@/slides/DprSlide"
+import { AssistantSlide } from "@/slides/AssistantSlide"
+import { IntegrationsSlide } from "@/slides/IntegrationsSlide"
+import { NotificationsSlide } from "@/slides/NotificationsSlide"
+import { AdminSlide } from "@/slides/AdminSlide"
 import { ThanksSlide } from "@/slides/ThanksSlide"
 
 const STAGE_W = 1440
@@ -124,6 +144,46 @@ export default function App() {
           >
             {slide === "thanks" ? (
               <ThanksSlide />
+            ) : slide === "admin" ? (
+              <AdminSlide beat={beat} />
+            ) : slide === "notifications" ? (
+              <NotificationsSlide beat={beat} />
+            ) : slide === "integrations" ? (
+              <IntegrationsSlide beat={beat} />
+            ) : slide === "assistant" ? (
+              <AssistantSlide beat={beat} />
+            ) : slide === "dpr" ? (
+              <DprSlide beat={beat} />
+            ) : slide === "grievance" ? (
+              <GrievanceSlide beat={beat} />
+            ) : slide === "forms" ? (
+              <FormsSlide beat={beat} />
+            ) : slide === "tracker" ? (
+              <TrackerSlide beat={beat} />
+            ) : slide === "execution" ? (
+              <ExecutionSlide beat={beat} />
+            ) : slide === "events" ? (
+              <EventsSlide beat={beat} />
+            ) : slide === "proposal" ? (
+              <ProposalSlide beat={beat} />
+            ) : slide === "ramp" ? (
+              <RampSlide beat={beat} />
+            ) : slide === "brand" ? (
+              <BrandSlide beat={beat} />
+            ) : slide === "awards" ? (
+              <AwardsSlide beat={beat} />
+            ) : slide === "circular" ? (
+              <CircularSlide beat={beat} />
+            ) : slide === "directories" ? (
+              <DirectoriesSlide beat={beat} />
+            ) : slide === "connect" ? (
+              <ConnectSlide beat={beat} />
+            ) : slide === "bdsp" ? (
+              <BdspSlide beat={beat} />
+            ) : slide === "finance" ? (
+              <FinanceSlide beat={beat} />
+            ) : slide === "schemes" ? (
+              <SchemesSlide beat={beat} />
             ) : slide === "hub" ? (
               <HubSlide beat={beat} />
             ) : slide === "profile" ? (

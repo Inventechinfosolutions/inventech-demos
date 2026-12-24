@@ -599,7 +599,1633 @@ export const PROFILE_OUTCOMES = [
   { id: "growth", label: "Greater Business Growth", icon: "growth" },
 ] as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "cms" | "access" | "profile" | "hub" | "thanks"
+export const SCHEMES = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Government Schemes: Configuration, Eligibility & Discovery",
+  subtitle: "Publish government schemes on the portal and help MSMEs discover, evaluate and access relevant schemes",
+  govTitle: "Government Side – Scheme Management",
+  govNote: "(by KCTU / Authorized Officials)",
+  msmeTitle: "MSME Side – Scheme Discovery & Access",
+  examples: "Examples of Schemes on the Portal",
+  examplesMore: "and other Central & State Government Schemes",
+  highlights: "Key Highlights",
+  notes: "Important Note",
+} as const
+
+export const SCHEME_GOV_STEPS = [
+  {
+    id: "create",
+    title: "Create Scheme",
+    icon: "create",
+    items: [
+      "Enter scheme name, description and objective",
+      "Define benefits (e.g., subsidy, loan, training, support)",
+      "Specify target beneficiaries (e.g., MSME, women-led, SC–ST, etc.)",
+    ],
+  },
+  {
+    id: "configure",
+    title: "Configure Scheme Details",
+    icon: "configure",
+    items: [
+      "Set registration / application dates",
+      "Define eligibility rules and criteria",
+      "Specify application procedure",
+      "List supporting documents",
+      "Add official website / portal link",
+    ],
+  },
+  {
+    id: "publish",
+    title: "Publish Scheme",
+    icon: "publish",
+    items: [
+      "Review and approve scheme details",
+      "Publish to the MSME Portal",
+      "Make it available for search and discovery by MSMEs",
+    ],
+  },
+] as const
+
+export const SCHEME_EXAMPLES = [
+  { id: "pmegp", name: "PMEGP", note: "", logo: "pmegp" },
+  { id: "cgtmse", name: "CGTMSE", note: "", logo: "cgtmse" },
+  { id: "vishwakarma", name: "PM Vishwakarma", note: "", logo: "vishwakarma" },
+  { id: "odop", name: "ODOP", note: "(One District One Product)", logo: "odop" },
+  { id: "sfurti", name: "SFURTI", note: "", logo: "sfurti" },
+  { id: "msecdp", name: "MSE-CDP", note: "(Cluster Development)", logo: "msecdp" },
+] as const
+
+export const SCHEME_HIGHLIGHTS = [
+  "Central & State schemes in one place",
+  "Search and filter based on enterprise profile",
+  "Eligibility-based scheme recommendations (Release 2)",
+  "Official website / application link for each scheme",
+  "Timely notifications and updates",
+] as const
+
+export const SCHEME_MSME_STEPS = [
+  {
+    id: "search",
+    title: "Search for Schemes",
+    icon: "search",
+    tone: "blue",
+    mark: "dot",
+    grow: "flex-[0.92]",
+    lead: "Search using your business profile, sector, location and requirements.",
+    items: [],
+  },
+  {
+    id: "filters",
+    title: "Apply Search Filters",
+    icon: "filters",
+    tone: "purple",
+    mark: "check",
+    grow: "flex-[1.38]",
+    lead: "",
+    items: [
+      "Manufacturing / Services",
+      "Micro / Small / Medium",
+      "Business constitution (Proprietorship, Partnership, Company, etc.)",
+      "Startup / Established",
+      "General / Women-led / SC–ST / Export-oriented",
+      "Subsidy / Loan / Training / Technology support",
+    ],
+  },
+  {
+    id: "view",
+    title: "View Matching Schemes",
+    icon: "view",
+    tone: "purple",
+    mark: "square",
+    grow: "flex-[1.08]",
+    lead: "See relevant schemes with:",
+    items: [
+      "Scheme title and description",
+      "Eligibility highlights",
+      "Benefits / assistance details",
+      "Official website / application link",
+    ],
+  },
+  {
+    id: "notify",
+    title: "Receive Recommendations & Notifications",
+    icon: "notify",
+    tone: "orange",
+    mark: "dot",
+    grow: "flex-[1.28]",
+    lead: "",
+    items: [
+      "Get eligible scheme suggestions based on your profile (Release 2).",
+      "Receive updates and deadline alerts through email and WhatsApp.",
+    ],
+  },
+  {
+    id: "apply",
+    title: "Proceed to Application",
+    icon: "apply",
+    tone: "green",
+    mark: "dot",
+    grow: "flex-[1.05]",
+    lead: "",
+    items: [
+      "Follow the scheme's official application procedure.",
+      "Apply on the respective government scheme portal (where applicable).",
+    ],
+  },
+] as const
+
+export const SCHEME_NOTES = [
+  { id: "info", text: "The portal provides scheme information, search and eligibility guidance.", icon: "monitor" },
+  { id: "release", text: "Scheme eligibility search is planned under Release 2.", icon: "check" },
+  { id: "limit", text: "The portal does not guarantee subsidy sanction or loan approval.", icon: "gear" },
+  { id: "portal", text: "Final application and approval happen on the respective scheme's official portal.", icon: "link" },
+] as const
+
+export const FINANCE = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Access to Finance & Credit Facilitation",
+  subtitle: "Discover financial institutions, explore loan options, submit a loan request and connect with partner banks",
+  discover: "Discover Finance Options",
+  partners: "Partner Financial Institutions",
+  partnersNote: "(Examples)",
+  partnersMore: "Other Banks, NBFCsand Financial Institutions",
+  credit: "Credit Score Check",
+  creditBody: "Access official credit bureau websites to view or download your credit report.",
+  products: "Key Financial Products (Illustrative)",
+  process: "MSME Loan Application Process",
+  points: "Important Points",
+} as const
+
+export const FINANCE_DISCOVER = [
+  {
+    id: "institutions",
+    title: "Explore Financial Institutions",
+    body: "View banks, NBFCs and financial institutions offering MSME finance.",
+    icon: "bank",
+  },
+  {
+    id: "products",
+    title: "Explore Financial Products",
+    body: "Browse loan types, credit facilities and other financial services for your business.",
+    icon: "coins",
+  },
+] as const
+
+export const FINANCE_PRODUCTS = [
+  { id: "working", title: "Working Capital Loan", note: "(for day-to-day business needs)", icon: "coins" },
+  { id: "term", title: "Term Loan", note: "(for expansion, modernization and infrastructure)", icon: "gear" },
+  { id: "equip", title: "Equipment Finance", note: "(for machinery and technology)", icon: "equip" },
+] as const
+
+export const FINANCE_STEPS = [
+  {
+    id: "login",
+    title: "MSME Logs In",
+    body: 'Login to the portal and select "Apply for New Loan".',
+    icon: "login",
+    tone: "purple",
+    items: [],
+  },
+  {
+    id: "apply",
+    title: "Complete Guided Loan Application",
+    body: "",
+    icon: "apply",
+    tone: "purple",
+    items: [
+      "Select loan type – Working capital, Term loan, Equipment finance",
+      "Enter required loan amount and purpose of loan",
+      "Provide business and promoter details",
+      "Enter collateral details, if applicable",
+    ],
+  },
+  {
+    id: "upload",
+    title: "Upload Supporting Documents",
+    body: "PAN, Aadhaar, Udyam certificate, bank statements, GST returns, project reports and other required documents.",
+    icon: "upload",
+    tone: "purple",
+    items: [],
+  },
+  {
+    id: "banks",
+    title: "Select Partner Banks",
+    body: "Choose one or more banks from the portal's financial institution directory.",
+    icon: "bank",
+    tone: "purple",
+    items: [],
+  },
+  {
+    id: "submit",
+    title: "Submit Loan Request",
+    body: "Submit the application. The portal generates a PDF application with all entered details and uploaded documents.",
+    icon: "pdf",
+    tone: "purple",
+    items: [],
+  },
+  {
+    id: "email",
+    title: "Automatic Email to Selected Banks",
+    body: "The application PDF and supporting documents are automatically emailed to each selected bank.",
+    icon: "email",
+    tone: "orange",
+    items: [],
+  },
+  {
+    id: "contact",
+    title: "Bank Contacts MSME",
+    body: "The respective banks contact the MSME for their further loan processing.",
+    icon: "phone",
+    tone: "green",
+    items: [],
+  },
+] as const
+
+export const FINANCE_POINTS = [
+  { id: "facilitate", text: "Facilitates loan enquiries and connects MSMEs with banks.", icon: "check" },
+  { id: "limit", text: "The portal does not sanction or disburse loans.", icon: "limit" },
+  { id: "banks", text: "Bank assessment and loan processing happen through the respective financial institutions.", icon: "bank" },
+  { id: "release", text: "Credit Facilitation is planned under Release 2.", icon: "release" },
+] as const
+
+export const BDSP = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "BDSP Empanelment & Service Marketplace",
+  subtitle:
+    "Empanel professional service providers with the MSME Department and enable MSMEs to discover, compare and access their services",
+  process: "BDSP Empanelment Process",
+  processSub: "(Department / KCTU)",
+  marketplace: "MSME Service Marketplace",
+  marketplaceSub: "(For Registered MSMEs)",
+  services: "Types of BDSP Services (Illustrative)",
+  ranking: "BDSP Ranking Mechanism (System-Calculated)",
+  rankingLead: "BDSPs are ranked based on:",
+  outcome: "Key Outcome",
+} as const
+
+export const BDSP_EMPANEL_STEPS = [
+  {
+    id: "apply",
+    title: "BDSP Applies Online",
+    body: "Individual, firm or company submits an empanelment application on the portal.",
+    icon: "apply",
+  },
+  {
+    id: "creds",
+    title: "Submit Credentials",
+    body: "Provide PAN, GSTIN, registration certificates, experience, qualifications and service details (e.g., GST, compliance, certification, etc.).",
+    icon: "creds",
+  },
+  {
+    id: "verify",
+    title: "Department Verification",
+    body: "Document validation and sector-based qualification assessment.",
+    icon: "verify",
+  },
+] as const
+
+export const BDSP_MARKET_STEPS = [
+  {
+    id: "search",
+    title: "Search for BDSPs",
+    body: "Find empanelled service providers using filters such as location, sector, service type, charges and rating.",
+    icon: "search",
+  },
+  {
+    id: "compare",
+    title: "Compare Service Providers",
+    body: "Compare up to five BDSPs, view detailed service offerings, charges and download rate cards.",
+    icon: "compare",
+  },
+  {
+    id: "request",
+    title: "Request a Service",
+    body: "Submit an enquiry, direct service request or callback request to the selected BDSP.",
+    icon: "request",
+  },
+  {
+    id: "feedback",
+    title: "Service Delivery and Feedback",
+    body: "Receive the service from the BDSP and provide rating and feedback on the portal.",
+    icon: "feedback",
+  },
+] as const
+
+export const BDSP_SERVICES = [
+  { id: "gst", label: "GST &\nTaxation", icon: "gst" },
+  { id: "compliance", label: "Compliance\n& Regulatory\nSupport", icon: "compliance" },
+  { id: "planning", label: "Business\nPlanning &\nProcess Improvement", icon: "planning" },
+  { id: "market", label: "Market\nStrategy &\nBusiness Growth", icon: "market" },
+  { id: "quality", label: "Quality\nStandards &\nCertifications\n(ISO, ZED, etc.)", icon: "quality" },
+  { id: "other", label: "Other\nSpecialised\nBusiness\nServices", icon: "other" },
+] as const
+
+export const BDSP_RANKING = [
+  "Service charges (competitiveness)",
+  "MSME ratings and feedback",
+  "Task completion success rate",
+  "Response time to service requests",
+] as const
+
+export const BDSP_OUTCOMES = [
+  { id: "verified", text: "Verified and empanelled service providers", icon: "people" },
+  { id: "discover", text: "Easier discovery and comparison for MSMEs", icon: "handshake" },
+  { id: "quality", text: "Access to quality, reliable and cost-effective business services", icon: "gear" },
+  { id: "compete", text: "Improved business competitiveness for MSMEs", icon: "chart" },
+  { id: "release", text: "Planned under Release 2", icon: "release" },
+] as const
+
+export const CONNECT = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "SME Connect: Business Requirements & Collaboration",
+  subtitle:
+    "Connect business demand with the right suppliers, MSMEs and technology partners for supply, procurement, innovation and growth",
+  demand: "Business Demand",
+  demandSub: "(Publish Requirements)",
+  capabilities: "Business Capabilities",
+  capabilitiesSub: "(Respond & Collaborate)",
+  match: "Automated Matchmaking Engine",
+  matchBody:
+    "Matches requirements with relevant business profiles based on sector, capabilities, location and configurable business criteria",
+  how: "How It Works",
+  howSub: "(SME Connect Process)",
+  scenarios: "Example Scenarios",
+  features: "Key Platform Features",
+  outcome: "Key Outcome",
+} as const
+
+export const CONNECT_DEMAND = [
+  { id: "buyers", label: "Buyers / OEMs /\nAnchor Units", icon: "buyers" },
+  { id: "gov", label: "Government\nDepartments / PSUs", icon: "gov" },
+  { id: "academic", label: "Academic Institutions /\nR&D Organizations", icon: "academic" },
+  { id: "industry", label: "Industry Associations /\nLarge Enterprises", icon: "industry" },
+] as const
+
+export const CONNECT_CAPABILITIES = [
+  { id: "msme", label: "MSMEs\n(Manufacturing / Services)", icon: "msme" },
+  { id: "supplier", label: "Component / Product Suppliers", icon: "supplier" },
+  { id: "tech", label: "Technology & Solution Providers", icon: "tech" },
+  { id: "rd", label: "R&D / Innovation Partners", icon: "rd" },
+  { id: "other", label: "Other Verified Business Entities\n(Consultants, System Integrators, etc.)", icon: "other" },
+] as const
+
+export const CONNECT_STEPS = [
+  {
+    id: "verified",
+    n: 1,
+    title: "Verified\nBusiness Users",
+    body: "Onboarded and validated buyers, MSMEs, industry units, academic & R&D bodies.",
+    icon: "verified",
+    tone: "navy",
+  },
+  {
+    id: "publish",
+    n: 2,
+    title: "Publish\nBusiness Requirement",
+    body: "",
+    bullets: [
+      "RFI – Request for Information",
+      "RFQ / RFP – Request for Quotation / Proposal",
+      "Problem Statement",
+    ],
+    icon: "publish",
+    tone: "purple",
+  },
+  {
+    id: "match",
+    n: 3,
+    title: "Automated\nMatchmaking",
+    body: "System analyses business profiles, capabilities, sector, location and requirement details.",
+    icon: "match",
+    tone: "navy",
+  },
+  {
+    id: "identify",
+    n: 4,
+    title: "Identify\nRelevant Matches",
+    body: "Recommend suitable suppliers, buyers and collaboration partners with relevance indicators and match-confidence scores.",
+    icon: "identify",
+    tone: "orange",
+  },
+  {
+    id: "notify",
+    n: 5,
+    title: "Notifications\nand Responses",
+    body: "Relevant users receive in-app or email notifications. Verified users can respond, submit proposals and ask for clarification.",
+    icon: "notify",
+    tone: "purple",
+  },
+  {
+    id: "collab",
+    n: 6,
+    title: "Collaboration\nand Tracking",
+    body: "In-app messaging, response history, engagement tracking, feedback and inquiry closure (fulfillment / expiry / archive).",
+    icon: "collab",
+    tone: "green",
+  },
+] as const
+
+export const CONNECT_SCENARIOS = [
+  { id: "oem", label: "OEM Needs a\nComponent Supplier", icon: "oem" },
+  { id: "buyer", label: "MSME Seeks\na Buyer", icon: "buyer" },
+  { id: "problem", label: "Industry Publishes a\nTechnical Problem\nStatement", icon: "problem" },
+  { id: "collab", label: "Academic / R&D Proposes\na Technical Collaboration", icon: "collab" },
+] as const
+
+export const CONNECT_FEATURES = [
+  "Only validated profiles can publish or respond",
+  "All inquiries and responses are logged & time-stamped",
+  "Matchmaking on new inquiries & profile updates",
+  "Configurable matching rules & thresholds",
+  "Match history and engagement outcomes",
+  "Inquiries can be archived or closed",
+] as const
+
+export const CONNECT_OUTCOMES = [
+  { id: "collab", text: "Faster and targeted\nbusiness collaborations", icon: "link" },
+  { id: "market", text: "New business and\nmarket opportunities", icon: "growth" },
+  { id: "msme", text: "Better utilizations of\nMSME capabilities", icon: "gear" },
+  { id: "academia", text: "Industry–academia\n& innovation linkages", icon: "academia" },
+  { id: "ecosystem", text: "Stronger and\nself-reliant MSME ecosystem", icon: "handshake" },
+  { id: "release", text: "Planned under\nRelease 2", icon: "release" },
+] as const
+
+export const DIRECTORIES = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Business Directories: Anchor, Ancillary and Exporters",
+  subtitle:
+    "Discover, connect and collaborate with large industries, MSMEs and global buyers through verified digital directories",
+  capabilities: "Key Capabilities",
+  filters: "Search & Filter Examples",
+  process: "Overall Process",
+  processSub: "(Directory Lifecycle)",
+  notes: "Important Notes (RFP)",
+  outcome: "The Outcome",
+} as const
+
+export const DIRECTORY_PANELS = [
+  {
+    id: "anchor",
+    title: "Anchor Unit Directory",
+    subtitle: "(Large Industries)",
+    intro: "Large industries publish their business requirements.",
+    tone: "navy",
+    art: "anchor",
+    bullets: [
+      "Business name and sector",
+      "Area of operations (district / state)",
+      "Ancillary / component requirements",
+      "Contact details (masked where necessary)",
+      "Website and supporting documents",
+    ],
+  },
+  {
+    id: "ancillary",
+    title: "Ancillary MSME Directory",
+    subtitle: "(Component & Service Suppliers)",
+    intro: "MSMEs showcase their manufacturing and service capabilities.",
+    tone: "purple",
+    art: "ancillary",
+    bullets: [
+      "Products and capabilities",
+      "Industry sector",
+      "District / location",
+      "Certifications (e.g., ISO, ZED, etc.)",
+      "Searchable business profile",
+    ],
+  },
+  {
+    id: "exporters",
+    title: "Exporters Digital Directory",
+    subtitle: "(Export-Oriented MSMEs)",
+    intro: "Export-oriented MSMEs showcase their products and international markets.",
+    tone: "green",
+    art: "export",
+    bullets: [
+      "MSME updates business profile and selects the Exporter option",
+      "IEC (Import Export Code) number",
+      "Exported product categories",
+      "Export destination / target countries",
+      "Export turnover range",
+      "Up to five product images",
+      "Mandatory IEC certificate",
+      "Optional PDF product catalogue",
+    ],
+  },
+] as const
+
+export const DIRECTORY_CAPABILITIES = [
+  { id: "search", label: "Advanced\nSearch & Filters", icon: "search" },
+  { id: "grid", label: "Grid & List\nViews", icon: "grid" },
+  { id: "download", label: "Download\nDirectory\n(List / Table)", icon: "download" },
+  { id: "report", label: "Directory\nReports\n(Admin)", icon: "report" },
+] as const
+
+export const DIRECTORY_FILTERS = [
+  { id: "name", label: "Business\nName", icon: "building" },
+  { id: "sector", label: "Sector /\nIndustry", icon: "layers" },
+  { id: "district", label: "District /\nLocation", icon: "pin" },
+  { id: "capability", label: "Capability /\nProduct", icon: "gear" },
+  { id: "cert", label: "Certification\n(ISO, ZED, etc.)", icon: "medal" },
+  { id: "country", label: "Export\nCountry", icon: "globe" },
+] as const
+
+export const DIRECTORY_STEPS = [
+  {
+    id: "register",
+    n: 1,
+    title: "Business Profile\nRegistration / Update",
+    body: "Anchor units, ancillary MSMEs and exporters provide their relevant details.",
+    icon: "profile",
+    tone: "blue",
+  },
+  {
+    id: "manage",
+    n: 2,
+    title: "Directory\nData Management",
+    body: "Maintain business details, requirements, capabilities and export information.",
+    icon: "db",
+    tone: "purple",
+  },
+  {
+    id: "search",
+    n: 3,
+    title: "Search and Filter",
+    body: "Search by business name, sector, district, capability, certification, product or export country.",
+    icon: "find",
+    tone: "blue",
+  },
+  {
+    id: "discover",
+    n: 4,
+    title: "Discover Business\nOpportunities",
+    body: "View profiles, requirements, products and relevant matched records.",
+    icon: "discover",
+    tone: "orange",
+  },
+  {
+    id: "connect",
+    n: 5,
+    title: "Connect and Explore\nOpportunities",
+    body: "Identify potential suppliers, buyers and export-market connections.",
+    icon: "handshake",
+    tone: "green",
+  },
+] as const
+
+export const DIRECTORY_NOTES = [
+  "Anchor and Ancillary directories showcase business profiles and matched records from SME Connect.",
+  "Exporter profiles are updated by MSMEs through their portal login.",
+  "Exporter directory information becomes visible after submission of the required profile details (including IEC certificate).",
+  "Search results support grid view and downloadable list/table views.",
+  "Admins can moderate / deactivate exporter profiles and generate directory reports.",
+] as const
+
+export const DIRECTORY_OUTCOMES = [
+  { id: "linkages", text: "Stronger Industry–MSME\nlinkages (Anchor–Ancillary)", icon: "factory" },
+  { id: "export", text: "Greater export\nmarket access for MSMEs", icon: "globe" },
+  { id: "partners", text: "More business\nopportunities and partnerships", icon: "people" },
+  { id: "visibility", text: "Better visibility of\nKarnataka MSMEs", icon: "chart" },
+  { id: "release", text: "Part of\nRelease 2", icon: "calendar" },
+] as const
+
+export const CIRCULAR = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Circular Economy: Recycler & MSME Discovery",
+  subtitle:
+    "A digital platform to list industrial waste, connect with approved recyclers and enable resource reuse for a sustainable MSME ecosystem",
+  flow: "End-to-End",
+  flowSub: "Process Flow",
+  outcome: "Key Outcomes",
+} as const
+
+export const CIRCULAR_STEPS = [
+  {
+    id: "list",
+    n: 1,
+    title: "List Waste\n(MSME)",
+    body: "MSME logs in and adds waste details (type, quantity, location, recycling type, etc.).",
+    icon: "list",
+    tone: "blue",
+  },
+  {
+    id: "register",
+    n: 2,
+    title: "Register Recycler",
+    body: "Recycler registers with business, PCB licence, GST and other documents.",
+    icon: "id",
+    tone: "purple",
+  },
+  {
+    id: "verify",
+    n: 3,
+    title: "Verification & Approval",
+    body: "Department verifies the credentials and approves the recycler.",
+    icon: "shield",
+    tone: "orange",
+  },
+  {
+    id: "discover",
+    n: 4,
+    title: "Discover Waste",
+    body: "Approved recyclers search and filter waste listings (by type, location, quantity).",
+    icon: "search",
+    tone: "blue",
+  },
+  {
+    id: "connect",
+    n: 5,
+    title: "Connect & Coordinate",
+    body: "Recycler contacts MSME through SMS / WhatsApp / Email and coordinates collection.",
+    icon: "chat",
+    tone: "green",
+  },
+  {
+    id: "clear",
+    n: 6,
+    title: "Clearance & Update",
+    body: "MSME updates cleared quantity, pending quantity and clearance date.",
+    icon: "clear",
+    tone: "purple",
+  },
+] as const
+
+export const CIRCULAR_CARDS = [
+  {
+    id: "waste",
+    title: "MSME Waste Listing – Key Details",
+    tone: "navy",
+    icon: "waste",
+    items: [
+      "Waste name / type (e.g., metal, plastic, e-waste)",
+      "Quantity available & unit (kg, tons, etc.)",
+      "Location (district / taluk)",
+      "Recycling type (reuse, recycle, recover)",
+      "Contact information",
+    ],
+  },
+  {
+    id: "docs",
+    title: "Recycler Registration – Required Documents",
+    tone: "purple",
+    icon: "docs",
+    items: [
+      "Business registration certificate",
+      "Pollution Control Board (PCB) licence",
+      "GST certificate",
+      "Other applicable licences / details",
+    ],
+  },
+  {
+    id: "dash",
+    title: "Department Monitoring (Admin Dashboard)",
+    tone: "green",
+    icon: "dash",
+    items: [
+      "Recycler registration & approval",
+      "Waste listings across locations",
+      "Cleared & pending quantities",
+      "Recycler engagement and activity",
+      "Waste clearance analytics & reports",
+    ],
+  },
+] as const
+
+export const CIRCULAR_OUTCOMES = [
+  { id: "reuse", text: "Promotes reuse\nand resource recovery", icon: "reuse" },
+  { id: "cost", text: "Reduces industrial\nwaste and disposal cost", icon: "factory" },
+  { id: "cycle", text: "Enables a circular\neconomy for MSMEs", icon: "hand" },
+  { id: "green", text: "Encourages green and\nsustainable manufacturing", icon: "chart" },
+  { id: "release", text: "Planned under\nRelease 2", icon: "release" },
+] as const
+
+export const AWARDS = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "MSME Awards: Application, Evaluation & Recognition",
+  subtitle:
+    "A digital platform to invite applications, evaluate MSMEs based on defined criteria and recognize outstanding enterprises",
+  dept: "Department",
+  deptSub: "(KCTU / Officials)",
+  msme: "MSME",
+  msmeSub: "(Applicant)",
+  capabilities: "Key Capabilities",
+  note: "Important Note (RFP)",
+  release: "Planned under\nRelease 2",
+  outcome: "The Outcome",
+} as const
+
+export const AWARDS_DEPT_STEPS = [
+  {
+    id: "configure",
+    n: 1,
+    title: "Configure Award Programme",
+    icon: "clip",
+    tone: "blue",
+    items: [
+      "Define award categories",
+      "Set eligibility conditions",
+      "Configure evaluation criteria",
+      "Allocate category-wise budget",
+      "Set application timeline",
+    ],
+  },
+  {
+    id: "invite",
+    n: 2,
+    title: "Invite MSMEs",
+    icon: "mega",
+    tone: "purple",
+    items: ["Publish award notification on the portal", "Notify eligible MSMEs (SMS, Email, WhatsApp)"],
+  },
+  {
+    id: "scrutiny",
+    n: 4,
+    title: "Application Scrutiny",
+    icon: "scrut",
+    tone: "orange",
+    items: ["Scrutinize applications against predefined criteria", "Verify supporting documents and eligibility"],
+  },
+] as const
+
+export const AWARDS_MSME_STEPS = [
+  {
+    id: "submit",
+    n: 3,
+    title: "Submit Application",
+    icon: "upload",
+    tone: "green",
+    items: [
+      "Login with registered MSME account",
+      "Existing profile details auto-populated",
+      "Provide award-specific information",
+      "Upload required documents",
+    ],
+  },
+  {
+    id: "score",
+    n: 5,
+    title: "Automated Scoring & Ranking",
+    icon: "score",
+    tone: "purple",
+    items: [
+      "Calculate scores based on configured criteria",
+      "Generate category-wise rankings",
+      "Support evaluation and decision process",
+    ],
+  },
+  {
+    id: "recognize",
+    n: 6,
+    title: "Award Recognition",
+    icon: "recog",
+    tone: "green",
+    items: [
+      "Publish category-wise results",
+      "Generate award certificates",
+      "Communicate outcomes to applicants (SMS, Email, WhatsApp)",
+    ],
+  },
+] as const
+
+export const AWARDS_CAPABILITIES = [
+  { id: "categories", text: "Multiple\nAward Categories", icon: "trophy" },
+  { id: "forms", text: "Configurable\nApplication Forms", icon: "forms" },
+  { id: "reuse", text: "Reuse Common\nInformation\n(Multiple Categories)", icon: "reuse" },
+  { id: "timeline", text: "Application\nTimeline\nManagement", icon: "calendar" },
+  { id: "scoring", text: "Automated\nScoring &\nRanking", icon: "chart" },
+  { id: "budget", text: "Category-wise\nBudget\nTracking", icon: "coins" },
+  { id: "dashboards", text: "Dashboards\n(Public &\nInternal)", icon: "dash" },
+  { id: "feedback", text: "Feedback &\nSurveys", icon: "chat" },
+  { id: "reports", text: "Dynamic\nReports", icon: "report" },
+  { id: "exports", text: "Exports\n(PDF, Excel,\nCSV, JSON)", icon: "export" },
+] as const
+
+export const AWARDS_NOTES = [
+  "Automated scoring and ranking support the evaluation process.",
+  "Final award decision is based on the prescribed scrutiny and approval process by the Department.",
+] as const
+
+export const AWARDS_OUTCOMES = [
+  { id: "recognize", text: "Recognize and\npromote high-performing MSMEs", icon: "medal" },
+  { id: "innovate", text: "Encourage innovation,\nquality and competitiveness", icon: "ochart" },
+  { id: "sustain", text: "Drive sustainability\nand responsible manufacturing", icon: "leaf" },
+  { id: "visibility", text: "Enhance visibility and\ncredibility of Karnataka MSMEs", icon: "people" },
+] as const
+
+export const BRAND = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Brand Karnataka: Promotion & Marketing Activities",
+  subtitle:
+    "Showcase, promote and create market opportunities for Karnataka's MSMEs across national and global platforms",
+  process: "End-to-End\nPromotion\nProcess",
+  capabilities: "Key Capabilities",
+  outcome: "The Outcome",
+  release: "Planned under\nRelease 2",
+} as const
+
+export const BRAND_PILLARS = [
+  {
+    id: "visibility",
+    title: "Build Visibility",
+    text: "Showcase Karnataka MSMEs\nand their capabilities",
+    icon: "vis",
+    tone: "purple",
+  },
+  {
+    id: "opportunities",
+    title: "Create Opportunities",
+    text: "Connect with markets, buyers\nand partners",
+    icon: "opp",
+    tone: "green",
+  },
+  {
+    id: "excellence",
+    title: "Recognize Excellence",
+    text: "Promote innovations, quality\nand success stories",
+    icon: "exc",
+    tone: "orange",
+  },
+  {
+    id: "global",
+    title: "Go Global",
+    text: "Position Karnataka MSMEs in\nnational and international markets",
+    icon: "global",
+    tone: "blue",
+  },
+] as const
+
+export const BRAND_STEPS = [
+  {
+    id: "define",
+    n: 1,
+    title: "Define\nPromotion Strategy",
+    text: "Coordinate with designated agencies to identify campaign target audiences and priorities.",
+    icon: "target",
+    tone: "blue",
+  },
+  {
+    id: "create",
+    n: 2,
+    title: "Create\nPromotional Content",
+    text: "Develop success stories, articles, videos, photos, infographics and creatives.",
+    icon: "layers",
+    tone: "purple",
+  },
+  {
+    id: "review",
+    n: 3,
+    title: "Review &\nApprove Content",
+    text: "Client reviews and approves content. Obtain consent and attribution for contributed content.",
+    icon: "review",
+    tone: "orange",
+  },
+  {
+    id: "publish",
+    n: 4,
+    title: "Publish &\nPromote",
+    text: "Publish on MSME portal, social media, landing pages and digital campaigns.",
+    icon: "publish",
+    tone: "blue",
+  },
+  {
+    id: "engage",
+    n: 5,
+    title: "Engage\nMSME Ecosystem",
+    text: "Share stories, invite participation and encourage content contributions and awareness.",
+    icon: "engage",
+    tone: "green",
+  },
+  {
+    id: "measure",
+    n: 6,
+    title: "Measure\nPerformance",
+    text: "Track portal traffic, reach, engagement and conversion indicators.",
+    icon: "measure",
+    tone: "purple",
+  },
+] as const
+
+export const BRAND_CAPABILITIES = [
+  { id: "campaign", text: "Digital\nCampaign Support", icon: "campaign" },
+  { id: "microsites", text: "Microsites &\nLanding Pages", icon: "browser" },
+  { id: "social", text: "Social Media Integration\n(FB, X, Instagram, LinkedIn, WhatsApp)", icon: "social" },
+  { id: "repo", text: "Shared\nContent\nRepository", icon: "repo" },
+  { id: "contest", text: "MSME\nCompetitions &\nContests", icon: "contest" },
+  { id: "ugc", text: "User-generated\nContent\nModeration", icon: "ugc" },
+  { id: "plan", text: "Monthly Promotional\nCollateral Planning\n(with Client)", icon: "plan" },
+  { id: "seo", text: "SEO & Portal\nVisibility\nImprovement", icon: "seo" },
+] as const
+
+export const BRAND_OUTCOMES = [
+  { id: "visibility", text: "Greater visibility\nfor Karnataka MSMEs", icon: "ochart" },
+  { id: "markets", text: "Access to wider\nnational and global markets", icon: "world" },
+  { id: "showcase", text: "Showcase innovation,\nproducts and capabilities", icon: "rocket" },
+  { id: "identity", text: "Stronger brand identity\nfor Karnataka's MSME ecosystem", icon: "hands" },
+] as const
+
+export const RAMP = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "RAMP Programme Setup",
+  subtitle: "Define interventions, components and targets to create a structured programme for implementation and monitoring",
+  process: "How it Works – Programme Setup Process",
+  structure: "RAMP Programme Structure",
+  targets: "Illustrative Targets (Example)",
+  disclaimer: "Illustrative figures only, not actual approved RAMP allocations.",
+  outcomesTitle: "Key Outcomes",
+  notesTitle: "Important Notes (RFP)",
+} as const
+
+export const RAMP_STEPS = [
+  { id: "configure", n: 1, title: "Configure\nRAMP Programme", text: "Access the RAMP\nadministration module\n(authorized officials).", tone: "blue" },
+  { id: "master", n: 2, title: "Create\nIntervention Master", text: "Define each approved\nintervention with objective,\neligibility, benefits and details.", tone: "purple" },
+  { id: "components", n: 3, title: "Define Components\n& Subcomponents", text: "Organize interventions into\ncomponents and subcomponents.\nConfigure relevant data forms.", tone: "green" },
+  { id: "targets", n: 4, title: "Set Physical &\nFinancial Targets", text: "", tone: "orange" },
+  { id: "allocate", n: 5, title: "Allocate Targets", text: "", tone: "violet" },
+  { id: "ready", n: 6, title: "Programme\nFramework Ready", text: "Configured interventions,\ncomponents, budgets and\ntargets are ready for\nimplementation", tone: "leaf" },
+] as const
+
+export const RAMP_READY_EXAMPLE = "(e.g., proposals, events, monitoring)."
+export const RAMP_INTERVENTIONS = ["ZED Awareness", "LEAN Workshops", "Technology Support"] as const
+export const RAMP_ALLOCATIONS = ["State level", "District level", "Programme level", "Monthly", "Quarterly", "Yearly"] as const
+
+export const RAMP_LEVELS = [
+  { id: "programme", title: "RAMP Programme", text: "(Karnataka)" },
+  { id: "interventions", title: "Interventions", text: "(e.g., ZED, LEAN, Technology)" },
+  { id: "components", title: "Components", text: "(e.g., Awareness, Training, Support)" },
+  { id: "sub", title: "Subcomponents", text: "(e.g., Workshops, Handholding, Certification)" },
+] as const
+
+export const RAMP_TARGET_ROWS = [
+  { id: "zed", name: "ZED awareness", physical: "500 MSMEs", financial: "₹50 lakh" },
+  { id: "lean", name: "LEAN workshops", physical: "300 MSMEs", financial: "₹40 lakh" },
+  { id: "tech", name: "Technology support", physical: "100 MSMEs", financial: "₹1 crore" },
+] as const
+
+export const RAMP_OUTCOMES = [
+  "Structured and configurable RAMP programme",
+  "Clear interventions, components and subcomponents",
+  "Defined physical and financial targets",
+  "State and district level target allocation",
+  "Time-based (monthly, quarterly, yearly) tracking",
+  "Ready foundation for implementation and monitoring",
+] as const
+
+export const RAMP_NOTES = {
+  covers: "Covers programme\nconfiguration and target setting only.",
+  excludes: "Does not cover IA proposals, DIC verification,\nwork orders or actual fund disbursement.",
+  separate: "Actual implementation, physical & financial\nprogress monitoring will be covered separately.",
+} as const
+
+export const PROPOSAL = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "IA Proposal, DIC Verification & Work Order",
+  subtitle: "Simple process from proposal submission to approved implementation of RAMP activities",
+  rework: "Rework & Resubmit",
+  rolesTitle: "Key Roles",
+  pointsTitle: "Important Points",
+  outcomeTitle: "Outcome",
+} as const
+
+export const PROPOSAL_STEPS = [
+  { id: "login", title: "IA Login", text: "Implementation\nAgency (IA) logs into\nthe MSME Portal\n(RAMP Module)." },
+  { id: "select", title: "Select\nIntervention &\nComponent", text: "Choose the approved\nRAMP intervention\n(e.g., ZED, LEAN) and\nits component." },
+  { id: "submit", title: "Submit\nProposal", text: "Enter activity details,\nschedule, targets,\nbudget and upload\nsupporting documents." },
+  { id: "verify", title: "DIC Verification", text: "DIC officials review\nthe proposal." },
+  { id: "order", title: "Work Order\nIssued (Offline)", text: "After verification,\nthe work order is\nissued through the\nprescribed offline\nprocess." },
+  { id: "upload", title: "Upload\nWork Order", text: "IA uploads the\nissued work order\ndocument in\nthe portal." },
+  { id: "implement", title: "Proceed with\nImplementation", text: "Proposal and work\norder are recorded.\nIA can now schedule\nevents, workshops,\nseminars and training\nactivities." },
+] as const
+
+export const PROPOSAL_FIELDS = ["Intervention", "Component"] as const
+
+export const PROPOSAL_DECISIONS = {
+  yes: { title: "Verified", text: "(Proceed)" },
+  no: { title: "Not Verified", text: "(Return for\ncorrection)" },
+} as const
+
+export const PROPOSAL_ROLES = [
+  { id: "ia", name: "Implementation\nAgency (IA)", text: "Submits proposal and\nuploads the work order." },
+  { id: "dic", name: "DIC Officials", text: "Verify the submitted proposal." },
+  { id: "dept", name: "Department /\nPrescribed Authority", text: "Issue the work order\n(offline process)." },
+] as const
+
+export const PROPOSAL_POINTS = [
+  "Proposal must be verified by DIC before proceeding.",
+  "Work order is issued offline; the portal only records it.",
+  "Event scheduling is allowed only for approved\ninterventions and components.",
+] as const
+
+export const PROPOSAL_OUTCOMES = [
+  "Verified and approved proposals",
+  "Work order recorded in the portal",
+  "Authorized implementation of\nRAMP activities (events, workshops,\ntraining, etc.)",
+] as const
+
+export const EVENTS = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Events, Workshops & Training: Scheduling and Enrolment",
+  subtitle: "Plan, approve, publish and enable MSMEs to register for RAMP activities",
+  capabilitiesTitle: "Key Capabilities",
+  rolesTitle: "Who Does What?",
+  releaseTitle: "Release",
+  release: "Event / Workshop / Training\nManagement and Enrolment are\nplanned under Release 2.",
+} as const
+
+export const EVENTS_STEPS = [
+  { id: "create", title: "IA Creates an\nEvent", text: "Implementation Agency\n(IA) creates an event\nunder the approved\nRAMP intervention\nand component." },
+  { id: "details", title: "Enter\nEvent Details", text: "" },
+  { id: "approval", title: "Department\nApproval", text: "Submit the event\nfor Department (DIC)\napproval before\npublication." },
+  { id: "publish", title: "Publish Event\non Portal", text: "Publish the approved\nevent with details,\nbrochure and other\nmarketing material." },
+  { id: "register", title: "MSME Discovers\nand Registers", text: "MSMEs view event\ndetails and enrol online\nwithin the registration\ntimeline. On-the-spot\nregistration is also supported." },
+  { id: "confirmed", title: "Registration\nConfirmed", text: "Registration is recorded\nin the portal. Notifications\nand reminders are sent\nto participants\n(SMS / Email / WhatsApp)." },
+] as const
+
+export const EVENTS_DETAILS = ["Title & description", "Date, time & venue", "District", "Participant capacity", "Registration deadline"] as const
+
+export const EVENTS_CAPABILITIES = [
+  { id: "calendar", title: "Event Calendar", text: "(District / Month /\nQuarter / Year)" },
+  { id: "target", title: "Event Targets", text: "(Physical &\nFinancial)" },
+  { id: "collateral", title: "Event Marketing\nCollateral", text: "(Brochures, Banners, etc.)" },
+  { id: "recommend", title: "Event\nRecommendations", text: "(based on MSME profile\nand history)" },
+  { id: "bell", title: "Notifications &\nReminders", text: "(SMS / Email /\nWhatsApp)" },
+  { id: "types", title: "Multiple Event Types", text: "(Workshops, Seminars,\nTraining, Awareness)" },
+] as const
+
+export const EVENTS_ROLES = [
+  { id: "ia", name: "Implementation Agency (IA)", text: "Creates and schedules events." },
+  { id: "dic", name: "Department Officials (DIC)", text: "Approves events before publication." },
+  { id: "portal", name: "Portal (Karnataka MSME)", text: "Publishes approved events and\nmanages enrolment." },
+  { id: "msme", name: "MSME", text: "Discovers and registers for events." },
+] as const
+
+export const EXECUTION = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Event Execution: Attendance, Certificates & Feedback",
+  subtitle: "From event conduct to participation records, certificates and feedback",
+  screensTitle: "Key Screens & Outputs",
+  rolesTitle: "Who Does What?",
+  outcomesTitle: "Key Outcomes",
+  qrTitle: "QR Attendance",
+  qrMarked: "Attendance\nMarked",
+  certificateTitle: "Certificate",
+  feedbackTitle: "Feedback Form",
+  feedbackQuestion: "How was the programme?",
+} as const
+
+export const EXECUTION_STEPS = [
+  { id: "conduct", title: "Conduct\nthe Event", text: "IA conducts the\napproved workshop,\nseminar or training\nprogramme." },
+  { id: "attendance", title: "Record\nAttendance", text: "" },
+  { id: "records", title: "Update\nParticipation\nRecords", text: "Record participant\ndetails and attendance\nagainst the event." },
+  { id: "certificates", title: "Generate &\nShare\nCertificates", text: "Issue certificates to\neligible participants\nafter programme\ncompletion." },
+  { id: "feedback", title: "Collect\nFeedback", text: "Participants submit\nfeedback through\nconfigurable forms\nand surveys." },
+  { id: "profile", title: "Update MSME\nProfile & Reports", text: "Event participation\nautomatically reflects in\nthe MSME profile. Officials\ncan view attendance,\ncertificates, feedback and\nevent reports." },
+] as const
+
+export const EXECUTION_ATTENDANCE = ["Scan QR code", "Mark attendance\nin portal", "or Upload\nbulk attendance\n(Excel template)"] as const
+export const EXECUTION_RATINGS = ["Excellent", "Good", "Average", "Poor"] as const
+
+export const EXECUTION_ROLES = [
+  { id: "ia", name: "Implementation\nAgency (IA)", text: "Conducts the event\nand records attendance." },
+  { id: "msme", name: "MSME\n(Participant)", text: "Participates in the event\nand submits feedback." },
+  { id: "portal", name: "Portal\n(Karnataka MSME)", text: "Maintains attendance,\ncertificates and\nparticipation history." },
+  { id: "dic", name: "Department\nOfficials (DIC)", text: "Monitor event completion\nand view reports." },
+] as const
+
+export const EXECUTION_OUTCOMES = [
+  "Accurate and tamper-proof attendance\n(QR / portal / bulk upload)",
+  "Digital certificates for participants",
+  "Configurable feedback forms and surveys",
+  "Participation history in the MSME profile",
+  "Event completion reports and analytics\n(attendance, certificates, feedback)",
+] as const
+
+export const TRACKER = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Physical & Financial Tracker",
+  subtitle: "Track targets, fund allocation, expenditure and utilization under the RAMP programme",
+  monitorTitle: "What Officials Can Monitor?",
+  exampleTitle: "Illustrative Example",
+  exampleNote: "Illustrative figures only. Actual fund transfers and\nexpenditure occur outside the portal; the portal\nrecords and tracks their details.",
+  notesTitle: "Key Notes",
+} as const
+
+/** `points` are [check centre y, text top, text] in slide-21-reference.jpg pixels. */
+export const TRACKER_STEPS = [
+  { id: "targets", title: "Set Targets\nand Budget", points: [[431, 413, "Define physical targets\n(e.g., events, MSMEs)"], [480, 463, "Set financial targets\n(Central & State share)"], [524, 509, "For each intervention\nand subcomponent"]] },
+  { id: "funds", title: "Allocate\nand Track Funds", points: [[470, 453, "Record funds allocated\nand disbursed to districts"], [521, 504, "Actual fund transfer\nhappens outside the portal"]] },
+  { id: "progress", title: "Record\nPhysical Progress", points: [[446, 425, "Update activities completed\n(e.g., workshops, training)"], [494, 480, "Record MSMEs covered"], [524, 506, "Capture progress against\ntargets"]] },
+  { id: "expenditure", title: "Submit\nExpenditure Details", points: [[461, 444, "Enter expenditure against\ninterventions/components"], [518, 501, "Upload supporting invoices\nand documents"]] },
+  { id: "review", title: "Review and\nApprove Expenditure", points: [[469, 448, "Review submitted\nexpenditure and invoices"], [518, 501, "Approve as per\nprescribed hierarchy"]] },
+  { id: "reports", title: "Generate\nUtilization Reports", points: [[445, 429, "Generate UC and EC at\nDistrict and Directorate levels"], [497, 483, "Track overall, district-wise,\nmonthly, quarterly and\nyearly utilization"]] },
+] as const
+
+export const TRACKER_HIERARCHY = [
+  { id: "district", name: "District", action: "(Submit)" },
+  { id: "directorate", name: "Directorate", action: "(Review)" },
+] as const
+export const TRACKER_APPROVE = "Approve"
+
+export const TRACKER_CERTIFICATES = [
+  { id: "uc", code: "UC", name: "(Utilization\nCertificate)" },
+  { id: "ec", code: "EC", name: "(Expenditure\nCertificate)" },
+] as const
+
+export const TRACKER_MONITOR = [
+  { id: "physical", title: "Physical Progress", items: ["Activities planned", "Events conducted", "MSMEs covered", "Targets achieved", "District-wise progress"] },
+  { id: "financial", title: "Financial Progress", items: ["Budget allocated", "Funds disbursed", "Expenditure incurred", "Balance funds", "Fund utilization"] },
+] as const
+
+export const TRACKER_EXAMPLE = [
+  ["Budget allocated", "₹ 50 Lakh"],
+  ["Funds disbursed", "₹ 40 Lakh"],
+  ["Expenditure recorded", "₹ 25 Lakh"],
+  ["Balance of disbursed funds", "₹ 15 Lakh"],
+] as const
+
+export const TRACKER_NOTES = [
+  "Portal records allocation,\ndisbursement and expenditure\ndetails.",
+  "Actual fund transfer and expenditure\nhappen outside the portal.",
+  "District offices submit invoices and\nexpenditure for approval.",
+  "UC and EC generation is supported\nat district and Directorate levels.",
+] as const
+
+export const FORMS = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Dynamic Forms, Applications & Surveys",
+  subtitle: "Create, configure, publish and analyse any form – without custom development",
+  builderTitle: "Form Builder",
+  builderRole: "(Admin)",
+  exampleTitle: "Example – MSME Application Form",
+  capabilitiesTitle: "Key Capabilities",
+  benefitsTitle: "Key Benefits",
+  footnote: "Illustrative example: MSME application for technology-upgradation support. This explains the dynamic form capability, not a separate approval workflow.",
+} as const
+
+export const FORMS_STEPS = [
+  { id: "create", title: "Create a Form" },
+  { id: "fields", title: "Configure Form\nFields" },
+  { id: "conditions", title: "Add Conditions\nand Sections" },
+  { id: "publish", title: "Publish and\nShare Form" },
+  { id: "submit", title: "Stakeholders\nSubmit Responses" },
+  { id: "analyse", title: "Analyse\nCollected Data" },
+] as const
+
+export const FORMS_CREATE_LEAD = "Admin creates a form for:"
+export const FORMS_CREATE_USES = ["Application", "Registration", "Data collection", "Feedback / Survey"] as const
+
+export const FORMS_FIELDS = [
+  { id: "text", label: "Text Box" },
+  { id: "dropdown", label: "Dropdown" },
+  { id: "date", label: "Date" },
+  { id: "number", label: "Number" },
+  { id: "upload", label: "File Upload" },
+  { id: "checkbox", label: "Checkbox, etc." },
+] as const
+
+/** `[check centre y, text top, text]` in slide-22-reference.jpg pixels, per step. */
+export const FORMS_POINTS = {
+  conditions: [[388, 372, "Show / hide fields based\non answers (conditional logic)"], [427, 416, "Create multiple sections"], [448, 437, "Repeat sections (as needed)"], [470, 458, "Configure conditional questions"]],
+  publish: [[388, 376, "Publish the form on the\nKarnataka MSME Portal"], [432, 420, " or share with selected\nstakeholders (e.g., MSMEs,\nDepartments, Districts)"]],
+  submit: [[404, 386, "MSMEs, officials or other\nstakeholders fill in the form"], [449, 434, "Data can also be uploaded\nin bulk using templates"]],
+  analyse: [[396, 379, "View responses through\ndynamic reports"], [446, 431, "Analyse with charts and\ngraphical views"]],
+} as const
+
+export const FORMS_EXAMPLE = {
+  heading: "Technology Upgradation Support – Application",
+  business: "Business Name",
+  type: "Type of Technology Support",
+  select: "Select...",
+  condition: "(Shown when “Machinery Upgrade” is selected)",
+  project: "Project Details",
+  documents: "Upload Documents",
+  choose: "Choose File",
+} as const
+
+export const FORMS_CAPABILITIES = [
+  { id: "fields", title: "Dynamic fields", text: "(Add different input types)" },
+  { id: "logic", title: "Conditional logic", text: "(Show questions based on answers)" },
+  { id: "sections", title: "Multiple sections", text: "(Organize long forms)" },
+  { id: "loop", title: "Section-wise looping", text: "(Repeat sections when needed)" },
+  { id: "bulk", title: "Bulk upload", text: "(Upload records using templates)" },
+  { id: "feedback", title: "Feedback and surveys", text: "(Collect stakeholder responses)" },
+  { id: "analytics", title: "Analytics", text: "(Generate reports and charts)" },
+] as const
+
+export const FORMS_BENEFITS = [
+  { id: "quick", text: "Create any form\nquickly" },
+  { id: "flexible", text: "Flexible & reusable\nconfiguration" },
+  { id: "data", text: "Better data collection\nand decision making" },
+] as const
+
+export const GRIEVANCE = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Feedback and Grievance Redressal",
+  subtitle: "Share feedback on services and access the Government of Karnataka’s grievance system (iPGRS)",
+  visit: "MSME Visits\nthe Portal",
+  feedback: "Feedback",
+  grievance: "Grievance\nRedressal\n(iPGRS)",
+  choose: "Select Feedback or\nGrievance Redressal\nfrom the portal.",
+  feedbackBand: "Feedback",
+  feedbackBandText: "– Share Experience and Suggestions",
+  redressalBand: "Grievance Redressal",
+  redressalBandText: "– Through Government of Karnataka",
+  redressalSystem: "iPGRS",
+  reviewTitle: "What KCTU / Department can review?",
+  scopeTitle: "Important (RFP Scope)",
+  benefitsTitle: "Key Benefits",
+} as const
+
+/** `[check centre y, text top, text]` in slide-23-reference.jpg pixels, per step. */
+export const GRIEVANCE_STEPS = [
+  { id: "2a", code: "2A", title: "Submit Feedback", points: [[294, 273, "Share your\nexperience"], [339, 328, "Provide suggestions"], [372, 357, "Give improvement\nideas"]] },
+  { id: "3a", code: "3A", title: "Collect Feedback", points: [] },
+  { id: "4a", code: "4A", title: "Feedback Analysis", points: [[294, 278, "Department reviews\nfeedback."], [344, 327, "Analyses trends\nand uses insights\nfor service\nimprovement."]] },
+  { id: "2b", code: "2B", title: "Go to iPGRS", points: [[568, 548, "Select the official\niPGRS link from the\nKarnataka MSME Portal."], [641, 621, "You will be redirected to\nthe Government of\nKarnataka iPGRS."]] },
+  { id: "3b", code: "3B", title: "Register Grievance\n(on iPGRS)", points: [[573, 552, "Register your\ngrievance in the\niPGRS portal."], [641, 621, "Get a Grievance\nReference Number\nfor tracking."]] },
+  { id: "4b", code: "4B", title: "Grievance Resolution\n(via iPGRS)", points: [[572, 553, "Grievance is\nprocessed and\nresolved through\niPGRS, the Government\nof Karnataka’s official\nsystem."]] },
+] as const
+
+export const GRIEVANCE_COLLECT = "Feedback is\ncollected and\nmade available\nfor review\nand analysis."
+
+export const GRIEVANCE_REVIEW = [
+  { id: "feedback", text: "Feedback\nreceived and\naction taken" },
+  { id: "report", text: "Grievance-\nrelated\nreporting\n(from iPGRS)" },
+  { id: "insights", text: "Insights from\nfeedback and\ngrievances" },
+  { id: "trends", text: "Feedback\ntrends and\nimprovement\nopportunities" },
+] as const
+
+export const GRIEVANCE_SCOPE = [
+  "The RFP specifies a link to the Government of\nKarnataka’s Integrated Public Grievance Redressal\nSystem (iPGRS) for grievance registration and resolution.",
+  "It does not specify a separate end-to-end grievance\nassignment, escalation or SLA management within the\nKarnataka MSME Portal.",
+] as const
+
+export const GRIEVANCE_BENEFITS = [
+  { id: "access", text: "Easy and\nsingle access\nfor MSMEs" },
+  { id: "system", text: "Official grievance\nsystem (iPGRS)\nensures timely\nredressal" },
+  { id: "improve", text: "Continuous\nimprovement\nof services through\nfeedback insights" },
+] as const
+
+export const DPR = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "AI-Based DPR Preparation and Export",
+  subtitle: "Create a detailed project report (DPR) with AI support for your business and funding applications",
+  launch: "AI DPR Preparation",
+  access: "Access the DPR\npreparation application\nthrough the\nKarnataka MSME Portal.",
+  template: "DPR Template\n(Manufacturing)",
+  templateLead: "Identify a suitable DPR\ntemplate based on:",
+  export: "Export the DPR in PDF or\nWord format for submission\nto relevant funding\nagencies.",
+  pdf: "PDF",
+  word: "Word",
+  exampleTitle: "Example – Manufacturing MSME",
+  releaseTitle: "Release Plan (RFP)",
+  fundingTitle: "Funding Standards & Schemes",
+  outcomesTitle: "Key Outcomes",
+  footnote: "Illustrative example; the AI-generated DPR is a preparation aid, not a guarantee of loan approval or funding eligibility.",
+} as const
+
+export const DPR_STEPS = [
+  { id: "open", title: "Open AI-Based\nDPR" },
+  { id: "details", title: "Enter Project Details" },
+  { id: "template", title: "Recommend\nDPR Template" },
+  { id: "prepare", title: "AI Prepares DPR" },
+  { id: "review", title: "Review and\nRefine" },
+  { id: "download", title: "Download DPR" },
+] as const
+
+export const DPR_FIELDS = [
+  { id: "sector", label: "Business Sector" },
+  { id: "type", label: "Project Type" },
+  { id: "amount", label: "Investment Amount" },
+  { id: "location", label: "Business Location" },
+  { id: "loan", label: "Loan Requirement" },
+  { id: "details", label: "Project Details" },
+] as const
+
+export const DPR_TEMPLATE_BASIS = ["MSME sector", "Project type", "Funding scheme"] as const
+
+export const DPR_PARTS = [
+  { id: "project", text: "Project\nDetails &\nStructure" },
+  { id: "finance", text: "Financial\nForecasting" },
+  { id: "swot", text: "SWOT\nAnalysis" },
+  { id: "funding", text: "Relevant\nFunding\nFormat" },
+] as const
+
+export const DPR_REVIEW = ["Review the generated\nreport.", "Update or correct\nproject information.", "Finalize the DPR."] as const
+
+export const DPR_EXAMPLE_FACTS = [
+  { id: "project", label: "Project:", text: "Establish a small\nmanufacturing unit." },
+  { id: "investment", label: "Investment:", text: "₹ 50 lakh" },
+  { id: "requirement", label: "Requirement:", text: "Machinery and\nworking capital loan." },
+] as const
+
+export const DPR_EXAMPLE_FLOW = [
+  "MSME enters project and business details.",
+  "AI recommends a relevant DPR template.",
+  "AI assists with financial projections and SWOT analysis.",
+  "MSME reviews and downloads the DPR.",
+] as const
+
+export const DPR_RELEASES = [
+  { id: "one", title: "Release 1", text: "Upload 200 sample DPRs\ncategorized by sector,\nloan type and financial\ninstitution." },
+  { id: "two", title: "Release 2", text: "AI-based automatic DPR\ngeneration using inputs such\nas sector, investment and\nlocation, including financial\nforecasting, SWOT analysis\nand PDF/Word export." },
+] as const
+
+export const DPR_LENDERS = [
+  { id: "sidbi", name: "SIDBI" },
+  { id: "psb", name: "Public Sector\nBanks" },
+  { id: "nsic", name: "NSIC" },
+] as const
+
+export const DPR_SCHEMES = [
+  { id: "pmegp", name: "PMEGP" },
+  { id: "msecdp", name: "MSE-CDP" },
+  { id: "mudra", name: "MUDRA" },
+  { id: "cgtmse", name: "CGTMSE" },
+] as const
+
+export const DPR_OUTCOMES = [
+  "Ready-to-use DPR for funding applications.",
+  "AI-assisted, scheme-aligned and structured report.",
+  "Includes financial forecasting and SWOT analysis.",
+  "Options to review, refine and export (PDF/Word).",
+  "Supports multiple MSME schemes and institutions.",
+] as const
+
+export const ASSISTANT = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "AI Virtual Assistant and Multilingual Support",
+  subtitle: "Get instant guidance on schemes, policies and portal services – in English or Kannada, anytime and anywhere",
+  access: "Access the chatbot from:",
+  english: "English",
+  kannada: "Kannada\n(ಕನ್ನಡ)",
+  choose: "Choose your\npreferred language.",
+  askLead: "Ask about:",
+  chatTitle: "Example – Chatbot Conversation",
+  chatLanguages: "Kannada / English",
+  responseTitle: "Sample Response – Scheme Recommendation",
+  capabilitiesTitle: "Key Capabilities",
+  rfpTitle: "RFP – Important Distinction",
+  outcomeTitle: "Outcome",
+  outcome: "Faster guidance, better scheme discovery\nand a simpler MSME experience.",
+  footnote: "Illustrative conversation, not a guarantee of scheme eligibility.",
+} as const
+
+export const ASSISTANT_STEPS = [
+  { id: "open", title: "Open Virtual\nAssistant" },
+  { id: "language", title: "Select\nLanguage" },
+  { id: "ask", title: "Ask a Question" },
+  { id: "respond", title: "AI Understands\nand Responds" },
+  { id: "guide", title: "Get Step-by-Step\nGuidance" },
+  { id: "continue", title: "Continue the\nConversation" },
+] as const
+
+/** `[check centre y, text top, text]` in slide-25-reference.jpg pixels. */
+export const ASSISTANT_POINTS = {
+  open: [[429, 412, "Karnataka MSME Portal\n(website)"], [469, 457, "WhatsApp"]],
+  ask: [[368, 357, "Government schemes"], [390, 379, "Policies and guidelines"], [412, 401, "Subsidies and incentives"], [433, 422, "Loans and financing"], [455, 444, "Registration and\nportal services"]],
+  guide: [[264, 252, "How to create an\nMSME profile."], [316, 304, "How to find an\neligible scheme."], [369, 356, "How to apply for a\nloan or subsidy."], [424, 412, "How to track an\napplication."]],
+  continue: [[374, 361, "Retains context across\nconversations."], [418, 407, "Ask follow-up questions."], [444, 432, "Share your feedback and\nrating."]],
+} as const
+
+export const ASSISTANT_SOURCES = [
+  { id: "scheme", label: "Scheme and policy information" },
+  { id: "faq", label: "FAQs and portal content" },
+  { id: "link", label: "Relevant links and forms" },
+  { id: "media", label: "Images, PDFs and videos" },
+] as const
+
+export const ASSISTANT_CHAT = [
+  { id: "ask", from: "user", name: "MSME:", text: "I want to purchase new machinery. Are there\nany government schemes available?" },
+  { id: "clarify", from: "bot", name: "AI Assistant:", text: "I can help you explore relevant schemes.\nPlease share your business sector, location and\napproximate investment." },
+  { id: "details", from: "user", name: "MSME:", text: " Manufacturing, Bengaluru, investment ₹ 20 lakh." },
+  { id: "answer", from: "bot", name: "AI Assistant:", text: "Here are potentially relevant schemes and\ntheir eligibility details. You can review the official\nguidelines and application links." },
+] as const
+
+export const ASSISTANT_SCHEMES = [
+  { id: "pmegp", name: "PMEGP", points: ["Support for new manufacturing units", "Subsidy up to 35% (as per guidelines)"], lead: "Apply online:", link: "Official link" },
+  { id: "msecdp", name: "MSE-CDP", points: ["Technology upgradation support", "Financial assistance for machinery"], lead: "Scheme details:", link: "View guidelines" },
+  { id: "cgtmse", name: "CGTMSE", points: ["Collateral-free loan guarantee", "Applicable for eligible MSMEs"], lead: "More information:", link: "Scheme page" },
+] as const
+
+export const ASSISTANT_CAPABILITIES = [
+  { id: "always", text: "24/7 virtual assistance." },
+  { id: "chat", text: "Website chatbot and\nWhatsApp chatbot." },
+  { id: "language", text: "English and Kannada support\n(bilingual)." },
+  { id: "context", text: "Context retention across sessions." },
+  { id: "guidance", text: "Guidance on policies, schemes\nand programmes." },
+  { id: "steps", text: "Step-by-step assistance for profile\ncreation, applications and tracking." },
+  { id: "media", text: "Media-rich responses (links,\nimages and videos)." },
+  { id: "feedback", text: "User feedback, ratings and\nchatbot analytics." },
+  { id: "secure", text: "Secure authentication and\ndata privacy." },
+] as const
+
+export const ASSISTANT_RFP = [
+  "The chatbot provides information\nand guidance; it does not independently\napprove loans, subsidies or scheme\napplications.",
+  "It is available through both the\nKarnataka MSME Portal and WhatsApp.",
+  "English and Kannada are specifically\nrequired.",
+  "All AI-based modules, including the\nvirtual assistant, are part of Release 2.",
+] as const
+
+export const INTEGRATION = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Central and State Government Integrations",
+  subtitle: "Connect with Udyam and other government platforms for seamless identity validation, data exchange and service access",
+  listTitle: "Key Integrations and Connections",
+  overviewTitle: "Integration Overview",
+  udyam: "UDYAM",
+  udyamText: "Registration\n(GoI)",
+  portal: "Karnataka\nMSME Portal",
+  portalText: "(Karnataka)",
+  apiLink: "Two-Way\nAPI Integration",
+  link: "Two-Way\nIntegration",
+  links: "Links to Other Government Platforms",
+  outcomesTitle: "Key Outcomes",
+  rfpTitle: "Important (RFP Distinction)",
+} as const
+
+/** `points` are `[check centre y, text top, text]` in slide-26-reference.jpg pixels. */
+export const INTEGRATION_STEPS = [
+  { id: "access", title: "MSME Accesses\nKarnataka MSME Portal", points: [[382, 367, "Open the Karnataka\nMSME Portal."], [436, 421, "Register or login using\nUdyam Registration Number."]] },
+  { id: "udyam", title: "Portal Connects to\nUdyam Portal", points: [[381, 362, "Two-way API integration\nwith the Government of\nIndia’s Udyam Portal."], [437, 429, "Real-time identity and\nlogin validation."]] },
+  { id: "validate", title: "Validate and\nRetrieve Information", points: [[346, 335, "Validate Udyam registration."], [369, 358, "Retrieve registered mobile\nnumber for OTP login."], [409, 398, "Map and validate MSME\ninformation."], [448, 438, "Migrate relevant Udyam data\ninto the MSME Portal."]] },
+  { id: "connect", title: "Connect Karnataka\nMSME Portal", points: [[370, 353, "Two-way integration\nwith the Karnataka MSME\nPortal."], [431, 417, "Supports MSME login\nvalidation and information\nexchange."]] },
+  { id: "platforms", title: "Access Other\nGovernment Platforms", points: [[362, 351, "Provide links to relevant\nCentral Government portals."], [403, 390, "Provide links to Karnataka\nGovernment portals."], [441, 429, "Link to other micro-scheme\nportals as required."]] },
+  { id: "unified", title: "Unified MSME\nService Experience", points: [[376, 364, "Access relevant government\ninformation, services and\nresources."], [440, 427, "A single, integrated and\nsimpler experience for MSMEs."]] },
+] as const
+
+export const INTEGRATION_LIST = [
+  { id: "udyam", title: "Government of India – Udyam Portal", text: "Two-way API integration, registration\nvalidation and MSME data." },
+  { id: "portal", title: "Karnataka MSME Portal", text: "Two-way login validation and\ninformation exchange." },
+  { id: "central", title: "Central Government Portals", text: "Links to relevant MSME services\nand schemes." },
+  { id: "karnataka", title: "Karnataka Government Portals", text: "Links to relevant State services\nand schemes." },
+  { id: "micro", title: "Other Micro-Scheme Portals", text: "Links to specific scheme portals\nas required." },
+] as const
+
+export const INTEGRATION_UDYAM_POINTS = ["Registration validation", "Mobile number for OTP", "Data mapping & migration"] as const
+export const INTEGRATION_PORTAL_POINTS = ["Login validation", "Information\nexchange"] as const
+
+export const INTEGRATION_TARGETS = [
+  { id: "central", title: "Central Government\nPortals", text: "(Schemes & Services)" },
+  { id: "karnataka", title: "Karnataka\nGovernment\nPortals", text: "(State Schemes & Services)" },
+  { id: "micro", title: "Micro-Scheme\nPortals", text: "(As Required)" },
+  { id: "dashboard", title: "Udyam MSME\nDashboard\n(by CSG)", text: "(MSME Statistics)" },
+] as const
+
+export const INTEGRATION_OUTCOMES = [
+  "Verified MSME identity using Udyam.",
+  "Automatic retrieval and reuse of MSME data.",
+  "Seamless access to Central and State schemes.",
+  "Reduced data entry and faster onboarding.",
+  "A unified and convenient MSME service experience.",
+] as const
+
+export const INTEGRATION_RFP = [
+  "Udyam and Karnataka MSME Portal integrations are\nexplicitly two-way, real-time integrations for login validation.",
+  "Udyam data migration requires data mapping and validation.",
+  "Other government and scheme portals may be linked as needed\n(not all require live API integration).",
+  "The RFP also refers to an Udyam MSME Dashboard developed\nby CSG, which pulls Udyam data through an API for Karnataka\nMSME statistics.",
+] as const
+
+export const NOTIFY = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Notifications, Communication & Marketing Collateral Management",
+  subtitle: "Communicate important updates to MSMEs and manage announcements, documents and promotional materials",
+  upload: "Upload and manage:",
+  exampleTitle: "Example – Scheme Announcement",
+  announcement: "New Government Scheme\nAnnouncement",
+  published: "Published",
+  illustrative: "Illustrative notification",
+  messageTitle: "New scheme information available",
+  messageFirst: "A new government scheme has been\npublished on the Karnataka MSME Portal.",
+  messageSecond: "View scheme details, eligibility conditions\nand application guidelines.",
+  flowTitle: "Notification and Communication Flow",
+  eventsTitle: "Portal Events",
+  eventsText: "(from all modules)",
+  engine: "Notification\nEngine",
+  collateralTitle: "Marketing Collateral & Document Management",
+  capabilitiesTitle: "Key Capabilities",
+  rfpTitle: "Important (RFP Distinction)",
+} as const
+
+/** `points` are `[check centre y, text top, text]` in slide-27-reference.jpg pixels. */
+export const NOTIFY_STEPS = [
+  { id: "event", title: "An Event or\nUpdate Occurs", points: [[344, 334, "New scheme announcement"], [367, 357, "Application submitted"], [390, 380, "Application approved / rejected"], [413, 403, "Event published"], [435, 425, "Compliance deadline approaching"]] },
+  { id: "generate", title: "Portal Generates\nNotification", points: [[383, 360, "Relevant notification is\ncreated based on the\nevent, user and\nnotification rules."]] },
+  { id: "channel", title: "Select\nCommunication Channel", points: [[376, 363, "Choose the appropriate\ncommunication channel,\nincluding bulk messaging\n(for announcements and events)."]] },
+  { id: "receive", title: "MSME / Stakeholder\nReceives Update", points: [[373, 358, "Users receive relevant\nalerts, reminders and\ndetailed information\n(SMS, WhatsApp or Email)."]] },
+  { id: "manage", title: "Officials Manage\nContent and Collateral", points: [[355, 345, "Government Orders and circulars"], [377, 367, "Meeting minutes and tenders"], [399, 389, "Scheme documents and brochures"], [422, 411, "Photos, videos and promotional\nmaterial."]] },
+  { id: "publish", title: "Publish, Search and\nMaintain Records", points: [[359, 345, "Manage announcements,\ngalleries, communities and channels."], [397, 387, "Search and retrieve documents."], [422, 411, "Maintain version history\n(for documents and collateral)."]] },
+] as const
+
+export const NOTIFY_CHANNELS = [
+  { id: "sms", label: "SMS" },
+  { id: "whatsapp", label: "WhatsApp" },
+  { id: "email", label: "Email" },
+] as const
+
+export const NOTIFY_EVENTS = ["Schemes & updates", "Applications & approvals", "Events & workshops", "Reminders & deadlines"] as const
+export const NOTIFY_ENGINE = ["Event-based triggers", "User & role targeting", "Message templates", "Bulk communication"] as const
+
+export const NOTIFY_COLLATERAL = [
+  { id: "orders", title: "Government\nOrders\n(GOs)", note: "" },
+  { id: "tenders", title: "Tenders", note: "" },
+  { id: "minutes", title: "Meeting\nMinutes", note: "(Directorate Only)" },
+  { id: "documents", title: "Scheme\nDocuments\n& Brochures", note: "" },
+  { id: "photos", title: "Photos\n& Galleries", note: "" },
+  { id: "videos", title: "Videos\n& Promotional\nMaterial", note: "" },
+  { id: "version", title: "Version\nControl &\nSearch", note: "" },
+] as const
+
+/** `[check centre y, text]`, left and right columns. */
+export const NOTIFY_CAPABILITIES_LEFT = [[533, "Real-time alerts and updates."], [555, "SMS, WhatsApp and email\ncommunication."], [595, "Individual and bulk messaging\n(WhatsApp and email)."], [632, "Message templates (configurable)."], [655, "Scheme, application and\nevent notifications."], [693, "Deadline and compliance reminders."]] as const
+export const NOTIFY_CAPABILITIES_RIGHT = [[523, "Document management\n(uploads, organization, metadata)."], [565, "Version control and history."], [592, "Quick search and retrieval."], [617, "Announcement management\n(e.g., schemes, events, news)."], [656, "Gallery for photos and videos."], [682, "Communities and channels\n(e.g., sector, district, cluster)."]] as const
+
+export const NOTIFY_RFP = [
+  "Notifications are triggered by events across portal modules.",
+  "SMS, WhatsApp and email are specified communication channels.",
+  "Bulk messaging is specified for WhatsApp and email.",
+  "Document version control and search are required.",
+  "Meeting proceedings are restricted to Directorate officers, not public users.",
+] as const
+
+export const ADMIN = {
+  titleLeft: "Karnataka MSME Portal –",
+  titleRight: "Administration, Role-Based Access, Analytics, Audit & Platform Operations",
+  subtitle: "Manage users and permissions, monitor portal performance, generate reports and keep the platform secure and operational",
+  hierarchyTitle: "Role Hierarchy & Access",
+  consoleTitle: "Karnataka MSME Portal\nAdministration Console",
+  dashboardTitle: "Illustrative Administration Dashboard (KCTU View)",
+  vaptTitle: "VAPT Timeline (as per RFP)",
+  requirementsTitle: "Key RFP Requirements",
+  outcomesTitle: "Key Outcomes",
+  importantLabel: "Important:",
+  important: "VAPT must have zero critical and high-severity vulnerabilities before production release. Meeting proceedings are restricted to Directorate officers, not public users.",
+} as const
+
+export const ADMIN_STEPS = [
+  { id: "users", title: "Create and\nManage Users", text: "Administrators create users for\nMSMEs, Department officials,\nDIC offices, Implementation\nAgencies and other stakeholders.", points: [] },
+  { id: "roles", title: "Assign Roles\nand Permissions", text: "", points: ["Super Admin", "Department Admin", "DIC Admin", "Site Admin", "MSME / Other Stakeholders", "Viewer"] },
+  { id: "modules", title: "Access Relevant\nModules", text: "Users see only the modules,\nfunctions and information\npermitted by their\nassigned roles.", points: [] },
+  { id: "reports", title: "Monitor Portal and\nGenerate Reports", text: "", points: ["View dashboards and KPIs.", "Module-wise statistics.", "Filter and drill down by date,\ndistrict and other parameters."] },
+  { id: "security", title: "Monitor Security\nand System Health", text: "", points: ["Centralized logging and monitoring.", "Real-time alerts and notifications.", "Security assessments and\nvulnerability testing (VAPT)."] },
+  { id: "maintain", title: "Maintain and\nImprove the Platform", text: "", points: ["Ongoing application maintenance.", "Security updates and patches.", "Issue resolution and support.", "Backups and recovery.", "Approved enhancements and updates."] },
+] as const
+
+export const ADMIN_ROLES = [
+  { id: "super", title: "Super Admin", note: "(KCTU)" },
+  { id: "department", title: "Department Admin", note: "(Directorate / Dept.)" },
+  { id: "dic", title: "DIC Admin", note: "(District Level)" },
+  { id: "site", title: "Site Admin", note: "(Program / Module)" },
+  { id: "msme", title: "MSME /\nOther\nStakeholders", note: "" },
+  { id: "viewer", title: "Viewer", note: "(Read-Only)" },
+] as const
+
+export const ADMIN_AREAS = [
+  { id: "access", title: "User and Access Management", points: ["User creation and deactivation", "Role-based permissions (RBAC)", "Hierarchical access (State / District /\nDepartment)", "Department Single Sign-On (SSO)", "Bulk user upload"] },
+  { id: "audit", title: "Security and Audit", points: ["Centralized logs (access, transactions,\nkey activities)", "Security monitoring and alerts", "Vulnerability Assessment &\nPenetration Testing (VAPT)", "Access control testing", "Compliance with GIGW & OWASP"] },
+  { id: "analytics", title: "Analytics and Reporting", points: ["Portal dashboards (KPIs)", "Module-wise reports", "District-wise statistics", "Scheduled reports", "Exports: PDF, Excel, CSV and JSON"] },
+  { id: "platform", title: "Platform Operations", points: ["Application maintenance\n(& O&M support)", "Performance monitoring\n(availability, response time, usage)", "Issue resolution (service desk)", "Backups and disaster recovery", "Enhancements and version updates"] },
+] as const
+
+export const ADMIN_STATS = [
+  { id: "msmes", value: "12,500", label: "Registered MSMEs" },
+  { id: "events", value: "320", label: "Events conducted" },
+  { id: "reports", value: "50", label: "Planned reports" },
+  { id: "cycles", value: "31 / 36", label: "Quarterly O&M VAPT\ncycles (illustrative\nperiod)" },
+] as const
+
+export const ADMIN_VAPT = [
+  { id: "one", title: "VAPT –\nPre-Release 1", note: "(Zero Critical /\nHigh)" },
+  { id: "two", title: "VAPT –\nPre-Release 2", note: "(Zero Critical /\nHigh)" },
+  { id: "quarterly", title: "Quarterly VAPT\nduring 36-month\nO&M", note: "(12 cycles)" },
+  { id: "remediation", title: "Remediation\nwithin\n5 Working Days", note: "" },
+  { id: "report", title: "VAPT Report\nsubmission\nwithin\n3 Working Days", note: "" },
+] as const
+
+/** `y` is the check centre in slide-28-reference.jpg pixels; `valueX` is where the colon column starts. */
+export const ADMIN_REQUIREMENTS = [
+  { y: 430, label: "Role management", valueX: 1475, value: "Access based on user\nrole and hierarchy." },
+  { y: 466, label: "Reporting", valueX: 1470, value: "Approximately 50 reports." },
+  { y: 493, label: "Report formats", valueX: 1470, value: "PDF, Excel, CSV and JSON." },
+  { y: 522, label: "Monitoring", valueX: 1452, value: "Centralized logging, monitoring\nand integrated alerts." },
+  { y: 563, label: "Pre-production security", valueX: 1511, value: "VAPT before\nRelease 1 and Release 2." },
+  { y: 602, label: "O&M security", valueX: 1462, value: "Quarterly VAPT during\n36-month O&M." },
+  { y: 640, label: "Vulnerability remediation", valueX: 1521, value: "Within 5 working days." },
+  { y: 668, label: "VAPT reporting", valueX: 1452, value: "Submit reports within 3 working days\nof completion." },
+  { y: 709, label: "Compliance", valueX: 1452, value: "GIGW and OWASP requirements." },
+  { y: 745, label: "E-sign & DSC", valueX: 1452, value: "Integration where applicable\n(for approvals)." },
+] as const
+
+export const ADMIN_OUTCOMES = [
+  { id: "access", text: "Controlled and\nsecure access" },
+  { id: "visibility", text: "Better visibility\nand decision-making" },
+  { id: "proactive", text: "Proactive security\nand compliance" },
+  { id: "availability", text: "High availability\nand reliability" },
+  { id: "continuous", text: "Continuous, secure\nand improved platform operations" },
+] as const
+
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "cms" | "access" | "profile" | "hub" | "schemes" | "finance" | "bdsp" | "connect" | "directories" | "circular" | "awards" | "brand" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -610,5 +2236,25 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "access", label: "Registration & Secure Access", beats: 4 },
   { id: "profile", label: "MSME Business Profile", beats: 4 },
   { id: "hub", label: "MSME Central Service Hub", beats: 4 },
+  { id: "schemes", label: "Government Schemes", beats: 5 },
+  { id: "finance", label: "Access to Finance", beats: 5 },
+  { id: "bdsp", label: "BDSP Marketplace", beats: 5 },
+  { id: "connect", label: "SME Connect", beats: 5 },
+  { id: "directories", label: "Business Directories", beats: 5 },
+  { id: "circular", label: "Circular Economy", beats: 5 },
+  { id: "awards", label: "MSME Awards", beats: 5 },
+  { id: "brand", label: "Brand Karnataka", beats: 5 },
+  { id: "ramp", label: "RAMP Programme Setup", beats: 5 },
+  { id: "proposal", label: "IA Proposal & Work Order", beats: 5 },
+  { id: "events", label: "Events & Training", beats: 5 },
+  { id: "execution", label: "Event Execution", beats: 5 },
+  { id: "tracker", label: "Physical & Financial Tracker", beats: 5 },
+  { id: "forms", label: "Dynamic Forms & Surveys", beats: 5 },
+  { id: "grievance", label: "Feedback & Grievance", beats: 5 },
+  { id: "dpr", label: "AI-Based DPR", beats: 5 },
+  { id: "assistant", label: "AI Virtual Assistant", beats: 5 },
+  { id: "integrations", label: "Government Integrations", beats: 5 },
+  { id: "notifications", label: "Notifications & Collateral", beats: 5 },
+  { id: "admin", label: "Administration & Operations", beats: 5 },
   { id: "thanks", label: "Thank You", beats: 1 },
 ]
