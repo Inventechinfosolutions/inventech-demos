@@ -62,16 +62,16 @@ export function SchemeSearchSlide({ beat }: { beat: number }) {
 export function SchemeMatchSlide({ beat }: { beat: number }) {
   const t = SCHEME_SPLIT.match
   const cards = [
-    { title: VIEW.title, items: VIEW.items },
-    { title: "Recommendations & Notifications", items: NOTIFY.items },
-    { title: APPLY.title, items: APPLY.items },
+    { role: "MSME", title: VIEW.title, items: VIEW.items },
+    { role: "Portal", title: "Recommendations & Notifications", items: NOTIFY.items },
+    { role: "MSME", title: APPLY.title, items: APPLY.items },
   ]
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <ListCards cards={cards} icons={[MagnifyingGlass, Bell, ArrowSquareOut]} beat={beat} y={245} h={480} />
+      <ListCards cards={cards} icons={[MagnifyingGlass, Bell, ArrowSquareOut]} beat={beat} y={236} h={520} />
       <FinanceReveal show={beat >= 4}>
-        <Banner text={LIMIT.text.replace(/\.$/, "")} y={752} />
-        <Note text={FINAL.text} y={864} />
+        <Banner text={LIMIT.text.replace(/\.$/, "")} y={772} />
+        <Note text={FINAL.text} y={878} />
       </FinanceReveal>
     </RefSlide>
   )

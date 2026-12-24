@@ -1,11 +1,32 @@
-/** Numbered bar under the stage for jumping straight to a slide. Sits outside the 1440×810 stage. */
-import { SLIDES, type SlideId } from "@/content/facts"
+/** Numbered bar under the stage for jumping straight to a slide. Separator slides show their section name. Sits outside the 1440×810 stage. */
+import { SLIDES, type DividerId, type SlideId } from "@/content/facts"
 import { cn } from "@/lib/utils"
+
+/** Short names, so the bar stays compact. */
+const SECTIONS: Record<DividerId, string> = {
+  "topic-about": "About",
+  "topic-benefits": "Benefits",
+  "topic-cms": "Content",
+  "topic-registration": "Registration",
+  "topic-profile": "Profile",
+  "topic-services": "Services",
+  "topic-linkages": "Linkages",
+  "topic-ramp": "RAMP",
+  "topic-tools": "Forms & DPR",
+  "topic-assistant": "AI Assistant",
+  "topic-integrations": "Integrations",
+  "topic-notifications": "Notifications",
+  "topic-admin": "Admin",
+  "topic-plan": "Plan",
+  "topic-appendix": "Appendix",
+}
 
 export function SlideIndex({ current, height, onSelect }: { current: SlideId; height: number; onSelect: (id: SlideId) => void }) {
   return (
-    <nav aria-label="Slide index" className="absolute inset-x-0 bottom-0 flex flex-wrap content-center items-center justify-center gap-1 px-2" style={{ height }}>
-      {SLIDES.map((item, i) => (
+    <nav aria-label="Slide index" className="absolute inset-x-0 bottom-0 flex flex-wrap content-center items-center justify-center gap-1 overflow-y-auto px-2" style={{ height }}>
+      {SLIDES.map((item, i) => {
+        const section = (SECTIONS as Partial<Record<SlideId, string>>)[item.id]
+        return (
         <button
           key={item.id}
           type="button"
@@ -19,12 +40,14 @@ export function SlideIndex({ current, height, onSelect }: { current: SlideId; he
           }}
           className={cn(
             "h-7 min-w-7 cursor-pointer rounded-md px-1 text-[13px] font-bold tabular-nums",
+            section && "ml-2 px-2.5 ring-1 ring-[#f4b400]/70",
             item.id === current ? "bg-[#f4b400] text-[#2a1614]" : "bg-white/12 text-white/80 hover:bg-white/30 hover:text-white",
           )}
         >
-          {i + 1}
+          {section ? `${i + 1} · ${section}` : i + 1}
         </button>
-      ))}
+        )
+      })}
     </nav>
   )
 }

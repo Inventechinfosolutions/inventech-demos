@@ -10,7 +10,7 @@ const ICONS = [Crown, Buildings, MapPin, Monitor, UsersThree]
 export function RolesSlide({ beat }: { beat: number }) {
   return (
     <RefSlide titleLeft="Karnataka MSME Portal –" titleRight={ROLES.titleRight} subtitle={ROLES.subtitle} highlight={ROLES.highlight} layout={LAYOUT}>
-      <FlowCards cards={ROLES.cards} icons={ICONS} beat={beat} y={255} h={400} stairs={40} />
+      <FlowCards arrows={false} apart cards={ROLES.cards} icons={ICONS} beat={beat} y={255} h={400} stairs={40} />
       <FinanceReveal show={beat >= 6}>
         <TakeawayRow items={ROLES.takeaways} y={842} />
       </FinanceReveal>

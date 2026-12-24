@@ -19,7 +19,7 @@ export function TimelineSlide({ beat }: { beat: number }) {
           </p>
         </FinanceReveal>
       ))}
-      <FlowCards cards={TIMELINE.cards} icons={ICONS} beat={beat} y={340} h={390} gap={GAP} noteSize={20} />
+      <FlowCards cards={TIMELINE.cards} icons={ICONS} beat={beat} y={334} h={416} gap={GAP} noteSize={20} />
       <FinanceReveal show={beat >= 8}>
         <Banner text={TIMELINE.banner} y={766} />
         <p className="m-0 flex items-center justify-center gap-3 text-[22px] font-semibold text-[#4a5a78]" style={at(60, 874, 1552, 40)}>

@@ -52,6 +52,10 @@ import { TimelineSlide } from "@/slides/TimelineSlide"
 import { ProductsSlide } from "@/slides/ProductsSlide"
 import { RegGetsSlide, RegMsmeSlide, RegOthersSlide, RegSecuritySlide } from "@/slides/RegistrationSlides"
 import { SchemeListSlide, SchemeMatchSlide, SchemePublishSlide, SchemeSearchSlide } from "@/slides/SchemeSplitSlides"
+import { DirectoryExportSlide, DirectoryFlowSlide, DirectoryPairsSlide, DirectorySearchSlide } from "@/slides/DirectorySplitSlides"
+import { BenefitGetsSlide, BenefitVisitSlide, JourneySlide } from "@/slides/BenefitSplitSlides"
+import { CmsContentSlide, CmsFlowSlide, CmsToolsSlide } from "@/slides/CmsSplitSlides"
+import { ProfileCreateSlide, ProfileManageSlide, ProfileVerifySlide } from "@/slides/ProfileSplitSlides"
 import { ThanksSlide } from "@/slides/ThanksSlide"
 
 const STAGE_W = 1440
@@ -59,7 +63,7 @@ const STAGE_H = 810
 const ease = [0.22, 1, 0.36, 1] as const
 const capture = new URLSearchParams(window.location.search).has("capture")
 /** Room kept under the stage for the slide index; none when capturing screenshots. */
-const INDEX_H = capture ? 0 : 72
+const INDEX_H = capture ? 0 : 132
 
 function beatsFor(id: SlideId) {
   return SLIDES.find((item) => item.id === id)?.beats ?? 1
@@ -202,7 +206,7 @@ export default function App() {
               <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
-            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
               <DividerSlide id={slide} />
             ) : slide === "aiask" ? (
               <AiAskSlide beat={beat} />
@@ -248,6 +252,32 @@ export default function App() {
               <SchemeMatchSlide beat={beat} />
             ) : slide === "schemelist" ? (
               <SchemeListSlide beat={beat} />
+            ) : slide === "dirpairs" ? (
+              <DirectoryPairsSlide beat={beat} />
+            ) : slide === "direxport" ? (
+              <DirectoryExportSlide beat={beat} />
+            ) : slide === "dirsearch" ? (
+              <DirectorySearchSlide beat={beat} />
+            ) : slide === "dirflow" ? (
+              <DirectoryFlowSlide beat={beat} />
+            ) : slide === "bengets" ? (
+              <BenefitGetsSlide beat={beat} />
+            ) : slide === "benvisit" ? (
+              <BenefitVisitSlide beat={beat} />
+            ) : slide === "journey" ? (
+              <JourneySlide beat={beat} />
+            ) : slide === "cmsflow" ? (
+              <CmsFlowSlide beat={beat} />
+            ) : slide === "cmscontent" ? (
+              <CmsContentSlide beat={beat} />
+            ) : slide === "cmstools" ? (
+              <CmsToolsSlide beat={beat} />
+            ) : slide === "profcreate" ? (
+              <ProfileCreateSlide beat={beat} />
+            ) : slide === "profverify" ? (
+              <ProfileVerifySlide beat={beat} />
+            ) : slide === "profmanage" ? (
+              <ProfileManageSlide beat={beat} />
             ) : slide === "brand" ? (
               <BrandSlide beat={beat} />
             ) : slide === "awards" ? (

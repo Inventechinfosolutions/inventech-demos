@@ -7,31 +7,42 @@ const TONES = ["#0a4296", "#4f1d9e", "#15700d", "#d9540a", "#0b6b8f"]
 const LEFT = 60
 const WIDTH = 1552
 
-type Card = { title: string; note: string }
+type Card = { title: string; note: string; role?: string }
+
+/** One colour per role, so the same actor reads the same on every slide. */
+const ROLE_TONES: Record<string, string> = { MSME: "#15700d", Portal: "#0a4296", "Portal + Udyam": "#0a4296", Agency: "#d9540a", "Agency + KCTU": "#d9540a", "CERT-In auditor": "#0b6b8f", Department: "#4f1d9e", Officials: "#4f1d9e", "KCTU / Dept": "#4f1d9e", Creator: "#0a4296", "Reviewer + Approver": "#4f1d9e", Publisher: "#15700d" }
 
 /**
  * One card per click: card `i` shows from beat `i + 1`.
  * `stairs` drops each card by that many pixels, to read as a hierarchy.
  */
-export function FlowCards({ cards, icons, beat, y, h, stairs = 0, noteSize = 21, gap = 54 }: { cards: readonly Card[]; icons: KctuIcon[]; beat: number; y: number; h: number; stairs?: number; noteSize?: number; gap?: number }) {
+export function FlowCards({ cards, icons, beat, y, h, stairs = 0, noteSize = 21, gap = 54, arrows = true, apart = false }: { cards: readonly Card[]; icons: KctuIcon[]; beat: number; y: number; h: number; stairs?: number; noteSize?: number; gap?: number; arrows?: boolean; apart?: boolean }) {
   const w = (WIDTH - gap * (cards.length - 1)) / cards.length
   return (
     <>
       {cards.map((card, i) => {
         const Icon = icons[i]
         const x = LEFT + i * (w + gap)
-        const top = y + i * stairs
+        // `apart` lifts the last card out of the ladder, behind a divider
+        const alone = apart && i === cards.length - 1
+        const top = alone ? y : y + i * stairs
         const tone = TONES[i % TONES.length]
         return (
           <FinanceReveal key={card.title} show={beat >= i + 1}>
+            {alone && <span className="border-l-[4px] border-dashed border-[#8aa6d1]" style={at(x - gap / 2 - 2, y, 4, h + stairs * (cards.length - 2))} />}
             <div className="flex flex-col items-center rounded-[28px] bg-white px-3 text-center shadow-[0_14px_34px_rgba(11,31,85,0.10)]" style={{ ...at(x, top, w, h), borderTop: `10px solid ${tone}` }}>
-              <span className="mt-7 flex size-[132px] shrink-0 items-center justify-center rounded-full" style={{ background: `${tone}14`, color: tone }}>
-                <Icon size={78} weight="duotone" />
+              {card.role && (
+                <span className="mt-4 rounded-full px-5 py-1 text-[20px] leading-[30px] font-extrabold whitespace-nowrap text-white" style={{ background: ROLE_TONES[card.role] ?? "#4a5a78" }}>
+                  {card.role}
+                </span>
+              )}
+              <span className={`${card.role ? "mt-3 size-[112px]" : "mt-7 size-[132px]"} flex shrink-0 items-center justify-center rounded-full`} style={{ background: `${tone}14`, color: tone }}>
+                <Icon size={card.role ? 66 : 78} weight="duotone" />
               </span>
               <p className="m-0 mt-5 text-[30px] leading-[34px] font-extrabold whitespace-pre-line text-[#0b1f55]">{card.title}</p>
               <p className="m-0 mt-3 font-semibold whitespace-pre-line text-[#4a5a78]" style={{ fontSize: noteSize, lineHeight: 1.3 }}>{card.note}</p>
             </div>
-            {i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap / 2 - 20, top: top - stairs / 2 + h / 2 - 20 }} />}
+            {arrows && i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap / 2 - 20, top: top - stairs / 2 + h / 2 - 20 }} />}
           </FinanceReveal>
         )
       })}
@@ -98,7 +109,7 @@ export function TwoWayLink({ x, y, w, label }: { x: number; y: number; w: number
 }
 
 /** Columns of bullet points joined by arrows; column `i` shows from beat `i + 1`. */
-export function ListCards({ cards, icons, beat, y, h }: { cards: readonly { title: string; items: readonly string[] }[]; icons: KctuIcon[]; beat: number; y: number; h: number }) {
+export function ListCards({ cards, icons, beat, y, h, arrows = true }: { cards: readonly { title: string; note?: string; role?: string; items: readonly string[] }[]; icons: KctuIcon[]; beat: number; y: number; h: number; arrows?: boolean }) {
   const gap = 54
   const w = (WIDTH - gap * (cards.length - 1)) / cards.length
   return (
@@ -110,10 +121,16 @@ export function ListCards({ cards, icons, beat, y, h }: { cards: readonly { titl
         return (
           <FinanceReveal key={card.title} show={beat >= i + 1}>
             <div className="flex flex-col items-center rounded-[28px] bg-white px-6 shadow-[0_14px_34px_rgba(11,31,85,0.10)]" style={{ ...at(x, y, w, h), borderTop: `10px solid ${tone}` }}>
-              <span className="mt-6 flex size-[104px] shrink-0 items-center justify-center rounded-full" style={{ background: `${tone}14`, color: tone }}>
+              {card.role && (
+                <span className="mt-4 rounded-full px-5 py-1 text-[20px] leading-[30px] font-extrabold whitespace-nowrap text-white" style={{ background: ROLE_TONES[card.role] ?? "#4a5a78" }}>
+                  {card.role}
+                </span>
+              )}
+              <span className="mt-3 flex size-[104px] shrink-0 items-center justify-center rounded-full" style={{ background: `${tone}14`, color: tone }}>
                 <Icon size={62} weight="duotone" />
               </span>
               <p className="m-0 mt-4 text-center text-[30px] leading-[34px] font-extrabold text-[#0b1f55]">{card.title}</p>
+              {card.note && <p className="m-0 mt-2 text-center text-[22px] leading-[28px] font-semibold text-[#4a5a78]">{card.note}</p>}
               <ul className="m-0 mt-5 flex list-none flex-col gap-4 self-stretch p-0">
                 {card.items.map((item) => (
                   <li key={item} className="flex gap-3 text-[25px] leading-[32px] font-semibold text-[#10192f]">
@@ -123,10 +140,19 @@ export function ListCards({ cards, icons, beat, y, h }: { cards: readonly { titl
                 ))}
               </ul>
             </div>
-            {i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap / 2 - 20, top: y + h / 2 - 20 }} />}
+            {arrows && i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap / 2 - 20, top: y + h / 2 - 20 }} />}
           </FinanceReveal>
         )
       })}
     </>
+  )
+}
+
+/** The role label on its own, for layouts that are not a row of cards. */
+export function RolePill({ role }: { role: string }) {
+  return (
+    <span className="rounded-full px-5 py-1 text-[22px] leading-[30px] font-extrabold whitespace-nowrap text-white" style={{ background: ROLE_TONES[role] ?? "#4a5a78" }}>
+      {role}
+    </span>
   )
 }

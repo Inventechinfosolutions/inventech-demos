@@ -210,6 +210,37 @@ export const BENEFITS = {
   valueFooter: "One Portal. Multiple Business Benefits.",
 } as const
 
+/** The benefits slide split for presenting, plus the end-to-end MSME journey. */
+export const BENEFIT_SPLIT = {
+  gets: { titleRight: "Benefits: What an MSME Can Get", highlight: "9 ways", subtitle: "the portal helps MSMEs grow and thrive" },
+  visit: {
+    titleRight: "Benefits: From Portal Visit to Action",
+    highlight: "5 steps",
+    subtitle: "for any MSME visiting the portal",
+    cards: [
+      { role: "MSME", title: "Visit", note: "Open the\nKarnataka MSME\nPortal" },
+      { role: "MSME", title: "Explore", note: "Use menus, links\nand announcements" },
+      { role: "MSME", title: "Search", note: "Find schemes,\nservices and\nresources" },
+      { role: "MSME", title: "View", note: "Access documents,\nFAQs and reports" },
+      { role: "MSME", title: "Act", note: "Apply, contact\nor register\nwhere needed" },
+    ],
+  },
+  journey: {
+    titleRight: "MSME Journey: From Sign-Up to Support",
+    highlight: "One login",
+    subtitle: "takes an MSME from registration to schemes and events",
+    cards: [
+      { role: "MSME", title: "Register", note: "With the Udyam\nnumber and OTP\n(Release 2)" },
+      { role: "MSME", title: "Complete\nProfile", note: "Add business\ndetails to the\nUdyam data" },
+      { role: "MSME", title: "Find a\nScheme", note: "Search and filter\nby eligibility\n(Release 2)" },
+      { role: "MSME", title: "Apply", note: "On the scheme’s\nofficial portal" },
+      { role: "Portal", title: "Send\nAlerts", note: "Updates and\ndeadlines by email\nand WhatsApp" },
+      { role: "MSME", title: "Join\nEvents", note: "Enrol for\nworkshops and\ntraining (Release 2)" },
+    ],
+    banner: "Final approval of any scheme happens on its official portal",
+  },
+} as const
+
 export const BENEFIT_GETS = [
   {
     id: "schemes",
@@ -293,6 +324,25 @@ export const CMS = {
   capabilities: "Key Capabilities",
   lifecycle: "Content Publishing Lifecycle",
   roles: "Role-Based Access",
+} as const
+
+/** The content management slide split for presenting. Lists reuse the CMS_ data. */
+export const CMS_SPLIT = {
+  flow: {
+    titleRight: "Content Management: Who Publishes and How",
+    highlight: "5 steps",
+    subtitle: "from writing content to keeping it up to date",
+    cards: [
+      { role: "Creator", title: "Create\nContent", note: "Adds or updates\ncontent" },
+      { role: "Creator", title: "Organise\nand Enrich", note: "Categorises, tags,\nuploads media and\nsets metadata" },
+      { role: "Reviewer + Approver", title: "Review and\nApprove", note: "Checks, then\napproves or\nrejects" },
+      { role: "Publisher", title: "Publish or\nSchedule", note: "Publishes now or\non a future date;\ncan unpublish" },
+      { role: "Publisher", title: "Maintain", note: "Revises, updates,\narchives or restores\nearlier versions" },
+    ],
+    banner: "Portal Admin manages users, roles, workflows and settings",
+  },
+  content: { titleRight: "Content Management: What Gets Published", highlight: "20 microsites", subtitle: "and seven types of content, managed in one system" },
+  tools: { titleRight: "Content Management: Tools for the Editors", highlight: "6 tools", subtitle: "that help the content team publish with confidence" },
 } as const
 
 export const CMS_CONTENT_TYPES = [
@@ -435,10 +485,10 @@ export const REGISTRATION = {
     highlight: "Udyam",
     subtitle: "registered MSMEs sign up and log in with their Udyam number",
     cards: [
-      { title: "Enter Number", note: "Enter Udyam\nRegistration Number" },
-      { title: "Validate", note: "System validates\nwith Udyam (API)" },
-      { title: "Get OTP", note: "Receive OTP on\nregistered mobile" },
-      { title: "Log In", note: "Verify OTP\nand log in" },
+      { role: "MSME", title: "Enter Number", note: "Types the Udyam\nRegistration Number" },
+      { role: "Portal + Udyam", title: "Check Number", note: "Validates it with\nUdyam (API)" },
+      { role: "Portal", title: "Send OTP", note: "To the registered\nmobile number" },
+      { role: "MSME", title: "Log In", note: "Enters the OTP\nand logs in" },
     ],
   },
   others: {
@@ -584,6 +634,13 @@ export const PROFILE = {
   failBody: "Correct the details (e.g., Udyam, GSTIN, PAN) and retry.",
   activateBody:
     "Manage your MSME profile, improve completeness and become discoverable for relevant searches, matchmaking and buyer enquiries.",
+} as const
+
+/** The business profile slide split for presenting. Lists reuse the PROFILE_ data. */
+export const PROFILE_SPLIT = {
+  create: { titleRight: "Business Profile: Log In and Add Your Details", highlight: "2 steps", subtitle: "for the MSME to start its business profile" },
+  verify: { titleRight: "Business Profile: Verification and Activation", highlight: "5 checks", subtitle: "by the portal before a profile goes live" },
+  manage: { titleRight: "Business Profile: Manage It and Get Discovered", highlight: "Get found", subtitle: "through search, matchmaking and buyer enquiries" },
 } as const
 
 export const PROFILE_DETAILS = [
@@ -1102,6 +1159,25 @@ export const DIRECTORIES = {
   outcome: "The Outcome",
 } as const
 
+/** The directories slide split for presenting. Lists reuse the DIRECTORY_ data. */
+export const DIRECTORY_SPLIT = {
+  pairs: { titleRight: "Business Directories: Anchor Units and Ancillary MSMEs", highlight: "Buyers & suppliers", subtitle: "find each other across Karnataka",
+    intros: ["Buyers: large industries publish what they need.", "Suppliers: MSMEs show what they can make and do."],
+    note: "SME Connect matches the two, for faster local supply chains; matched records appear here." },
+  export: { titleRight: "Business Directories: Showcasing Exporters", highlight: "Exporters", subtitle: "show their products and international markets" },
+  search: { titleRight: "Business Directories: Search, View and Download", highlight: "6 filters", subtitle: "for large industries, suppliers and buyers to find the right business",
+    filterLabels: { district: "District / Taluk", capability: "Capability / Product Keyword" } },
+  flow: { titleRight: "Business Directories: From Profile to Business Connection", highlight: "5 steps", subtitle: "for buyers, suppliers and exporters, from profile to opportunity",
+    register: "Buyers register as partners; suppliers and exporters use their Udyam login.",
+    steps: [
+      { role: "Business", title: "Register\nProfile" },
+      { role: "Business", title: "Keep It\nUpdated" },
+      { role: "Any user", title: "Search and\nFilter" },
+      { role: "Any user", title: "Discover\nOpportunities" },
+      { role: "Any user", title: "Connect" },
+    ] },
+} as const
+
 export const DIRECTORY_PANELS = [
   {
     id: "anchor",
@@ -1467,12 +1543,12 @@ export const BRAND_PRODUCTS = {
   highlight: "31 ODOP",
   subtitle: "products (One District One Product) under one brand",
   cards: [
-    { title: "Identify", note: "Department users\nand invited external\nusers pick products" },
-    { title: "Onboard", note: "Onboarding tasks,\nprogress updates\nand document\nuploads" },
-    { title: "Apply", note: "A form per product\ntype, open for set\ndates, with known\ndetails filled in" },
-    { title: "Display", note: "Approved units\nand products shown\nby category" },
-    { title: "Discover", note: "Public view with\nQR codes, and\nproduct or unit\nsearch" },
-    { title: "Review", note: "Feedback, surveys,\ndashboards\nand reports" },
+    { role: "Department", title: "Identify", note: "Department users\nand invited external\nusers pick products" },
+    { role: "Department", title: "Onboard", note: "Onboarding tasks,\nprogress updates\nand document\nuploads" },
+    { role: "MSME", title: "Apply", note: "A form per product\ntype, open for set\ndates, with known\ndetails filled in" },
+    { role: "Portal", title: "Display", note: "Approved units\nand products shown\nby category" },
+    { role: "Public", title: "Discover", note: "Public view with\nQR codes, and\nproduct or unit\nsearch" },
+    { role: "Department", title: "Review", note: "Feedback, surveys,\ndashboards\nand reports" },
   ],
   banner: "Traditional art, craft and culture products are included along with ODOP",
   takeaways: ["Automatic notifications", "SMS, email and WhatsApp", "Export to PDF, Excel, CSV and JSON"],
@@ -2294,11 +2370,11 @@ export const INSIGHTS = {
   highlight: "About 50",
   subtitle: "reports, with dashboards for officials",
   cards: [
-    { title: "Dashboards", note: "Key indicators" },
-    { title: "Drill Down", note: "Filter by date\nand district" },
-    { title: "Reports", note: "About 50 planned" },
-    { title: "Schedule", note: "Generated and\nshared automatically" },
-    { title: "Export", note: "PDF, Excel, CSV, JSON" },
+    { role: "Officials", title: "View Dashboards", note: "Key indicators" },
+    { role: "Officials", title: "Drill Down", note: "Filter by date\nand district" },
+    { role: "Portal", title: "Create Reports", note: "About 50 planned" },
+    { role: "Portal", title: "Share on Time", note: "Generated and\nshared automatically" },
+    { role: "Officials", title: "Export", note: "PDF, Excel, CSV, JSON" },
   ],
   stats: [
     { value: "25 lakh", label: "Udyam MSMEs in Karnataka, April 2026" },
@@ -2313,11 +2389,11 @@ export const SECURITY = {
   highlight: "VAPT",
   subtitle: "testing before every release and every quarter after",
   cards: [
-    { title: "Release 1", note: "Test before\ngo-live" },
-    { title: "Release 2", note: "Test before\ngo-live" },
-    { title: "Every quarter", note: "36 months of O&M\n(12 cycles)" },
-    { title: "Report", note: "Within 3 working\ndays of testing" },
-    { title: "Fix", note: "Within 5 working\ndays of the report" },
+    { role: "CERT-In auditor", title: "Test Release 1", note: "Test before\ngo-live" },
+    { role: "CERT-In auditor", title: "Test Release 2", note: "Test before\ngo-live" },
+    { role: "Agency", title: "Test Quarterly", note: "36 months of O&M\n(12 cycles)" },
+    { role: "Agency", title: "Report", note: "Within 3 working\ndays of testing" },
+    { role: "Agency", title: "Fix", note: "Within 5 working\ndays of the report" },
   ],
   banner: "Zero critical or high-severity vulnerabilities before go-live",
   takeaways: ["Central logs", "Real-time alerts", "GIGW & OWASP"],
@@ -2328,11 +2404,11 @@ export const OPERATIONS = {
   highlight: "36 months",
   subtitle: "of operations and maintenance",
   cards: [
-    { title: "Monitor", note: "Uptime and speed" },
-    { title: "Resolve", note: "Service desk" },
-    { title: "Update", note: "Security patches" },
-    { title: "Recover", note: "Backups" },
-    { title: "Enhance", note: "Approved changes" },
+    { role: "Agency", title: "Monitor", note: "Uptime and speed" },
+    { role: "Agency", title: "Resolve", note: "Service desk" },
+    { role: "Agency", title: "Update", note: "Security patches" },
+    { role: "Agency", title: "Recover", note: "Backups" },
+    { role: "Agency", title: "Enhance", note: "Approved changes" },
   ],
   takeaways: ["Secure access", "Better visibility", "Reliable service"],
 } as const
@@ -2344,13 +2420,13 @@ export const TIMELINE = {
   subtitle: "from start to full go-live, in two releases",
   weeks: ["Week 4", "Week 8", "Weeks 19–21", "Week 22", "Weeks 27–29", "Week 30", "Weeks 31–32"],
   cards: [
-    { title: "Study", note: "Requirements\nstudy" },
-    { title: "Design", note: "Prototype,\ntechnical design\nand setup" },
-    { title: "Build\nRelease 1", note: "Development,\nsystem and\nacceptance testing" },
-    { title: "Go-Live\nRelease 1", note: "First release\nin production" },
-    { title: "Build\nRelease 2", note: "Development,\nsystem and\nacceptance testing" },
-    { title: "Go-Live\nRelease 2", note: "Second release\nin production" },
-    { title: "Handover", note: "Manual, training,\nproject plan and\nlicence report" },
+    { role: "Agency", title: "Study", note: "Requirements\nstudy" },
+    { role: "Agency", title: "Design", note: "Prototype,\ntechnical design\nand setup" },
+    { role: "Agency", title: "Build\nRelease 1", note: "Development,\nsystem and\nacceptance testing" },
+    { role: "Agency + KCTU", title: "Go-Live\nRelease 1", note: "First release\nin production" },
+    { role: "Agency", title: "Build\nRelease 2", note: "Development,\nsystem and\nacceptance testing" },
+    { role: "Agency + KCTU", title: "Go-Live\nRelease 2", note: "Second release\nin production" },
+    { role: "Agency", title: "Handover", note: "Manual, training,\nproject plan and\nlicence report" },
   ],
   banner: "36 months of operations and maintenance after go-live",
   footnote: "Weeks are counted from the start of the assignment",
@@ -2361,10 +2437,10 @@ export const UDYAM_SIGNIN = {
   highlight: "Real-time",
   subtitle: "two-way API with the Government of India’s Udyam Portal",
   cards: [
-    { title: "Open the Portal", note: "Register or log in with\nUdyam Registration\nNumber" },
-    { title: "Check with Udyam", note: "Real-time identity\nand login validation" },
-    { title: "Verify by OTP", note: "Registered mobile\nnumber retrieved\nfrom Udyam" },
-    { title: "Bring in Data", note: "Map, validate and\nmigrate relevant\nMSME information" },
+    { role: "MSME", title: "Open the Portal", note: "Register or log in with\nUdyam Registration\nNumber" },
+    { role: "Portal + Udyam", title: "Check with Udyam", note: "Real-time identity\nand login validation" },
+    { role: "Portal", title: "Verify by OTP", note: "Registered mobile\nnumber retrieved\nfrom Udyam" },
+    { role: "Portal", title: "Bring in Data", note: "Map, validate and\nmigrate relevant\nMSME information" },
   ],
 } as const
 
@@ -2452,12 +2528,17 @@ export const AI_EXPECT = {
 } as const
 
 export const DIVIDERS = {
-  "topic-about": { title: "About the Portal", line: "Assessment, ecosystem, benefits and content management" },
-  "topic-registration": { title: "Registration and Profile", line: "Sign-up, secure access and the MSME business profile" },
+  "topic-about": { title: "About the Portal", line: "Assessment of the current portal and the MSME ecosystem" },
+  "topic-benefits": { title: "Benefits and MSME Journey", line: "What MSMEs gain and how they use the portal" },
+  "topic-cms": { title: "Content Management", line: "Publishing, microsites and content tools" },
+  "topic-registration": { title: "Registration and Profile", line: "Sign-up and secure access" },
+  "topic-profile": { title: "MSME Business Profile", line: "Details, verification, activation and discovery" },
   "topic-services": { title: "Services for MSMEs", line: "Central hub, government schemes and finance" },
   "topic-linkages": { title: "Business Linkages and Promotion", line: "Service providers, connections, directories, awards and Brand Karnataka" },
   "topic-ramp": { title: "RAMP Programme and Events", line: "Setup, proposals, events and fund tracking" },
   "topic-tools": { title: "Forms, Grievances and DPR", line: "Applications, feedback and project reports" },
+  "topic-plan": { title: "Implementation Plan", line: "Timeline, two releases and ongoing support" },
+  "topic-appendix": { title: "Appendix", line: "Detailed single-page views for reference" },
   "topic-assistant": { title: "AI Virtual Assistant", line: "Guidance for MSMEs in English and Kannada" },
   "topic-integrations": { title: "Government Integrations", line: "Udyam and other Central and State platforms" },
   "topic-notifications": { title: "Notifications and Communication", line: "Alerts, announcements and marketing collateral" },
@@ -2509,10 +2590,10 @@ export const RECORDS = {
   highlight: "Quick search",
   subtitle: "and version history for all managed content",
   cards: [
-    { title: "Upload", note: "Documents, photos\nand videos, with\norganisation and\nmetadata" },
-    { title: "Publish", note: "Announcements on\nschemes, events\nand news" },
-    { title: "Search", note: "Quick search and\nretrieval of\ndocuments" },
-    { title: "Track Versions", note: "Version history for\ndocuments and\ncollateral" },
+    { role: "KCTU / Dept", title: "Upload", note: "Documents, photos\nand videos, with\norganisation and\nmetadata" },
+    { role: "KCTU / Dept", title: "Publish", note: "Announcements on\nschemes, events\nand news" },
+    { role: "Users", title: "Search", note: "Quick search and\nretrieval of\ndocuments" },
+    { role: "Portal", title: "Track Versions", note: "Version history for\ndocuments and\ncollateral" },
   ],
   banner: "Communities and channels by sector, district or cluster",
 } as const
@@ -2529,26 +2610,39 @@ export const RELEASE_TAGS = {
   proposal: "Release 2 as per RFP",
   execution: "Release 2 as per RFP",
   tracker: "Release 2 as per RFP",
+  dirpairs: "Release 2 as per RFP",
+  direxport: "Release 2 as per RFP",
+  dirsearch: "Release 2 as per RFP",
+  dirflow: "Release 2 as per RFP",
   schemesearch: "Eligibility search: Release 2",
   schemematch: "Eligibility search: Release 2",
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "cms" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "hub" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "bdsp" | "connect" | "directories" | "circular" | "awards" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "bdsp" | "connect" | "directories" | "dirpairs" | "direxport" | "dirsearch" | "dirflow" |  "circular" | "awards" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
   { id: "topic-about", label: "Topic: About the Portal", beats: 1 },
   { id: "assessment", label: "Current-State Assessment", beats: 3 },
   { id: "ecosystem", label: "Ecosystem & Governance", beats: 4 },
-  { id: "benefits", label: "Benefits for MSMEs", beats: 4 },
-  { id: "cms", label: "Content Management & Microsites", beats: 4 },
+  { id: "topic-benefits", label: "Topic: Benefits and MSME Journey", beats: 1 },
+  { id: "bengets", label: "Benefits: What MSMEs Get", beats: 3 },
+  { id: "benvisit", label: "Benefits: Visit to Action", beats: 8 },
+  { id: "journey", label: "MSME Journey", beats: 8 },
+  { id: "topic-cms", label: "Topic: Content Management", beats: 1 },
+  { id: "cmsflow", label: "Content: Publishing", beats: 7 },
+  { id: "cmscontent", label: "Content: What Is Published", beats: 3 },
+  { id: "cmstools", label: "Content: Editor Tools", beats: 2 },
   { id: "topic-registration", label: "Topic: Registration and Profile", beats: 1 },
   { id: "regmsme", label: "Registration: MSMEs", beats: 7 },
   { id: "regothers", label: "Registration: Partners & Officers", beats: 3 },
   { id: "regsecurity", label: "Registration: Secure Access", beats: 3 },
   { id: "reggets", label: "Registration: What Users Get", beats: 3 },
-  { id: "profile", label: "MSME Business Profile", beats: 4 },
+  { id: "topic-profile", label: "Topic: MSME Business Profile", beats: 1 },
+  { id: "profcreate", label: "Profile: Log In & Details", beats: 3 },
+  { id: "profverify", label: "Profile: Verify & Activate", beats: 4 },
+  { id: "profmanage", label: "Profile: Manage & Grow", beats: 3 },
   { id: "topic-services", label: "Topic: Services for MSMEs", beats: 1 },
   { id: "hub", label: "MSME Central Service Hub", beats: 4 },
   { id: "schemepublish", label: "Schemes: Publishing", beats: 4 },
@@ -2559,7 +2653,10 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "topic-linkages", label: "Topic: Business Linkages and Promotion", beats: 1 },
   { id: "bdsp", label: "BDSP Marketplace", beats: 5 },
   { id: "connect", label: "SME Connect", beats: 5 },
-  { id: "directories", label: "Business Directories", beats: 5 },
+  { id: "dirpairs", label: "Directories: Anchor & Ancillary", beats: 4 },
+  { id: "direxport", label: "Directories: Exporters", beats: 4 },
+  { id: "dirsearch", label: "Directories: Search", beats: 4 },
+  { id: "dirflow", label: "Directories: Lifecycle", beats: 7 },
   { id: "circular", label: "Circular Economy", beats: 5 },
   { id: "awards", label: "MSME Awards", beats: 5 },
   { id: "brand", label: "Brand Karnataka", beats: 5 },
@@ -2594,12 +2691,18 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "insights", label: "Dashboards & Reports", beats: 7 },
   { id: "security", label: "Security & VAPT", beats: 8 },
   { id: "operations", label: "Platform Operations", beats: 7 },
+  { id: "topic-plan", label: "Topic: Implementation Plan", beats: 1 },
   { id: "timeline", label: "Implementation Timeline", beats: 9 },
   { id: "thanks", label: "Thank You", beats: 1 },
+  { id: "topic-appendix", label: "Topic: Appendix", beats: 1 },
   { id: "notifications", label: "Appendix: Notifications & Collateral", beats: 5 },
   { id: "assistant", label: "Appendix: AI Virtual Assistant", beats: 5 },
   { id: "integrations", label: "Appendix: Government Integrations", beats: 5 },
   { id: "admin", label: "Appendix: Administration & Operations", beats: 5 },
   { id: "access", label: "Appendix: Registration & Secure Access", beats: 4 },
   { id: "schemes", label: "Appendix: Government Schemes", beats: 5 },
+  { id: "directories", label: "Appendix: Business Directories", beats: 5 },
+  { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
+  { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
+  { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },
 ]

@@ -673,6 +673,19 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `schemesearch` | 4 — schemes split, search and filters | `src/slides/SchemeSplitSlides.tsx` |
 | `schemematch` | 5 — schemes split, match to application | `src/slides/SchemeSplitSlides.tsx` |
 | `schemelist` | 3 — schemes split, examples and highlights | `src/slides/SchemeSplitSlides.tsx` |
+| `dirpairs` | 4 — directories: anchor & ancillary | `src/slides/DirectorySplitSlides.tsx` |
+| `direxport` | 4 — directories: exporters | `src/slides/DirectorySplitSlides.tsx` |
+| `dirsearch` | 4 — directories: search | `src/slides/DirectorySplitSlides.tsx` |
+| `dirflow` | 7 — directories: lifecycle | `src/slides/DirectorySplitSlides.tsx` |
+| `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
+| `benvisit` | 8 — visit to action | `src/slides/BenefitSplitSlides.tsx` |
+| `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |
+| `cmsflow` | 7 — content management split, publishing | `src/slides/CmsSplitSlides.tsx` |
+| `cmscontent` | 3 — content management split, types and microsites | `src/slides/CmsSplitSlides.tsx` |
+| `cmstools` | 2 — content management split, editor tools | `src/slides/CmsSplitSlides.tsx` |
+| `profcreate` | 3 — business profile split, log in and details | `src/slides/ProfileSplitSlides.tsx` |
+| `profverify` | 4 — business profile split, checks and activation | `src/slides/ProfileSplitSlides.tsx` |
+| `profmanage` | 3 — business profile split, features and outcomes | `src/slides/ProfileSplitSlides.tsx` |
 | `products` | 9 — title, one product step per click, note, takeaways | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |
