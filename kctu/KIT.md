@@ -699,6 +699,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `evplan` | 5 — events: planning the calendar | `src/slides/EventsSplitSlides.tsx` |
 | `evpublish` | 5 — events: publishing | `src/slides/EventsSplitSlides.tsx` |
 | `evjoin` | 5 — events: registering (illustrative screen) | `src/slides/EventsSplitSlides.tsx` |
+| `exattend` | 6 — event execution: attendance | `src/slides/ExecutionSplitSlides.tsx` |
+| `exafter` | 4 — event execution: certificates and feedback | `src/slides/ExecutionSplitSlides.tsx` |
+| `exrecords` | 5 — event execution: records and reports | `src/slides/ExecutionSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
 | `benvisit` | 8 — visit to action | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |

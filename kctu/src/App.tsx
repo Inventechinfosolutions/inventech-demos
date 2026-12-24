@@ -41,6 +41,7 @@ import { ProposalOrderSlide, ProposalSubmitSlide, ProposalVerifySlide } from "@/
 import { ProposalSlide } from "@/slides/ProposalSlide"
 import { EventsJoinSlide, EventsPlanSlide, EventsPublishSlide } from "@/slides/EventsSplitSlides"
 import { EventsSlide } from "@/slides/EventsSlide"
+import { ExecutionAfterSlide, ExecutionAttendSlide, ExecutionRecordsSlide } from "@/slides/ExecutionSplitSlides"
 import { ExecutionSlide } from "@/slides/ExecutionSlide"
 import { TrackerSlide } from "@/slides/TrackerSlide"
 import { FormsSlide } from "@/slides/FormsSlide"
@@ -237,6 +238,12 @@ export default function App() {
               <FormsSlide beat={beat} />
             ) : slide === "tracker" ? (
               <TrackerSlide beat={beat} />
+            ) : slide === "exattend" ? (
+              <ExecutionAttendSlide beat={beat} />
+            ) : slide === "exafter" ? (
+              <ExecutionAfterSlide beat={beat} />
+            ) : slide === "exrecords" ? (
+              <ExecutionRecordsSlide beat={beat} />
             ) : slide === "execution" ? (
               <ExecutionSlide beat={beat} />
             ) : slide === "evplan" ? (

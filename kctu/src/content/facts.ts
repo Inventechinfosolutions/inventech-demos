@@ -2076,6 +2076,24 @@ export const EVENTS_ROLES = [
   { id: "msme", name: "MSME", text: "Discovers and registers for events." },
 ] as const
 
+export const EXECUTION_SPLIT = {
+  attend: { titleRight: "Event Execution: Marking Attendance", highlight: "3 ways", subtitle: "for the Implementation Agency to record who attended",
+    conduct: "The agency runs the approved workshop, seminar or training, then records attendance",
+    ways: [["Scan a QR code", "Each participant is marked on the spot"], ["Mark in the portal", "Tick participants in the back office"], ["Upload in bulk", "Using the Excel template"]],
+    result: ["One participation record", "Participant details and attendance, saved against the event"] },
+  after: { titleRight: "Event Execution: Certificates and Feedback", highlight: "After the event", subtitle: "certificates go out and feedback comes in",
+    certificate: { role: "Portal", title: "Certificate shared", programme: "RAMP", heading: "Certificate of Participation", note: "Issued to eligible participants after completion" },
+    feedback: { role: "MSME", title: "Feedback given", note: "Forms and surveys with different question types, set up by the admin", question: "How was the programme?" },
+    sample: "Illustrative sample",
+    message: "Participants can be messaged by SMS, email or WhatsApp, one at a time or in bulk" },
+  records: { titleRight: "Event Execution: Records and Reports", highlight: "Every event", subtitle: "stays on record for the MSME and the Department",
+    steps: [
+      { role: "Portal", title: "Update MSME\nProfile", note: "Events, workshops\nand training appear\non completion" },
+      { role: "Officials", title: "Add Event\nDocuments", note: "Reports and other\ndocuments uploaded\nagainst each event" },
+      { role: "DIC", title: "Review\nReports", note: "Attendance, certificates\nand feedback, with\ndynamic reports\nand graphs" },
+    ] },
+} as const
+
 export const EXECUTION = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "Event Execution: Attendance, Certificates & Feedback",
@@ -2895,6 +2913,9 @@ export const RECORDS = {
 
 /** Release labels taken from the release plan table in the RFP. */
 export const RELEASE_TAGS = {
+  exattend: "Release 2 as per RFP",
+  exafter: "Release 2 as per RFP",
+  exrecords: "Release 2 as per RFP",
   evplan: "Release 2 as per RFP",
   evpublish: "Release 2 as per RFP",
   evjoin: "Release 2 as per RFP",
@@ -2942,7 +2963,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3021,7 +3042,9 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "evplan", label: "Events: Planning", beats: 5 },
   { id: "evpublish", label: "Events: Publishing", beats: 5 },
   { id: "evjoin", label: "Events: Registering", beats: 5 },
-  { id: "execution", label: "Event Execution", beats: 5 },
+  { id: "exattend", label: "Execution: Attendance", beats: 6 },
+  { id: "exafter", label: "Execution: Certificates & Feedback", beats: 4 },
+  { id: "exrecords", label: "Execution: Records & Reports", beats: 5 },
   { id: "tracker", label: "Physical & Financial Tracker", beats: 5 },
   { id: "topic-tools", label: "Topic: Forms, Grievances and DPR", beats: 1 },
   { id: "forms", label: "Dynamic Forms & Surveys", beats: 5 },
@@ -3064,6 +3087,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "ramp", label: "Appendix: RAMP Programme Setup", beats: 5 },
   { id: "proposal", label: "Appendix: IA Proposal & Work Order", beats: 5 },
   { id: "events", label: "Appendix: Events & Training", beats: 5 },
+  { id: "execution", label: "Appendix: Event Execution", beats: 5 },
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },
