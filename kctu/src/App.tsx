@@ -45,6 +45,7 @@ import { ExecutionAfterSlide, ExecutionAttendSlide, ExecutionRecordsSlide } from
 import { ExecutionSlide } from "@/slides/ExecutionSlide"
 import { FundReleaseSlide, FundSpendSlide, FundViewSlide } from "@/slides/TrackerSplitSlides"
 import { TrackerSlide } from "@/slides/TrackerSlide"
+import { FormAdaptSlide, FormBuildSlide, FormCollectSlide } from "@/slides/FormsSplitSlides"
 import { FormsSlide } from "@/slides/FormsSlide"
 import { GrievanceSlide } from "@/slides/GrievanceSlide"
 import { DprSlide } from "@/slides/DprSlide"
@@ -235,6 +236,12 @@ export default function App() {
               <DprSlide beat={beat} />
             ) : slide === "grievance" ? (
               <GrievanceSlide beat={beat} />
+            ) : slide === "formbuild" ? (
+              <FormBuildSlide beat={beat} />
+            ) : slide === "formadapt" ? (
+              <FormAdaptSlide beat={beat} />
+            ) : slide === "formcollect" ? (
+              <FormCollectSlide beat={beat} />
             ) : slide === "forms" ? (
               <FormsSlide beat={beat} />
             ) : slide === "fundrelease" ? (

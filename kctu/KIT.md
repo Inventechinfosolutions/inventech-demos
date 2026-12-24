@@ -705,6 +705,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `fundrelease` | 6 — RAMP funds: request to district | `src/slides/TrackerSplitSlides.tsx` |
 | `fundspend` | 6 — RAMP funds: spending and approval | `src/slides/TrackerSplitSlides.tsx` |
 | `fundview` | 4 — RAMP funds: at a glance (illustrative figures) | `src/slides/TrackerSplitSlides.tsx` |
+| `formbuild` | 4 — dynamic forms: building (illustrative) | `src/slides/FormsSplitSlides.tsx` |
+| `formadapt` | 4 — dynamic forms: conditional example | `src/slides/FormsSplitSlides.tsx` |
+| `formcollect` | 5 — dynamic forms: publish and analyse | `src/slides/FormsSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
 | `benvisit` | 8 — visit to action | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |

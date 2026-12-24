@@ -2212,6 +2212,23 @@ export const TRACKER_NOTES = [
   "UC and EC generation is supported\nat district and Directorate levels.",
 ] as const
 
+export const FORMS_SPLIT = {
+  build: { titleRight: "Dynamic Forms: Building a Form", highlight: "Admin", subtitle: "builds any form without custom development",
+    uses: "For applications, registration, data collection, feedback and surveys",
+    palette: "Add a field", fields: ["Text box", "Dropdown", "Date", "Number", "File upload", "Checkbox, etc."],
+    canvas: "MSME Application Form (draft)", sections: ["Business details", "Project details"],
+    rules: ["Show or hide fields based on answers", "Ask conditional questions", "Organise into multiple sections", "Repeat sections when needed"] },
+  adapt: { titleRight: "Dynamic Forms: A Form that Adapts", highlight: "MSME", subtitle: "sees only the questions that apply",
+    sample: "Illustrative example", before: "Before choosing a support type", after: "After choosing “Machinery Upgrade”", selected: "Machinery Upgrade",
+    note: "This shows the form capability; it is not a separate approval workflow" },
+  collect: { titleRight: "Dynamic Forms: Publish, Collect and Analyse", highlight: "3 steps", subtitle: "from a finished form to a decision",
+    steps: [
+      { role: "Admin", title: "Publish or\nShare", note: "On the portal, or with\nchosen MSMEs,\ndepartments or districts;\nfor applications, with a\nregistration window" },
+      { role: "Stakeholders", title: "Submit", note: "Filled in online or\nuploaded in bulk with\ntemplates; known details\nfilled in for applications" },
+      { role: "Admin", title: "Analyse", note: "Dynamic reports,\ncharts and graphs;\ndifferent question types\nfor feedback and surveys" },
+    ] },
+} as const
+
 export const FORMS = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "Dynamic Forms, Applications & Surveys",
@@ -2994,7 +3011,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3081,7 +3098,9 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "fundspend", label: "Funds: Spending & Approval", beats: 6 },
   { id: "fundview", label: "Funds: At a Glance", beats: 4 },
   { id: "topic-tools", label: "Topic: Forms, Grievances and DPR", beats: 1 },
-  { id: "forms", label: "Dynamic Forms & Surveys", beats: 5 },
+  { id: "formbuild", label: "Forms: Building", beats: 4 },
+  { id: "formadapt", label: "Forms: Adapting", beats: 4 },
+  { id: "formcollect", label: "Forms: Publish & Analyse", beats: 5 },
   { id: "grievance", label: "Feedback & Grievance", beats: 5 },
   { id: "dpr", label: "AI-Based DPR", beats: 5 },
   { id: "topic-assistant", label: "Topic: AI Virtual Assistant", beats: 1 },
@@ -3123,6 +3142,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "events", label: "Appendix: Events & Training", beats: 5 },
   { id: "execution", label: "Appendix: Event Execution", beats: 5 },
   { id: "tracker", label: "Appendix: Physical & Financial Tracker", beats: 5 },
+  { id: "forms", label: "Appendix: Dynamic Forms & Surveys", beats: 5 },
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },
