@@ -39,6 +39,7 @@ import { RampBuildSlide, RampOfferSlide, RampStepsSlide, RampTargetsSlide } from
 import { RampSlide } from "@/slides/RampSlide"
 import { ProposalOrderSlide, ProposalSubmitSlide, ProposalVerifySlide } from "@/slides/ProposalSplitSlides"
 import { ProposalSlide } from "@/slides/ProposalSlide"
+import { EventsJoinSlide, EventsPlanSlide, EventsPublishSlide } from "@/slides/EventsSplitSlides"
 import { EventsSlide } from "@/slides/EventsSlide"
 import { ExecutionSlide } from "@/slides/ExecutionSlide"
 import { TrackerSlide } from "@/slides/TrackerSlide"
@@ -216,7 +217,7 @@ export default function App() {
               <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
-            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-circular" || slide === "topic-awards" || slide === "topic-brand" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-circular" || slide === "topic-awards" || slide === "topic-brand" || slide === "topic-events" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
               <DividerSlide id={slide} />
             ) : slide === "aiask" ? (
               <AiAskSlide beat={beat} />
@@ -238,6 +239,12 @@ export default function App() {
               <TrackerSlide beat={beat} />
             ) : slide === "execution" ? (
               <ExecutionSlide beat={beat} />
+            ) : slide === "evplan" ? (
+              <EventsPlanSlide beat={beat} />
+            ) : slide === "evpublish" ? (
+              <EventsPublishSlide beat={beat} />
+            ) : slide === "evjoin" ? (
+              <EventsJoinSlide beat={beat} />
             ) : slide === "events" ? (
               <EventsSlide beat={beat} />
             ) : slide === "propsubmit" ? (

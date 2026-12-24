@@ -696,6 +696,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `propsubmit` | 5 — proposals: submitting | `src/slides/ProposalSplitSlides.tsx` |
 | `propverify` | 5 — proposals: DIC verification | `src/slides/ProposalSplitSlides.tsx` |
 | `proporder` | 6 — proposals: work order to implementation | `src/slides/ProposalSplitSlides.tsx` |
+| `evplan` | 5 — events: planning the calendar | `src/slides/EventsSplitSlides.tsx` |
+| `evpublish` | 5 — events: publishing | `src/slides/EventsSplitSlides.tsx` |
+| `evjoin` | 5 — events: registering (illustrative screen) | `src/slides/EventsSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
 | `benvisit` | 8 — visit to action | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |

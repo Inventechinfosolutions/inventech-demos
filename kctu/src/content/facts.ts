@@ -2010,6 +2010,35 @@ export const PROPOSAL_OUTCOMES = [
   "Authorized implementation of\nRAMP activities (events, workshops,\ntraining, etc.)",
 ] as const
 
+export const EVENTS_SPLIT = {
+  plan: { titleRight: "Events and Training: Planning the Calendar", highlight: "Officials", subtitle: "set categories and targets before events are run",
+    steps: [
+      { role: "Officials", title: "Set Event\nCategories", note: "By scheme and\nintervention: workshops,\nseminars, training\nand awareness" },
+      { role: "Officials", title: "Set\nTargets", note: "Number of events and\nparticipants; physical\nand financial;\nstatewide and\nby district" },
+      { role: "Officials", title: "Build the\nCalendar", note: "By district, month,\nquarter and year" },
+    ],
+    note: "Training attended by internal officials is also monitored" },
+  publish: { titleRight: "Events and Training: From Plan to Published Event", highlight: "3 steps", subtitle: "take an event live on the portal",
+    steps: [
+      { role: "IA", title: "Create the\nEvent", note: "Under an approved\nintervention and component:\ntitle and description,\ndate, time and venue,\ndistrict, capacity,\nregistration deadline" },
+      { role: "DIC", title: "Approve", note: "Department officials\ncheck the event\nbefore publication" },
+      { role: "Portal", title: "Publish", note: "Event details with\nbrochures, banners\nand other\nmarketing material" },
+    ],
+    warn: "Only approved interventions and components can have events" },
+  join: { titleRight: "Events and Training: Finding and Registering", highlight: "MSME", subtitle: "finds an event and registers in a few clicks",
+    sample: "Illustrative screen", listTitle: "Upcoming Events", register: "Register",
+    events: [
+      ["ZED Awareness Workshop", "15 Mar 2027", "Bengaluru"],
+      ["LEAN Manufacturing Training", "22 Mar 2027", "Mysuru"],
+      ["Technology Adoption Seminar", "28 Mar 2027", "Hubballi"],
+    ],
+    points: [
+      ["Register", "Online within the registration timeline, or on the spot"],
+      ["Get confirmed", "Registration recorded; confirmation and reminders by SMS, email or WhatsApp"],
+      ["Get suggestions", "Events recommended from the MSME profile and past participation"],
+    ] },
+} as const
+
 export const EVENTS = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "Events, Workshops & Training: Scheduling and Enrolment",
@@ -2795,7 +2824,8 @@ export const DIVIDERS = {
   "topic-schemes": { title: "Government Schemes", line: "Publishing, search, eligibility and application" },
   "topic-finance": { title: "Access to Finance", line: "Finance options, loan requests and partner banks" },
   "topic-linkages": { title: "BDSP Marketplace", line: "Find, compare and hire business service providers" },
-  "topic-ramp": { title: "RAMP Programme and Events", line: "Setup, proposals, events and fund tracking" },
+  "topic-ramp": { title: "RAMP Programme", line: "Interventions, targets and proposals" },
+  "topic-events": { title: "RAMP: Events and Training", line: "Plan, publish and join events, workshops and training" },
   "topic-tools": { title: "Forms, Grievances and DPR", line: "Applications, feedback and project reports" },
   "topic-plan": { title: "Implementation Plan", line: "Timeline, two releases and ongoing support" },
   "topic-appendix": { title: "Appendix", line: "Detailed single-page views for reference" },
@@ -2865,6 +2895,9 @@ export const RECORDS = {
 
 /** Release labels taken from the release plan table in the RFP. */
 export const RELEASE_TAGS = {
+  evplan: "Release 2 as per RFP",
+  evpublish: "Release 2 as per RFP",
+  evjoin: "Release 2 as per RFP",
   propsubmit: "Release 2 as per RFP",
   propverify: "Release 2 as per RFP",
   proporder: "Release 2 as per RFP",
@@ -2909,7 +2942,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -2976,7 +3009,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "bkcycle", label: "Brand Karnataka: Promotion Cycle", beats: 8 },
   { id: "bktools", label: "Brand Karnataka: Tools & Outcomes", beats: 5 },
   { id: "products", label: "Brand Karnataka Products", beats: 9 },
-  { id: "topic-ramp", label: "Topic: RAMP Programme and Events", beats: 1 },
+  { id: "topic-ramp", label: "Topic: RAMP Programme", beats: 1 },
   { id: "rampoffer", label: "RAMP: Interventions", beats: 5 },
   { id: "rampbuild", label: "RAMP: Programme Structure", beats: 7 },
   { id: "ramptargets", label: "RAMP: Targets", beats: 4 },
@@ -2984,7 +3017,10 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "propsubmit", label: "Proposals: Submitting", beats: 5 },
   { id: "propverify", label: "Proposals: DIC Verification", beats: 5 },
   { id: "proporder", label: "Proposals: Work Order", beats: 6 },
-  { id: "events", label: "Events & Training", beats: 5 },
+  { id: "topic-events", label: "Topic: RAMP Events and Training", beats: 1 },
+  { id: "evplan", label: "Events: Planning", beats: 5 },
+  { id: "evpublish", label: "Events: Publishing", beats: 5 },
+  { id: "evjoin", label: "Events: Registering", beats: 5 },
   { id: "execution", label: "Event Execution", beats: 5 },
   { id: "tracker", label: "Physical & Financial Tracker", beats: 5 },
   { id: "topic-tools", label: "Topic: Forms, Grievances and DPR", beats: 1 },
@@ -3027,6 +3063,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "brand", label: "Appendix: Brand Karnataka", beats: 5 },
   { id: "ramp", label: "Appendix: RAMP Programme Setup", beats: 5 },
   { id: "proposal", label: "Appendix: IA Proposal & Work Order", beats: 5 },
+  { id: "events", label: "Appendix: Events & Training", beats: 5 },
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },
