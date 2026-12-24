@@ -673,10 +673,22 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `schemesearch` | 4 — schemes split, search and filters | `src/slides/SchemeSplitSlides.tsx` |
 | `schemematch` | 5 — schemes split, match to application | `src/slides/SchemeSplitSlides.tsx` |
 | `schemelist` | 3 — schemes split, examples and highlights | `src/slides/SchemeSplitSlides.tsx` |
-| `dirpairs` | 4 — directories: anchor & ancillary | `src/slides/DirectorySplitSlides.tsx` |
-| `direxport` | 4 — directories: exporters | `src/slides/DirectorySplitSlides.tsx` |
-| `dirsearch` | 4 — directories: search | `src/slides/DirectorySplitSlides.tsx` |
-| `dirflow` | 7 — directories: lifecycle | `src/slides/DirectorySplitSlides.tsx` |
+| `dirintro` | 5 — directories: overview | `src/slides/DirectorySplitSlides.tsx` |
+| `dirpairs` | 5 — directories: buyers & suppliers | `src/slides/DirectorySplitSlides.tsx` |
+| `dirjoin` | 7 — directories: getting listed as exporter | `src/slides/DirectorySplitSlides.tsx` |
+| `dirsearch` | 4 — directories: search (illustrative screen) | `src/slides/DirectorySplitSlides.tsx` |
+| `diradmin` | 5 — directories: admin & reports | `src/slides/DirectorySplitSlides.tsx` |
+| `ceidea` | 5 — circular economy: the idea | `src/slides/CircularSplitSlides.tsx` |
+| `celist` | 4 — circular economy: listing waste (illustrative screen) | `src/slides/CircularSplitSlides.tsx` |
+| `cerecycler` | 7 — circular economy: recycler journey | `src/slides/CircularSplitSlides.tsx` |
+| `cemonitor` | 4 — circular economy: department monitoring | `src/slides/CircularSplitSlides.tsx` |
+| `awsetup` | 3 — awards: setting up | `src/slides/AwardsSplitSlides.tsx` |
+| `awapply` | 5 — awards: applying | `src/slides/AwardsSplitSlides.tsx` |
+| `awjudge` | 7 — awards: choosing winners | `src/slides/AwardsSplitSlides.tsx` |
+| `awreport` | 4 — awards: reports and impact | `src/slides/AwardsSplitSlides.tsx` |
+| `bkwhy` | 4 — Brand Karnataka: why | `src/slides/BrandSplitSlides.tsx` |
+| `bkcycle` | 8 — Brand Karnataka: promotion cycle | `src/slides/BrandSplitSlides.tsx` |
+| `bktools` | 5 — Brand Karnataka: tools and outcomes | `src/slides/BrandSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
 | `benvisit` | 8 — visit to action | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |

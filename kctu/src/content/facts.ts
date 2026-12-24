@@ -1248,20 +1248,47 @@ export const DIRECTORIES = {
 
 /** The directories slide split for presenting. Lists reuse the DIRECTORY_ data. */
 export const DIRECTORY_SPLIT = {
-  pairs: { titleRight: "Business Directories: Anchor Units and Ancillary MSMEs", highlight: "Buyers & suppliers", subtitle: "find each other across Karnataka",
-    intros: ["Buyers: large industries publish what they need.", "Suppliers: MSMEs show what they can make and do."],
-    note: "SME Connect matches the two, for faster local supply chains; matched records appear here." },
-  export: { titleRight: "Business Directories: Showcasing Exporters", highlight: "Exporters", subtitle: "show their products and international markets" },
-  search: { titleRight: "Business Directories: Search, View and Download", highlight: "6 filters", subtitle: "for large industries, suppliers and buyers to find the right business",
-    filterLabels: { district: "District / Taluk", capability: "Capability / Product Keyword" } },
-  flow: { titleRight: "Business Directories: From Profile to Business Connection", highlight: "5 steps", subtitle: "for buyers, suppliers and exporters, from profile to opportunity",
-    register: "Buyers register as partners; suppliers and exporters use their Udyam login.",
+  intro: { titleRight: "Business Directories: Three Directories, One Place", highlight: "3 directories", subtitle: "one place to find the right business in Karnataka",
+    listed: "Who is listed", searches: "Who searches",
+    cards: [
+      { title: "Anchor Unit Directory", what: "What large industries need to buy", listed: "Large industries", searches: "MSMEs looking for buyers" },
+      { title: "Ancillary MSME Directory", what: "What MSMEs can make and do", listed: "MSMEs that supply components or services", searches: "Large industries looking for suppliers" },
+      { title: "Exporters Directory", what: "What MSMEs sell abroad, and where", listed: "MSMEs that export", searches: "Buyers in India and abroad" },
+    ],
+    note: "Businesses keep their own profiles up to date." },
+  pairs: { titleRight: "Business Directories: Buyers Meet Suppliers", highlight: "Buyers & suppliers", subtitle: "find each other across Karnataka",
+    need: { role: "Large industry", ask: "“I need this”" },
+    make: { role: "MSME", ask: "“I can make this”" },
+    match: "SME Connect\nmatches\nthe two",
+    note: "Matched pairs appear in the directory: faster local supply chains and stronger clusters" },
+  join: { titleRight: "Business Directories: Becoming a Listed Exporter", highlight: "5 steps", subtitle: "from Udyam login to the Exporters Directory",
     steps: [
-      { role: "Business", title: "Register\nProfile" },
-      { role: "Business", title: "Keep It\nUpdated" },
-      { role: "Any user", title: "Search and\nFilter" },
-      { role: "Any user", title: "Discover\nOpportunities" },
-      { role: "Any user", title: "Connect" },
+      { role: "MSME", title: "Log In", note: "With the Udyam\nRegistration Number" },
+      { role: "MSME", title: "Tick\nExporter", note: "In the business profile;\nthe export fields\nthen appear" },
+      { role: "MSME", title: "Add Export\nDetails", note: "Enterprise name\nIEC number\nProduct categories\nTarget countries\nTurnover range" },
+      { role: "MSME", title: "Upload\nFiles", note: "IEC certificate\n(mandatory)\nUp to 5 product images\nPDF catalogue\n(optional)" },
+      { role: "Portal", title: "Get\nListed", note: "The exporter shows in\nthe Exporters Directory" },
+    ],
+    warn: "Listed only after all required details are submitted, including the IEC certificate" },
+  search: { titleRight: "Business Directories: Search, View and Download", highlight: "Public users", subtitle: "search, filter, view and download",
+    sample: "Illustrative screen", placeholder: "Search by business name or product keyword", download: "Download list", views: ["Grid", "List"],
+    tabs: ["Anchor Units", "Ancillary MSMEs", "Exporters"],
+    sidebar: ["Business name", "Product keyword", "District / Taluk", "Export country"],
+    results: [
+      { name: "Sample Exporter A", district: "Mysuru", markets: ["UAE", "Germany"] },
+      { name: "Sample Exporter B", district: "Belagavi", markets: ["USA", "Japan"] },
+      { name: "Sample Exporter C", district: "Tumakuru", markets: ["UK", "Singapore"] },
+    ],
+    filters: [
+      { title: "Anchor Units: filter by", text: "Name · Sector · District · Requirements" },
+      { title: "Ancillary MSMEs: filter by", text: "Capability · Sector · Location · Certification (ISO, ZED)" },
+      { title: "Exporters: filter by", text: "Name · Product · District / Taluk · Export country" },
+    ] },
+  admin: { titleRight: "Business Directories: Managing Listings and Reports", highlight: "Admin", subtitle: "keeps the listings reliable and reports on them",
+    steps: [
+      { role: "Admin", title: "Keep Listings\nReliable", note: "Exporters by district and sector,\nwith history and last update date.\nDeactivate a profile when needed." },
+      { role: "Admin", title: "See the\nNumbers", note: "Exporters by district and category.\nMost exported product categories." },
+      { role: "Admin", title: "Publish\nReports", note: "Excel, PDF or CSV.\nWeekly and monthly reports.\nAnnual export directory,\nready to print." },
     ] },
 } as const
 
@@ -1391,6 +1418,38 @@ export const DIRECTORY_OUTCOMES = [
   { id: "release", text: "Part of\nRelease 2", icon: "calendar" },
 ] as const
 
+export const CIRCULAR_SPLIT = {
+  idea: { titleRight: "Circular Economy: Waste Becomes a Resource", highlight: "One MSME’s waste", subtitle: "becomes another business’s resource",
+    cards: [
+      { role: "MSME", title: "List Waste", note: "Puts recyclable waste\non the portal instead\nof throwing it away" },
+      { role: "Portal", title: "Waste\nExchange", note: "Shows the listings to\nrecyclers approved by\nthe Department" },
+      { role: "Recycler", title: "Recover and\nReuse", note: "Contacts the MSME,\ncollects the waste and\nputs it back to use" },
+    ] },
+  list: { titleRight: "Circular Economy: Listing Your Waste", highlight: "MSME", subtitle: "lists waste, then updates it as it is cleared",
+    sample: "Illustrative screen", formTitle: "Waste Exchange: new listing", login: "Log in with Udyam-linked credentials",
+    fields: [
+      ["Waste name / type", "Aluminium scrap (e.g. metal, plastic, e-waste)"],
+      ["Unit of measurement", "Kilograms"],
+      ["Quantity available", "500"],
+      ["Location", "District / Taluk"],
+      ["Recycle type", "Reuse / Recycle / Recover"],
+      ["Contact information", "Name, phone and email"],
+    ],
+    publish: "Publish listing", statusTitle: "Then keep the status up to date",
+    status: [["Cleared quantity", "300 kg"], ["Pending quantity", "200 kg"], ["Date of clearance", "DD / MM / YYYY"]] },
+  recycler: { titleRight: "Circular Economy: From Approval to Collection", highlight: "5 steps", subtitle: "for a recycler, with two Department checks",
+    steps: [
+      { role: "Recycler", title: "Register", note: "On the portal,\nas a recycler" },
+      { role: "Department", title: "Approve", note: "First approval,\nso the recycler\ncan log in" },
+      { role: "Recycler", title: "Upload\nDocuments", note: "Business registration,\nPCB licence, GST\nand other licences.\nProfile: waste types,\ncollection and transport,\ncertifications, linked\nMSMEs or clusters." },
+      { role: "Department", title: "Verify and\nApprove", note: "Checks the\ncredentials and\ndocuments" },
+      { role: "Recycler", title: "Find and\nContact", note: "Filter by waste type,\nlocation, quantity.\nContact the MSME by\nSMS, WhatsApp\nor email, and\narrange collection." },
+    ],
+    warn: "Waste listings open to a recycler only after Department verification and approval" },
+  monitor: { titleRight: "Circular Economy: Department Monitoring", highlight: "Department", subtitle: "tracks every listing, recycler and clearance",
+    tiles: ["Recycler registrations and approvals", "Waste listings across locations", "Cleared and pending quantities", "Recycler engagement and activity", "Waste clearance analytics and reports"] },
+} as const
+
 export const CIRCULAR = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "Circular Economy: Recycler & MSME Discovery",
@@ -1500,6 +1559,38 @@ export const CIRCULAR_OUTCOMES = [
   { id: "green", text: "Encourages green and\nsustainable manufacturing", icon: "chart" },
   { id: "release", text: "Planned under\nRelease 2", icon: "release" },
 ] as const
+
+export const AWARDS_SPLIT = {
+  setup: { titleRight: "MSME Awards: Setting Up the Award", highlight: "Department", subtitle: "sets the rules, then invites MSMEs to apply",
+    panel: "Set up the award",
+    items: ["Multiple award categories", "Eligibility for each category", "Evaluation criteria", "Budget for each category", "Application timeline", "Application forms, with new fields added as needed", "Certificate template upload"],
+    invite: "Invite MSMEs", publish: "Publish the award notification on the portal", notify: "Notify eligible MSMEs by", channels: ["SMS", "Email", "WhatsApp"] },
+  apply: { titleRight: "MSME Awards: Applying for an Award", highlight: "MSME", subtitle: "applies without typing the same details twice",
+    existing: ["Registered MSME", "Logs in"], filled: ["Portal fills in", "Profile details from the central database"],
+    fresh: ["New MSME", "Registers on the portal"], profile: ["Completes", "the basic profile"],
+    submit: ["Submits", "Award-specific details and documents"],
+    note: "Applying for several categories? Common details are asked only once" },
+  judge: { titleRight: "MSME Awards: From Application to Winner", highlight: "5 steps", subtitle: "from a submitted application to an award certificate",
+    steps: [
+      { role: "Department", title: "Scrutinise", note: "Applications and\ndocuments checked\nagainst the criteria\nand eligibility" },
+      { role: "Portal", title: "Score", note: "Scores calculated\nautomatically from\nthe application data" },
+      { role: "Portal", title: "Rank", note: "MSMEs ranked in\neach award category,\nshowing the top\nperformers" },
+      { role: "Department", title: "Decide", note: "Winners approved\nthrough the\nprescribed process" },
+      { role: "Portal", title: "Recognise", note: "Results published,\ncertificates generated,\napplicants told by\nSMS, email or\nWhatsApp" },
+    ],
+    warn: "Automated scores support the evaluation; the Department makes the final award decision" },
+  report: { titleRight: "MSME Awards: Dashboards, Reports and Impact", highlight: "Department & public", subtitle: "see how the awards are doing",
+    tiles: [
+      ["Dashboards", "Public and internal views, linked to the portal dashboard"],
+      ["Drill-down reports", "By award category and applicant profile"],
+      ["Custom charts", "Users pick the data and arrange their dashboard"],
+      ["Scheduled reports", "Generated and shared with internal users"],
+      ["Exports", "PDF, Excel, CSV and JSON"],
+      ["Budget used", "Utilisation worked out for each category"],
+      ["Feedback and surveys", "Admin builds forms with different question types"],
+      ["Messages", "Single or bulk, with automatic notifications"],
+    ] },
+} as const
 
 export const AWARDS = {
   titleLeft: "Karnataka MSME Portal –",
@@ -1623,6 +1714,26 @@ export const BRAND = {
   capabilities: "Key Capabilities",
   outcome: "The Outcome",
   release: "Planned under\nRelease 2",
+} as const
+
+export const BRAND_SPLIT = {
+  why: { titleRight: "Brand Karnataka: One Brand for Karnataka’s MSMEs", highlight: "Made in Karnataka", subtitle: "one identity for national and global markets",
+    microsite: "A Brand Karnataka microsite, linked to the MSME portal",
+    support: "Directorate of MSME support: branding and promotion, market access, quality certification and a programme registration link" },
+  cycle: { titleRight: "Brand Karnataka: The Promotion Cycle", highlight: "6 steps", subtitle: "take a Karnataka story to the market",
+    steps: [
+      { role: "Agency", title: "Plan", note: "With designated\nagencies: target\naudiences and\npriorities" },
+      { role: "Agency", title: "Create", note: "Success stories,\narticles, videos,\nphotos, infographics\nand creatives" },
+      { role: "KCTU / Dept", title: "Approve", note: "Reviews content;\nconsent and\nattribution for\ncontributions" },
+      { role: "Agency", title: "Publish", note: "MSME portal,\nsocial media,\nlanding pages\nand campaigns" },
+      { role: "MSME", title: "Engage", note: "Shares stories,\njoins in and\ncontributes\ncontent" },
+      { role: "Agency", title: "Measure", note: "Portal traffic,\nreach, engagement\nand conversion" },
+    ],
+    loop: "What is measured shapes the next plan" },
+  tools: { titleRight: "Brand Karnataka: Where and How We Promote", highlight: "8 tools", subtitle: "for the Agency to promote MSMEs, with KCTU",
+    channels: "Where it reaches people", activities: "How content is built",
+    where: [["Digital campaigns", "Campaign support"], ["Microsites", "And landing pages"], ["Social media", "Facebook, X, Instagram, LinkedIn, WhatsApp"], ["Search visibility", "SEO and portal improvements"]],
+    how: [["Content library", "Shared repository"], ["Competitions", "MSME contests"], ["Contributions", "User content, moderated"], ["Monthly plan", "Promotional collateral, with KCTU"]] },
 } as const
 
 export const BRAND_PRODUCTS = {
@@ -2629,6 +2740,9 @@ export const DIVIDERS = {
   "topic-plan": { title: "Implementation Plan", line: "Timeline, two releases and ongoing support" },
   "topic-appendix": { title: "Appendix", line: "Detailed single-page views for reference" },
   "topic-connect": { title: "SME Connect", line: "Buyers post what they need, suppliers and partners respond" },
+  "topic-brand": { title: "Brand Karnataka", line: "Take Karnataka’s products to national and global markets" },
+  "topic-awards": { title: "MSME Awards", line: "Recognise and promote high-performing MSMEs" },
+  "topic-circular": { title: "Circular Economy", line: "One MSME’s waste becomes another business’s resource" },
   "topic-directories": { title: "Business Directories", line: "Find anchor units, suppliers and exporters across Karnataka" },
   "topic-assistant": { title: "AI Virtual Assistant", line: "Guidance for MSMEs in English and Kannada" },
   "topic-integrations": { title: "Government Integrations", line: "Udyam and other Central and State platforms" },
@@ -2691,6 +2805,17 @@ export const RECORDS = {
 
 /** Release labels taken from the release plan table in the RFP. */
 export const RELEASE_TAGS = {
+  bkwhy: "Release 2 as per RFP",
+  bkcycle: "Release 2 as per RFP",
+  bktools: "Release 2 as per RFP",
+  awsetup: "Release 2 as per RFP",
+  awapply: "Release 2 as per RFP",
+  awjudge: "Release 2 as per RFP",
+  awreport: "Release 2 as per RFP",
+  ceidea: "Release 2 as per RFP",
+  celist: "Release 2 as per RFP",
+  cerecycler: "Release 2 as per RFP",
+  cemonitor: "Release 2 as per RFP",
   access: "Release 2 as per RFP",
   regmsme: "Release 2 as per RFP",
   regothers: "Release 2 as per RFP",
@@ -2711,16 +2836,17 @@ export const RELEASE_TAGS = {
   finfind: "Release 2 as per RFP",
   finapply: "Release 2 as per RFP",
   finafter: "Release 2 as per RFP",
+  dirintro: "Release 2 as per RFP",
   dirpairs: "Release 2 as per RFP",
-  direxport: "Release 2 as per RFP",
+  dirjoin: "Release 2 as per RFP",
   dirsearch: "Release 2 as per RFP",
-  dirflow: "Release 2 as per RFP",
+  diradmin: "Release 2 as per RFP",
   schemesearch: "Eligibility search: Release 2",
   schemematch: "Eligibility search: Release 2",
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirpairs" | "direxport" | "dirsearch" | "dirflow" |  "circular" | "awards" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -2767,13 +2893,25 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "conresults", label: "SME Connect: Examples", beats: 3 },
   { id: "conrules", label: "SME Connect: Rules", beats: 3 },
   { id: "topic-directories", label: "Topic: Business Directories", beats: 1 },
-  { id: "dirpairs", label: "Directories: Anchor & Ancillary", beats: 4 },
-  { id: "direxport", label: "Directories: Exporters", beats: 4 },
+  { id: "dirintro", label: "Directories: Overview", beats: 5 },
+  { id: "dirpairs", label: "Directories: Buyers & Suppliers", beats: 5 },
+  { id: "dirjoin", label: "Directories: Get Listed as Exporter", beats: 7 },
   { id: "dirsearch", label: "Directories: Search", beats: 4 },
-  { id: "dirflow", label: "Directories: Lifecycle", beats: 7 },
-  { id: "circular", label: "Circular Economy", beats: 5 },
-  { id: "awards", label: "MSME Awards", beats: 5 },
-  { id: "brand", label: "Brand Karnataka", beats: 5 },
+  { id: "diradmin", label: "Directories: Admin & Reports", beats: 5 },
+  { id: "topic-circular", label: "Topic: Circular Economy", beats: 1 },
+  { id: "ceidea", label: "Circular Economy: The Idea", beats: 5 },
+  { id: "celist", label: "Circular Economy: Listing Waste", beats: 4 },
+  { id: "cerecycler", label: "Circular Economy: Recycler Journey", beats: 7 },
+  { id: "cemonitor", label: "Circular Economy: Monitoring", beats: 4 },
+  { id: "topic-awards", label: "Topic: MSME Awards", beats: 1 },
+  { id: "awsetup", label: "Awards: Setting Up", beats: 3 },
+  { id: "awapply", label: "Awards: Applying", beats: 5 },
+  { id: "awjudge", label: "Awards: Choosing Winners", beats: 7 },
+  { id: "awreport", label: "Awards: Reports & Impact", beats: 4 },
+  { id: "topic-brand", label: "Topic: Brand Karnataka", beats: 1 },
+  { id: "bkwhy", label: "Brand Karnataka: Why", beats: 4 },
+  { id: "bkcycle", label: "Brand Karnataka: Promotion Cycle", beats: 8 },
+  { id: "bktools", label: "Brand Karnataka: Tools & Outcomes", beats: 5 },
   { id: "products", label: "Brand Karnataka Products", beats: 9 },
   { id: "topic-ramp", label: "Topic: RAMP Programme and Events", beats: 1 },
   { id: "ramp", label: "RAMP Programme Setup", beats: 5 },
@@ -2816,6 +2954,9 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "access", label: "Appendix: Registration & Secure Access", beats: 4 },
   { id: "schemes", label: "Appendix: Government Schemes", beats: 5 },
   { id: "directories", label: "Appendix: Business Directories", beats: 5 },
+  { id: "circular", label: "Appendix: Circular Economy", beats: 5 },
+  { id: "awards", label: "Appendix: MSME Awards", beats: 5 },
+  { id: "brand", label: "Appendix: Brand Karnataka", beats: 5 },
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },

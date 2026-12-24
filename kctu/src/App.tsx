@@ -29,8 +29,11 @@ import { FinanceSlide } from "@/slides/FinanceSlide"
 import { BdspSlide } from "@/slides/BdspSlide"
 import { ConnectSlide } from "@/slides/ConnectSlide"
 import { DirectoriesSlide } from "@/slides/DirectoriesSlide"
+import { CircularIdeaSlide, CircularListingSlide, CircularMonitorSlide, CircularRecyclerSlide } from "@/slides/CircularSplitSlides"
 import { CircularSlide } from "@/slides/CircularSlide"
+import { AwardsApplySlide, AwardsJudgeSlide, AwardsReportSlide, AwardsSetupSlide } from "@/slides/AwardsSplitSlides"
 import { AwardsSlide } from "@/slides/AwardsSlide"
+import { BrandCycleSlide, BrandToolsSlide, BrandWhySlide } from "@/slides/BrandSplitSlides"
 import { BrandSlide } from "@/slides/BrandSlide"
 import { RampSlide } from "@/slides/RampSlide"
 import { ProposalSlide } from "@/slides/ProposalSlide"
@@ -52,7 +55,7 @@ import { TimelineSlide } from "@/slides/TimelineSlide"
 import { ProductsSlide } from "@/slides/ProductsSlide"
 import { RegGetsSlide, RegMsmeSlide, RegOthersSlide, RegSecuritySlide } from "@/slides/RegistrationSlides"
 import { SchemeListSlide, SchemeMatchSlide, SchemePublishSlide, SchemeSearchSlide } from "@/slides/SchemeSplitSlides"
-import { DirectoryExportSlide, DirectoryFlowSlide, DirectoryPairsSlide, DirectorySearchSlide } from "@/slides/DirectorySplitSlides"
+import { DirectoryAdminSlide, DirectoryIntroSlide, DirectoryJoinSlide, DirectoryPairsSlide, DirectorySearchSlide } from "@/slides/DirectorySplitSlides"
 import { BenefitGetsSlide, BenefitVisitSlide, JourneySlide } from "@/slides/BenefitSplitSlides"
 import { CmsContentSlide, CmsFlowSlide, CmsToolsSlide } from "@/slides/CmsSplitSlides"
 import { ProfileCreateSlide, ProfileManageSlide, ProfileVerifySlide } from "@/slides/ProfileSplitSlides"
@@ -66,8 +69,6 @@ const STAGE_W = 1440
 const STAGE_H = 810
 const ease = [0.22, 1, 0.36, 1] as const
 const capture = new URLSearchParams(window.location.search).has("capture")
-/** Room kept under the stage for the slide index; none when capturing screenshots. */
-const INDEX_H = capture ? 0 : 112
 
 function beatsFor(id: SlideId) {
   return SLIDES.find((item) => item.id === id)?.beats ?? 1
@@ -133,12 +134,15 @@ export default function App() {
     syncUrl(slide, beat)
   }, [slide, beat])
 
+  /** Room kept under the stage for the slide index; none when capturing screenshots. */
+  const [indexH, setIndexH] = useState(0)
+
   useEffect(() => {
-    const fit = () => setScale(Math.min(window.innerWidth / STAGE_W, (window.innerHeight - INDEX_H) / STAGE_H))
+    const fit = () => setScale(Math.min(window.innerWidth / STAGE_W, (window.innerHeight - indexH) / STAGE_H))
     fit()
     window.addEventListener("resize", fit)
     return () => window.removeEventListener("resize", fit)
-  }, [])
+  }, [indexH])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -160,7 +164,7 @@ export default function App() {
       <div
         className="absolute left-1/2 shrink-0 origin-center overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
         style={{
-          top: `calc(50% - ${INDEX_H / 2}px)`,
+          top: `calc(50% - ${indexH / 2}px)`,
           width: STAGE_W,
           height: STAGE_H,
           transform: `translate(-50%, -50%) scale(${scale})`,
@@ -210,7 +214,7 @@ export default function App() {
               <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
-            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-circular" || slide === "topic-awards" || slide === "topic-brand" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
               <DividerSlide id={slide} />
             ) : slide === "aiask" ? (
               <AiAskSlide beat={beat} />
@@ -256,14 +260,16 @@ export default function App() {
               <SchemeMatchSlide beat={beat} />
             ) : slide === "schemelist" ? (
               <SchemeListSlide beat={beat} />
+            ) : slide === "dirintro" ? (
+              <DirectoryIntroSlide beat={beat} />
             ) : slide === "dirpairs" ? (
               <DirectoryPairsSlide beat={beat} />
-            ) : slide === "direxport" ? (
-              <DirectoryExportSlide beat={beat} />
+            ) : slide === "dirjoin" ? (
+              <DirectoryJoinSlide beat={beat} />
             ) : slide === "dirsearch" ? (
               <DirectorySearchSlide beat={beat} />
-            ) : slide === "dirflow" ? (
-              <DirectoryFlowSlide beat={beat} />
+            ) : slide === "diradmin" ? (
+              <DirectoryAdminSlide beat={beat} />
             ) : slide === "bengets" ? (
               <BenefitGetsSlide beat={beat} />
             ) : slide === "benvisit" ? (
@@ -308,10 +314,32 @@ export default function App() {
               <ConnectResultsSlide beat={beat} />
             ) : slide === "conrules" ? (
               <ConnectRulesSlide beat={beat} />
+            ) : slide === "bkwhy" ? (
+              <BrandWhySlide beat={beat} />
+            ) : slide === "bkcycle" ? (
+              <BrandCycleSlide beat={beat} />
+            ) : slide === "bktools" ? (
+              <BrandToolsSlide beat={beat} />
             ) : slide === "brand" ? (
               <BrandSlide beat={beat} />
+            ) : slide === "awsetup" ? (
+              <AwardsSetupSlide beat={beat} />
+            ) : slide === "awapply" ? (
+              <AwardsApplySlide beat={beat} />
+            ) : slide === "awjudge" ? (
+              <AwardsJudgeSlide beat={beat} />
+            ) : slide === "awreport" ? (
+              <AwardsReportSlide beat={beat} />
             ) : slide === "awards" ? (
               <AwardsSlide beat={beat} />
+            ) : slide === "ceidea" ? (
+              <CircularIdeaSlide beat={beat} />
+            ) : slide === "celist" ? (
+              <CircularListingSlide beat={beat} />
+            ) : slide === "cerecycler" ? (
+              <CircularRecyclerSlide beat={beat} />
+            ) : slide === "cemonitor" ? (
+              <CircularMonitorSlide beat={beat} />
             ) : slide === "circular" ? (
               <CircularSlide beat={beat} />
             ) : slide === "directories" ? (
@@ -345,7 +373,7 @@ export default function App() {
         </AnimatePresence>
         <ReleaseTag slide={slide} />
       </div>
-      {!capture && <SlideIndex current={slide} height={INDEX_H} onSelect={goTo} />}
+      {!capture && <SlideIndex current={slide} onHeight={setIndexH} onSelect={goTo} />}
     </div>
   )
 }

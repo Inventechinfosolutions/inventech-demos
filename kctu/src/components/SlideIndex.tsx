@@ -1,4 +1,5 @@
 /** Numbered bar under the stage for jumping straight to a slide. Separator slides show their section name. Sits outside the 1440×810 stage. */
+import { useLayoutEffect, useRef } from "react"
 import { SLIDES, type DividerId, type SlideId } from "@/content/facts"
 import { cn } from "@/lib/utils"
 
@@ -15,6 +16,9 @@ const SECTIONS: Record<DividerId, string> = {
   "topic-linkages": "BDSP",
   "topic-connect": "SME Connect",
   "topic-directories": "Directories",
+  "topic-circular": "Circular Economy",
+  "topic-awards": "Awards",
+  "topic-brand": "Brand Karnataka",
   "topic-ramp": "RAMP",
   "topic-tools": "Forms & DPR",
   "topic-assistant": "AI Assistant",
@@ -25,9 +29,19 @@ const SECTIONS: Record<DividerId, string> = {
   "topic-appendix": "Appendix",
 }
 
-export function SlideIndex({ current, height, onSelect }: { current: SlideId; height: number; onSelect: (id: SlideId) => void }) {
+/** `onHeight` reports how tall the bar is once wrapped, so the stage can make room for it. */
+export function SlideIndex({ current, onHeight, onSelect }: { current: SlideId; onHeight: (height: number) => void; onSelect: (id: SlideId) => void }) {
+  const bar = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const node = bar.current
+    if (!node) return
+    const observer = new ResizeObserver(() => onHeight(node.offsetHeight))
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [onHeight])
+
   return (
-    <nav aria-label="Slide index" className="absolute inset-x-0 bottom-0 flex flex-wrap content-center items-center justify-center gap-1 overflow-y-auto px-2" style={{ height }}>
+    <nav ref={bar} aria-label="Slide index" className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-1 px-2 py-2">
       {SLIDES.map((item, i) => {
         const section = (SECTIONS as Partial<Record<SlideId, string>>)[item.id]
         return (
