@@ -58,6 +58,8 @@ import { CmsContentSlide, CmsFlowSlide, CmsToolsSlide } from "@/slides/CmsSplitS
 import { ProfileCreateSlide, ProfileManageSlide, ProfileVerifySlide } from "@/slides/ProfileSplitSlides"
 import { HubFirstSlide, HubSecondSlide, HubUseSlide } from "@/slides/HubSplitSlides"
 import { FinanceAfterSlide, FinanceApplySlide, FinanceFindSlide } from "@/slides/FinanceSplitSlides"
+import { BdspJoinSlide, BdspRankSlide, BdspUseSlide } from "@/slides/BdspSplitSlides"
+import { ConnectFlowSlide, ConnectResultsSlide, ConnectRulesSlide, ConnectWhoSlide } from "@/slides/ConnectSplitSlides"
 import { ThanksSlide } from "@/slides/ThanksSlide"
 
 const STAGE_W = 1440
@@ -65,7 +67,7 @@ const STAGE_H = 810
 const ease = [0.22, 1, 0.36, 1] as const
 const capture = new URLSearchParams(window.location.search).has("capture")
 /** Room kept under the stage for the slide index; none when capturing screenshots. */
-const INDEX_H = capture ? 0 : 132
+const INDEX_H = capture ? 0 : 112
 
 function beatsFor(id: SlideId) {
   return SLIDES.find((item) => item.id === id)?.beats ?? 1
@@ -208,7 +210,7 @@ export default function App() {
               <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
-            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
               <DividerSlide id={slide} />
             ) : slide === "aiask" ? (
               <AiAskSlide beat={beat} />
@@ -292,6 +294,20 @@ export default function App() {
               <FinanceApplySlide beat={beat} />
             ) : slide === "finafter" ? (
               <FinanceAfterSlide beat={beat} />
+            ) : slide === "bdspjoin" ? (
+              <BdspJoinSlide beat={beat} />
+            ) : slide === "bdspuse" ? (
+              <BdspUseSlide beat={beat} />
+            ) : slide === "bdsprank" ? (
+              <BdspRankSlide beat={beat} />
+            ) : slide === "conwho" ? (
+              <ConnectWhoSlide beat={beat} />
+            ) : slide === "conflow" ? (
+              <ConnectFlowSlide beat={beat} />
+            ) : slide === "conresults" ? (
+              <ConnectResultsSlide beat={beat} />
+            ) : slide === "conrules" ? (
+              <ConnectRulesSlide beat={beat} />
             ) : slide === "brand" ? (
               <BrandSlide beat={beat} />
             ) : slide === "awards" ? (

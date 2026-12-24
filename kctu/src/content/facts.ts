@@ -994,6 +994,33 @@ export const BDSP = {
   outcome: "Key Outcome",
 } as const
 
+/** The BDSP slide split for presenting. Lists reuse the BDSP_ data. */
+export const BDSP_SPLIT = {
+  empanel: {
+    titleRight: "BDSP: How a Service Provider Gets Empanelled",
+    highlight: "BDSP",
+    subtitle: "means Business Development Service Provider: here is how one joins",
+    cards: [
+      { role: "BDSP", title: "Apply\nOnline", note: "Individual, firm\nor company sends\nan application" },
+      { role: "BDSP", title: "Submit\nCredentials", note: "PAN, GSTIN,\ncertificates,\nexperience and\nservice details" },
+      { role: "Department", title: "Verify", note: "Checks documents\nand sector-based\nqualification" },
+      { role: "Department", title: "Approve or\nReject", note: "Status shown as\nPending, Verified\nor Rejected" },
+      { role: "Portal", title: "Issue\nCertificate", note: "Empanelment\ncertificate\nas a PDF" },
+    ],
+    banner: "After approval, the BDSP logs in to update its profile, fees and documents",
+  },
+  use: { titleRight: "BDSP: How an MSME Finds and Uses a Provider", highlight: "6 services", subtitle: "from empanelled providers, for registered MSMEs" },
+  rank: {
+    titleRight: "BDSP: Ranking and Outcomes",
+    highlight: "4 factors",
+    subtitle: "rank every provider, calculated by the portal",
+    manage: [
+      { role: "BDSP", text: "Edits profile, services and pricing; sees leads, feedback and rank" },
+      { role: "Department", text: "Manages applications, ranking weights and reports; can deactivate providers" },
+    ],
+  },
+} as const
+
 export const BDSP_EMPANEL_STEPS = [
   {
     id: "apply",
@@ -1083,6 +1110,31 @@ export const CONNECT = {
   scenarios: "Example Scenarios",
   features: "Key Platform Features",
   outcome: "Key Outcome",
+} as const
+
+/** The SME Connect slide split for presenting. Lists reuse the CONNECT_ data. */
+export const CONNECT_SPLIT = {
+  who: { titleRight: "SME Connect: Who Needs and Who Offers", highlight: "Matched", subtitle: "buyers with needs meet the suppliers and partners who can deliver" },
+  flow: {
+    titleRight: "SME Connect: From Requirement to Collaboration",
+    highlight: "6 steps",
+    subtitle: "for buyers, suppliers and partners to work together",
+    cards: [
+      { role: "All users", title: "Get\nVerified", note: "Buyers, MSMEs,\nindustry, academic\nand R&D bodies\nare validated" },
+      { role: "Buyer", title: "Publish a\nNeed", note: "RFI, RFQ / RFP\nor a problem\nstatement" },
+      { role: "Portal", title: "Match\nProfiles", note: "By capability,\nsector, location\nand the need" },
+      { role: "Portal", title: "Recommend\nMatches", note: "With relevance and\nmatch-confidence\nscores" },
+      { role: "Supplier / Partner", title: "Respond", note: "Gets an alert,\nthen sends a\nproposal or\nasks to clarify" },
+      { role: "Both sides", title: "Work and\nClose", note: "Messages, history,\nfeedback and\nclosure or archive" },
+    ],
+  },
+  results: { titleRight: "SME Connect: Examples and Outcomes", highlight: "19 sectors", subtitle: "for vendor development, from aerospace to FMCG" },
+  rules: {
+    titleRight: "SME Connect: Trust and Rules",
+    highlight: "Trusted",
+    subtitle: "only validated profiles take part, and every step is recorded",
+    extra: ["Public or targeted requirements", "Response deadlines", "Escalation if nobody answers"],
+  },
 } as const
 
 export const CONNECT_DEMAND = [
@@ -2571,11 +2623,13 @@ export const DIVIDERS = {
   "topic-services": { title: "MSME Central Service Hub", line: "One place for support, policies, learning and resources" },
   "topic-schemes": { title: "Government Schemes", line: "Publishing, search, eligibility and application" },
   "topic-finance": { title: "Access to Finance", line: "Finance options, loan requests and partner banks" },
-  "topic-linkages": { title: "Business Linkages and Promotion", line: "Service providers, connections, directories, awards and Brand Karnataka" },
+  "topic-linkages": { title: "BDSP Marketplace", line: "Find, compare and hire business service providers" },
   "topic-ramp": { title: "RAMP Programme and Events", line: "Setup, proposals, events and fund tracking" },
   "topic-tools": { title: "Forms, Grievances and DPR", line: "Applications, feedback and project reports" },
   "topic-plan": { title: "Implementation Plan", line: "Timeline, two releases and ongoing support" },
   "topic-appendix": { title: "Appendix", line: "Detailed single-page views for reference" },
+  "topic-connect": { title: "SME Connect", line: "Buyers post what they need, suppliers and partners respond" },
+  "topic-directories": { title: "Business Directories", line: "Find anchor units, suppliers and exporters across Karnataka" },
   "topic-assistant": { title: "AI Virtual Assistant", line: "Guidance for MSMEs in English and Kannada" },
   "topic-integrations": { title: "Government Integrations", line: "Udyam and other Central and State platforms" },
   "topic-notifications": { title: "Notifications and Communication", line: "Alerts, announcements and marketing collateral" },
@@ -2647,6 +2701,13 @@ export const RELEASE_TAGS = {
   proposal: "Release 2 as per RFP",
   execution: "Release 2 as per RFP",
   tracker: "Release 2 as per RFP",
+  conwho: "Release 2 as per RFP",
+  conflow: "Release 2 as per RFP",
+  conresults: "Release 2 as per RFP",
+  conrules: "Release 2 as per RFP",
+  bdspjoin: "Release 2 as per RFP",
+  bdspuse: "Release 2 as per RFP",
+  bdsprank: "Release 2 as per RFP",
   finfind: "Release 2 as per RFP",
   finapply: "Release 2 as per RFP",
   finafter: "Release 2 as per RFP",
@@ -2659,7 +2720,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "connect" | "directories" | "dirpairs" | "direxport" | "dirsearch" | "dirflow" |  "circular" | "awards" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirpairs" | "direxport" | "dirsearch" | "dirflow" |  "circular" | "awards" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -2697,8 +2758,15 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "finapply", label: "Finance: Apply for a Loan", beats: 6 },
   { id: "finafter", label: "Finance: After You Apply", beats: 5 },
   { id: "topic-linkages", label: "Topic: Business Linkages and Promotion", beats: 1 },
-  { id: "bdsp", label: "BDSP Marketplace", beats: 5 },
-  { id: "connect", label: "SME Connect", beats: 5 },
+  { id: "bdspjoin", label: "BDSP: Empanelment", beats: 7 },
+  { id: "bdspuse", label: "BDSP: Find and Use", beats: 6 },
+  { id: "bdsprank", label: "BDSP: Ranking & Outcomes", beats: 4 },
+  { id: "topic-connect", label: "Topic: SME Connect", beats: 1 },
+  { id: "conwho", label: "SME Connect: Who", beats: 4 },
+  { id: "conflow", label: "SME Connect: Flow", beats: 7 },
+  { id: "conresults", label: "SME Connect: Examples", beats: 3 },
+  { id: "conrules", label: "SME Connect: Rules", beats: 3 },
+  { id: "topic-directories", label: "Topic: Business Directories", beats: 1 },
   { id: "dirpairs", label: "Directories: Anchor & Ancillary", beats: 4 },
   { id: "direxport", label: "Directories: Exporters", beats: 4 },
   { id: "dirsearch", label: "Directories: Search", beats: 4 },
@@ -2753,4 +2821,6 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },
   { id: "hub", label: "Appendix: MSME Central Service Hub", beats: 4 },
   { id: "finance", label: "Appendix: Access to Finance", beats: 5 },
+  { id: "bdsp", label: "Appendix: BDSP Marketplace", beats: 5 },
+  { id: "connect", label: "Appendix: SME Connect", beats: 5 },
 ]

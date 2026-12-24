@@ -692,6 +692,13 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `finfind` | 4 — finance split, options and credit score | `src/slides/FinanceSplitSlides.tsx` |
 | `finapply` | 6 — finance split, loan application | `src/slides/FinanceSplitSlides.tsx` |
 | `finafter` | 5 — finance split, after submission | `src/slides/FinanceSplitSlides.tsx` |
+| `bdspjoin` | 7 — BDSP split, empanelment | `src/slides/BdspSplitSlides.tsx` |
+| `bdspuse` | 6 — BDSP split, find and use | `src/slides/BdspSplitSlides.tsx` |
+| `bdsprank` | 4 — BDSP split, ranking and outcomes | `src/slides/BdspSplitSlides.tsx` |
+| `conwho` | 4 — SME Connect split, who needs and offers | `src/slides/ConnectSplitSlides.tsx` |
+| `conflow` | 7 — SME Connect split, six steps | `src/slides/ConnectSplitSlides.tsx` |
+| `conresults` | 3 — SME Connect split, examples and outcomes | `src/slides/ConnectSplitSlides.tsx` |
+| `conrules` | 3 — SME Connect split, trust and rules | `src/slides/ConnectSplitSlides.tsx` |
 | `products` | 9 — title, one product step per click, note, takeaways | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |

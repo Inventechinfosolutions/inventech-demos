@@ -10,7 +10,7 @@ const WIDTH = 1552
 type Card = { title: string; note: string; role?: string }
 
 /** One colour per role, so the same actor reads the same on every slide. */
-const ROLE_TONES: Record<string, string> = { MSME: "#15700d", Portal: "#0a4296", "Portal + Udyam": "#0a4296", Agency: "#d9540a", "Agency + KCTU": "#d9540a", "CERT-In auditor": "#0b6b8f", Department: "#4f1d9e", Officials: "#4f1d9e", "KCTU / Dept": "#4f1d9e", Creator: "#0a4296", "Reviewer + Approver": "#4f1d9e", Publisher: "#15700d", Bank: "#0b6b8f" }
+const ROLE_TONES: Record<string, string> = { MSME: "#15700d", Portal: "#0a4296", "Portal + Udyam": "#0a4296", Agency: "#d9540a", "Agency + KCTU": "#d9540a", "CERT-In auditor": "#0b6b8f", Department: "#4f1d9e", Officials: "#4f1d9e", "KCTU / Dept": "#4f1d9e", Creator: "#0a4296", "Reviewer + Approver": "#4f1d9e", Publisher: "#15700d", Bank: "#0b6b8f", BDSP: "#0b6b8f", Buyer: "#4f1d9e", "Supplier / Partner": "#15700d" }
 
 /**
  * One card per click: card `i` shows from beat `i + 1`.

@@ -12,7 +12,9 @@ const SECTIONS: Record<DividerId, string> = {
   "topic-services": "Service Hub",
   "topic-schemes": "Schemes",
   "topic-finance": "Finance",
-  "topic-linkages": "Linkages",
+  "topic-linkages": "BDSP",
+  "topic-connect": "SME Connect",
+  "topic-directories": "Directories",
   "topic-ramp": "RAMP",
   "topic-tools": "Forms & DPR",
   "topic-assistant": "AI Assistant",
@@ -41,8 +43,8 @@ export function SlideIndex({ current, height, onSelect }: { current: SlideId; he
             onSelect(item.id)
           }}
           className={cn(
-            "h-7 min-w-7 cursor-pointer rounded-md px-1 text-[13px] font-bold tabular-nums",
-            section && "ml-2 px-2.5 ring-1 ring-[#f4b400]/70",
+            "h-[22px] min-w-[22px] cursor-pointer rounded px-1 text-[11px] font-semibold tabular-nums",
+            section && "ml-1.5 px-2 ring-1 ring-[#f4b400]/70",
             item.id === current ? "bg-[#f4b400] text-[#2a1614]" : "bg-white/12 text-white/80 hover:bg-white/30 hover:text-white",
           )}
         >
