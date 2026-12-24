@@ -47,6 +47,7 @@ import { FundReleaseSlide, FundSpendSlide, FundViewSlide } from "@/slides/Tracke
 import { TrackerSlide } from "@/slides/TrackerSlide"
 import { FormAdaptSlide, FormBuildSlide, FormCollectSlide } from "@/slides/FormsSplitSlides"
 import { FormsSlide } from "@/slides/FormsSlide"
+import { FeedbackGiveSlide, FeedbackLearnSlide, GrievanceRaiseSlide } from "@/slides/GrievanceSplitSlides"
 import { GrievanceSlide } from "@/slides/GrievanceSlide"
 import { DprSlide } from "@/slides/DprSlide"
 import { AssistantSlide } from "@/slides/AssistantSlide"
@@ -220,7 +221,7 @@ export default function App() {
               <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
-            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-circular" || slide === "topic-awards" || slide === "topic-brand" || slide === "topic-events" || slide === "topic-funds" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-circular" || slide === "topic-awards" || slide === "topic-brand" || slide === "topic-events" || slide === "topic-funds" || slide === "topic-grievance" || slide === "topic-dpr" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
               <DividerSlide id={slide} />
             ) : slide === "aiask" ? (
               <AiAskSlide beat={beat} />
@@ -234,6 +235,12 @@ export default function App() {
               <AssistantSlide beat={beat} />
             ) : slide === "dpr" ? (
               <DprSlide beat={beat} />
+            ) : slide === "fbgive" ? (
+              <FeedbackGiveSlide beat={beat} />
+            ) : slide === "fbraise" ? (
+              <GrievanceRaiseSlide beat={beat} />
+            ) : slide === "fblearn" ? (
+              <FeedbackLearnSlide beat={beat} />
             ) : slide === "grievance" ? (
               <GrievanceSlide beat={beat} />
             ) : slide === "formbuild" ? (

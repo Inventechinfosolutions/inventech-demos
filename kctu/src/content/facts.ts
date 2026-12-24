@@ -2297,6 +2297,23 @@ export const FORMS_BENEFITS = [
   { id: "data", text: "Better data collection\nand decision making" },
 ] as const
 
+export const GRIEVANCE_SPLIT = {
+  feedback: { titleRight: "Feedback: Share Experience and Suggestions", highlight: "MSME", subtitle: "gives feedback on the portal’s services",
+    steps: [
+      { role: "MSME", title: "Submit\nFeedback", note: "Share your experience,\nsuggestions and\nimprovement ideas" },
+      { role: "Portal", title: "Collect", note: "Feedback is gathered\nand made available\nfor review\nand analysis" },
+      { role: "Department", title: "Analyse and\nImprove", note: "Reviews feedback,\nstudies trends and\nimproves services" },
+    ] },
+  redressal: { titleRight: "Grievance Redressal: Through iPGRS", highlight: "1 link", subtitle: "to the Government of Karnataka’s official grievance system",
+    steps: [
+      { role: "MSME", title: "Open the\niPGRS Link", note: "On the MSME Portal;\nit takes you to the\nGovernment of\nKarnataka’s iPGRS" },
+      { role: "MSME", title: "Register the\nGrievance", note: "On iPGRS, and get a\nreference number\nfor tracking" },
+      { role: "iPGRS", title: "Resolution", note: "Processed and resolved\nthrough iPGRS, the\nstate’s official system" },
+    ],
+    warn: "The MSME Portal does not assign, escalate or set deadlines for grievances" },
+  learn: { titleRight: "Feedback and Grievances: What the Department Learns", highlight: "KCTU & Department", subtitle: "review both and improve services" },
+} as const
+
 export const GRIEVANCE = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "Feedback and Grievance Redressal",
@@ -2889,7 +2906,9 @@ export const DIVIDERS = {
   "topic-ramp": { title: "RAMP Programme", line: "Interventions, targets and proposals" },
   "topic-funds": { title: "RAMP: Fund Tracking", line: "Targets, funds, expenditure and certificates" },
   "topic-events": { title: "RAMP: Events and Training", line: "Plan, publish and join events, workshops and training" },
-  "topic-tools": { title: "Forms, Grievances and DPR", line: "Applications, feedback and project reports" },
+  "topic-tools": { title: "Dynamic Forms", line: "Build, publish and analyse applications and surveys" },
+  "topic-grievance": { title: "Feedback and Grievance Redressal", line: "Share suggestions, or raise a grievance through iPGRS" },
+  "topic-dpr": { title: "AI-Based DPR", line: "Project reports prepared with AI assistance" },
   "topic-plan": { title: "Implementation Plan", line: "Timeline, two releases and ongoing support" },
   "topic-appendix": { title: "Appendix", line: "Detailed single-page views for reference" },
   "topic-connect": { title: "SME Connect", line: "Buyers post what they need, suppliers and partners respond" },
@@ -3011,7 +3030,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3097,11 +3116,15 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "fundrelease", label: "Funds: Request to District", beats: 6 },
   { id: "fundspend", label: "Funds: Spending & Approval", beats: 6 },
   { id: "fundview", label: "Funds: At a Glance", beats: 4 },
-  { id: "topic-tools", label: "Topic: Forms, Grievances and DPR", beats: 1 },
+  { id: "topic-tools", label: "Topic: Dynamic Forms", beats: 1 },
   { id: "formbuild", label: "Forms: Building", beats: 4 },
   { id: "formadapt", label: "Forms: Adapting", beats: 4 },
   { id: "formcollect", label: "Forms: Publish & Analyse", beats: 5 },
-  { id: "grievance", label: "Feedback & Grievance", beats: 5 },
+  { id: "topic-grievance", label: "Topic: Feedback and Grievance", beats: 1 },
+  { id: "fbgive", label: "Feedback: Giving", beats: 4 },
+  { id: "fbraise", label: "Grievance: Through iPGRS", beats: 5 },
+  { id: "fblearn", label: "Feedback: What We Learn", beats: 3 },
+  { id: "topic-dpr", label: "Topic: AI-Based DPR", beats: 1 },
   { id: "dpr", label: "AI-Based DPR", beats: 5 },
   { id: "topic-assistant", label: "Topic: AI Virtual Assistant", beats: 1 },
   { id: "aiask", label: "AI Assistant: Ask", beats: 4 },
@@ -3143,6 +3166,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "execution", label: "Appendix: Event Execution", beats: 5 },
   { id: "tracker", label: "Appendix: Physical & Financial Tracker", beats: 5 },
   { id: "forms", label: "Appendix: Dynamic Forms & Surveys", beats: 5 },
+  { id: "grievance", label: "Appendix: Feedback & Grievance", beats: 5 },
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },
