@@ -742,6 +742,8 @@ export const COMPONENTS = [
   "AdminRequirements",
   "AdminOutcomes",
   "FlowCards",
+  "ListCards",
+  "ReleaseTag",
   "ChatBubble",
   "SchemeCard",
   "SystemCard",

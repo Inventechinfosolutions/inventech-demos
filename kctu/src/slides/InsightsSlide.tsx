@@ -16,7 +16,7 @@ export function InsightsSlide({ beat }: { beat: number }) {
           {INSIGHTS.stats.map((stat) => (
             <div key={stat.label} className="flex w-[380px] flex-col items-center justify-center rounded-[24px] bg-[linear-gradient(180deg,#0b4a9e,#062a66)] text-white">
               <span className="text-[72px] leading-[80px] font-extrabold">{stat.value}</span>
-              <span className="text-[26px] font-semibold">{stat.label}</span>
+              <span className="px-4 text-center text-[22px] leading-[28px] font-semibold">{stat.label}</span>
             </div>
           ))}
         </div>

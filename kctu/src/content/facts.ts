@@ -428,6 +428,36 @@ export const ACCESS_OUTCOMES = [
   { id: "growth", label: "Ready for Service Access & Business Growth" },
 ] as const
 
+/** The registration slide split for presenting. Lists reuse the ACCESS data above. */
+export const REGISTRATION = {
+  msme: {
+    titleRight: "Registration: MSMEs Sign Up with Udyam",
+    highlight: "Udyam",
+    subtitle: "registered MSMEs sign up and log in with their Udyam number",
+    cards: [
+      { title: "Enter Number", note: "Enter Udyam\nRegistration Number" },
+      { title: "Validate", note: "System validates\nwith Udyam (API)" },
+      { title: "Get OTP", note: "Receive OTP on\nregistered mobile" },
+      { title: "Log In", note: "Verify OTP\nand log in" },
+    ],
+  },
+  others: {
+    titleRight: "Registration: Partners and Government Officers",
+    highlight: "Two more",
+    subtitle: "ways in: for partner organisations and for government officers",
+  },
+  security: {
+    titleRight: "Registration: Secure Access and User Management",
+    highlight: "Secure",
+    subtitle: "login, with access set by role",
+  },
+  gets: {
+    titleRight: "Registration: What Every User Gets",
+    highlight: "One login",
+    subtitle: "opens the portal, with a digital QR identity",
+  },
+} as const
+
 export const HUB = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "MSME Central Service Hub",
@@ -610,6 +640,14 @@ export const SCHEMES = {
   examplesMore: "and other Central & State Government Schemes",
   highlights: "Key Highlights",
   notes: "Important Note",
+} as const
+
+/** The schemes slide split for presenting. Lists reuse the SCHEME_ data. */
+export const SCHEME_SPLIT = {
+  publish: { titleRight: "Government Schemes: How the Department Publishes One", highlight: "3 steps", subtitle: "for KCTU and authorised officials to publish a scheme" },
+  search: { titleRight: "Government Schemes: How MSMEs Search and Filter", highlight: "6 filters", subtitle: "narrow the search to the schemes that fit" },
+  match: { titleRight: "Government Schemes: From Match to Application", highlight: "Match", subtitle: "then stay informed and apply on the official portal" },
+  list: { titleRight: "Government Schemes: What MSMEs Will Find", highlight: "Central & State", subtitle: "schemes in one place" },
 } as const
 
 export const SCHEME_GOV_STEPS = [
@@ -1424,6 +1462,22 @@ export const BRAND = {
   release: "Planned under\nRelease 2",
 } as const
 
+export const BRAND_PRODUCTS = {
+  titleRight: "Brand Karnataka: From ODOP Product to Public Showcase",
+  highlight: "31 ODOP",
+  subtitle: "products (One District One Product) under one brand",
+  cards: [
+    { title: "Identify", note: "Department users\nand invited external\nusers pick products" },
+    { title: "Onboard", note: "Onboarding tasks,\nprogress updates\nand document\nuploads" },
+    { title: "Apply", note: "A form per product\ntype, open for set\ndates, with known\ndetails filled in" },
+    { title: "Display", note: "Approved units\nand products shown\nby category" },
+    { title: "Discover", note: "Public view with\nQR codes, and\nproduct or unit\nsearch" },
+    { title: "Review", note: "Feedback, surveys,\ndashboards\nand reports" },
+  ],
+  banner: "Traditional art, craft and culture products are included along with ODOP",
+  takeaways: ["Automatic notifications", "SMS, email and WhatsApp", "Export to PDF, Excel, CSV and JSON"],
+} as const
+
 export const BRAND_PILLARS = [
   {
     id: "visibility",
@@ -2024,7 +2078,7 @@ export const ASSISTANT_RFP = [
   "The chatbot provides information\nand guidance; it does not independently\napprove loans, subsidies or scheme\napplications.",
   "It is available through both the\nKarnataka MSME Portal and WhatsApp.",
   "English and Kannada are specifically\nrequired.",
-  "All AI-based modules, including the\nvirtual assistant, are part of Release 2.",
+  "The virtual assistant is part\nof Release 2.",
 ] as const
 
 export const INTEGRATION = {
@@ -2185,7 +2239,7 @@ export const ADMIN_AREAS = [
 ] as const
 
 export const ADMIN_STATS = [
-  { id: "msmes", value: "12,500", label: "Registered MSMEs" },
+  { id: "msmes", value: "25 lakh", label: "Udyam MSMEs (Apr 2026)" },
   { id: "events", value: "320", label: "Events conducted" },
   { id: "reports", value: "50", label: "Planned reports" },
   { id: "cycles", value: "31 / 36", label: "Quarterly O&M VAPT\ncycles (illustrative\nperiod)" },
@@ -2195,8 +2249,8 @@ export const ADMIN_VAPT = [
   { id: "one", title: "VAPT –\nPre-Release 1", note: "(Zero Critical /\nHigh)" },
   { id: "two", title: "VAPT –\nPre-Release 2", note: "(Zero Critical /\nHigh)" },
   { id: "quarterly", title: "Quarterly VAPT\nduring 36-month\nO&M", note: "(12 cycles)" },
-  { id: "remediation", title: "Remediation\nwithin\n5 Working Days", note: "" },
   { id: "report", title: "VAPT Report\nsubmission\nwithin\n3 Working Days", note: "" },
+  { id: "remediation", title: "Remediation\nwithin\n5 Working Days", note: "" },
 ] as const
 
 /** `y` is the check centre in slide-28-reference.jpg pixels; `valueX` is where the colon column starts. */
@@ -2247,11 +2301,11 @@ export const INSIGHTS = {
     { title: "Export", note: "PDF, Excel, CSV, JSON" },
   ],
   stats: [
-    { value: "12,500", label: "Registered MSMEs" },
-    { value: "320", label: "Events conducted" },
+    { value: "25 lakh", label: "Udyam MSMEs in Karnataka, April 2026" },
+    { value: "320", label: "Events conducted*" },
     { value: "50", label: "Planned reports" },
   ],
-  statsNote: "Illustrative figures",
+  statsNote: "*Illustrative figure",
 } as const
 
 export const SECURITY = {
@@ -2262,8 +2316,8 @@ export const SECURITY = {
     { title: "Release 1", note: "Test before\ngo-live" },
     { title: "Release 2", note: "Test before\ngo-live" },
     { title: "Every quarter", note: "36 months of O&M\n(12 cycles)" },
-    { title: "Fix", note: "Within 5\nworking days" },
-    { title: "Report", note: "Within 3\nworking days" },
+    { title: "Report", note: "Within 3 working\ndays of testing" },
+    { title: "Fix", note: "Within 5 working\ndays of the report" },
   ],
   banner: "Zero critical or high-severity vulnerabilities before go-live",
   takeaways: ["Central logs", "Real-time alerts", "GIGW & OWASP"],
@@ -2281,6 +2335,25 @@ export const OPERATIONS = {
     { title: "Enhance", note: "Approved changes" },
   ],
   takeaways: ["Secure access", "Better visibility", "Reliable service"],
+} as const
+
+/** Weeks are from the start of the assignment, as in the RFP's schedule of deliverables. */
+export const TIMELINE = {
+  titleRight: "Implementation Timeline: Go-Live in Two Releases",
+  highlight: "30 weeks",
+  subtitle: "from start to full go-live, in two releases",
+  weeks: ["Week 4", "Week 8", "Weeks 19–21", "Week 22", "Weeks 27–29", "Week 30", "Weeks 31–32"],
+  cards: [
+    { title: "Study", note: "Requirements\nstudy" },
+    { title: "Design", note: "Prototype,\ntechnical design\nand setup" },
+    { title: "Build\nRelease 1", note: "Development,\nsystem and\nacceptance testing" },
+    { title: "Go-Live\nRelease 1", note: "First release\nin production" },
+    { title: "Build\nRelease 2", note: "Development,\nsystem and\nacceptance testing" },
+    { title: "Go-Live\nRelease 2", note: "Second release\nin production" },
+    { title: "Handover", note: "Manual, training,\nproject plan and\nlicence report" },
+  ],
+  banner: "36 months of operations and maintenance after go-live",
+  footnote: "Weeks are counted from the start of the assignment",
 } as const
 
 export const UDYAM_SIGNIN = {
@@ -2374,11 +2447,17 @@ export const AI_EXPECT = {
     { title: "Secure", note: "Secure authentication\nand data privacy" },
   ],
   banner: "Guidance only: it does not approve loans, subsidies or scheme applications",
-  release: "All AI modules, including this assistant: Release 2",
+  release: "The virtual assistant is part of Release 2",
   outcome: "Faster guidance, better scheme discovery and a simpler MSME experience",
 } as const
 
 export const DIVIDERS = {
+  "topic-about": { title: "About the Portal", line: "Assessment, ecosystem, benefits and content management" },
+  "topic-registration": { title: "Registration and Profile", line: "Sign-up, secure access and the MSME business profile" },
+  "topic-services": { title: "Services for MSMEs", line: "Central hub, government schemes and finance" },
+  "topic-linkages": { title: "Business Linkages and Promotion", line: "Service providers, connections, directories, awards and Brand Karnataka" },
+  "topic-ramp": { title: "RAMP Programme and Events", line: "Setup, proposals, events and fund tracking" },
+  "topic-tools": { title: "Forms, Grievances and DPR", line: "Applications, feedback and project reports" },
   "topic-assistant": { title: "AI Virtual Assistant", line: "Guidance for MSMEs in English and Kannada" },
   "topic-integrations": { title: "Government Integrations", line: "Udyam and other Central and State platforms" },
   "topic-notifications": { title: "Notifications and Communication", line: "Alerts, announcements and marketing collateral" },
@@ -2438,30 +2517,60 @@ export const RECORDS = {
   banner: "Communities and channels by sector, district or cluster",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "cms" | "access" | "profile" | "hub" | "schemes" | "finance" | "bdsp" | "connect" | "directories" | "circular" | "awards" | "brand" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+/** Release labels taken from the release plan table in the RFP. */
+export const RELEASE_TAGS = {
+  access: "Release 2 as per RFP",
+  regmsme: "Release 2 as per RFP",
+  regothers: "Release 2 as per RFP",
+  regsecurity: "Release 2 as per RFP",
+  reggets: "Release 2 as per RFP",
+  products: "Release 2 as per RFP",
+  udyam: "Release 2 as per RFP",
+  proposal: "Release 2 as per RFP",
+  execution: "Release 2 as per RFP",
+  tracker: "Release 2 as per RFP",
+  schemesearch: "Eligibility search: Release 2",
+  schemematch: "Eligibility search: Release 2",
+  insights: "Portal dashboard: Release 2",
+} as const
+
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "cms" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "hub" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "bdsp" | "connect" | "directories" | "circular" | "awards" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
+  { id: "topic-about", label: "Topic: About the Portal", beats: 1 },
   { id: "assessment", label: "Current-State Assessment", beats: 3 },
   { id: "ecosystem", label: "Ecosystem & Governance", beats: 4 },
   { id: "benefits", label: "Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Content Management & Microsites", beats: 4 },
-  { id: "access", label: "Registration & Secure Access", beats: 4 },
+  { id: "topic-registration", label: "Topic: Registration and Profile", beats: 1 },
+  { id: "regmsme", label: "Registration: MSMEs", beats: 7 },
+  { id: "regothers", label: "Registration: Partners & Officers", beats: 3 },
+  { id: "regsecurity", label: "Registration: Secure Access", beats: 3 },
+  { id: "reggets", label: "Registration: What Users Get", beats: 3 },
   { id: "profile", label: "MSME Business Profile", beats: 4 },
+  { id: "topic-services", label: "Topic: Services for MSMEs", beats: 1 },
   { id: "hub", label: "MSME Central Service Hub", beats: 4 },
-  { id: "schemes", label: "Government Schemes", beats: 5 },
+  { id: "schemepublish", label: "Schemes: Publishing", beats: 4 },
+  { id: "schemesearch", label: "Schemes: Search & Filter", beats: 4 },
+  { id: "schemematch", label: "Schemes: Match to Application", beats: 5 },
+  { id: "schemelist", label: "Schemes: What MSMEs Find", beats: 3 },
   { id: "finance", label: "Access to Finance", beats: 5 },
+  { id: "topic-linkages", label: "Topic: Business Linkages and Promotion", beats: 1 },
   { id: "bdsp", label: "BDSP Marketplace", beats: 5 },
   { id: "connect", label: "SME Connect", beats: 5 },
   { id: "directories", label: "Business Directories", beats: 5 },
   { id: "circular", label: "Circular Economy", beats: 5 },
   { id: "awards", label: "MSME Awards", beats: 5 },
   { id: "brand", label: "Brand Karnataka", beats: 5 },
+  { id: "products", label: "Brand Karnataka Products", beats: 9 },
+  { id: "topic-ramp", label: "Topic: RAMP Programme and Events", beats: 1 },
   { id: "ramp", label: "RAMP Programme Setup", beats: 5 },
   { id: "proposal", label: "IA Proposal & Work Order", beats: 5 },
   { id: "events", label: "Events & Training", beats: 5 },
   { id: "execution", label: "Event Execution", beats: 5 },
   { id: "tracker", label: "Physical & Financial Tracker", beats: 5 },
+  { id: "topic-tools", label: "Topic: Forms, Grievances and DPR", beats: 1 },
   { id: "forms", label: "Dynamic Forms & Surveys", beats: 5 },
   { id: "grievance", label: "Feedback & Grievance", beats: 5 },
   { id: "dpr", label: "AI-Based DPR", beats: 5 },
@@ -2485,9 +2594,12 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "insights", label: "Dashboards & Reports", beats: 7 },
   { id: "security", label: "Security & VAPT", beats: 8 },
   { id: "operations", label: "Platform Operations", beats: 7 },
+  { id: "timeline", label: "Implementation Timeline", beats: 9 },
   { id: "thanks", label: "Thank You", beats: 1 },
   { id: "notifications", label: "Appendix: Notifications & Collateral", beats: 5 },
   { id: "assistant", label: "Appendix: AI Virtual Assistant", beats: 5 },
   { id: "integrations", label: "Appendix: Government Integrations", beats: 5 },
   { id: "admin", label: "Appendix: Administration & Operations", beats: 5 },
+  { id: "access", label: "Appendix: Registration & Secure Access", beats: 4 },
+  { id: "schemes", label: "Appendix: Government Schemes", beats: 5 },
 ]

@@ -5,7 +5,7 @@ import { RefSlide } from "@/components/refSlide"
 import { ArrowsClockwise, FileText, ShieldCheck, Wrench } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 36, subtitleSize: 26 }
-const ICONS = [ShieldCheck, ShieldCheck, ArrowsClockwise, Wrench, FileText]
+const ICONS = [ShieldCheck, ShieldCheck, ArrowsClockwise, FileText, Wrench]
 
 export function SecuritySlide({ beat }: { beat: number }) {
   return (

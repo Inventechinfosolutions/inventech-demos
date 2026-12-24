@@ -216,8 +216,8 @@ const VAPT_SPOTS = [
   { x: 787, w: 91, tone: "purple", art: ASSETS.adminVaptOne },
   { x: 891, w: 91, tone: "purple", art: ASSETS.adminVaptTwo },
   { x: 995, w: 92, tone: "green", art: ASSETS.adminVaptQuarterly },
-  { x: 1099, w: 92, tone: "blue", art: ASSETS.adminVaptRemediation },
-  { x: 1203, w: 92, tone: "blue", art: ASSETS.adminVaptReport },
+  { x: 1099, w: 92, tone: "blue", art: ASSETS.adminVaptReport },
+  { x: 1203, w: 92, tone: "blue", art: ASSETS.adminVaptRemediation },
 ] as const
 
 export function AdminVaptTimeline() {

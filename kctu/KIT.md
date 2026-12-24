@@ -613,6 +613,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `SystemCard` / `TwoWayLink` — integration diagram pieces | `src/components/flow.tsx` |
 | `ChatBubble` / `SchemeCard` — presenter-size chat and scheme result | `src/components/chat.tsx` |
 | `RefSlide` `highlight` — large sub-heading band with a key figure | `src/components/refSlide.tsx` |
+| `ReleaseTag` — release label at the top of a slide, listed in `RELEASE_TAGS` | `src/components/ReleaseTag.tsx` |
 | `FlowCards` / `TakeawayRow` / `Banner` — large low-text flow pieces | `src/components/flow.tsx` |
 
 ## Slides
@@ -664,4 +665,14 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `insights` | 7 — title, one step per click, figures | `src/slides/InsightsSlide.tsx` |
 | `security` | 8 — title, one test stage per click, commitment | `src/slides/SecuritySlide.tsx` |
 | `operations` | 7 — title, one activity per click, takeaways | `src/slides/OperationsSlide.tsx` |
+| `regmsme` | 7 — registration split, MSME steps | `src/slides/RegistrationSlides.tsx` |
+| `regothers` | 3 — registration split, partners and officers | `src/slides/RegistrationSlides.tsx` |
+| `regsecurity` | 3 — registration split, secure access | `src/slides/RegistrationSlides.tsx` |
+| `reggets` | 3 — registration split, what users get | `src/slides/RegistrationSlides.tsx` |
+| `schemepublish` | 4 — schemes split, publishing | `src/slides/SchemeSplitSlides.tsx` |
+| `schemesearch` | 4 — schemes split, search and filters | `src/slides/SchemeSplitSlides.tsx` |
+| `schemematch` | 5 — schemes split, match to application | `src/slides/SchemeSplitSlides.tsx` |
+| `schemelist` | 3 — schemes split, examples and highlights | `src/slides/SchemeSplitSlides.tsx` |
+| `products` | 9 — title, one product step per click, note, takeaways | `src/slides/ProductsSlide.tsx` |
+| `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |

@@ -23,7 +23,7 @@ import { SectionPill } from "@/components/assessment"
 
 const capture = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("capture")
 
-const LOGOS = {
+export const LOGOS = {
   pmegp: ASSETS.schemesLogoPmegp,
   cgtmse: ASSETS.schemesLogoCgtmse,
   vishwakarma: ASSETS.schemesLogoVishwakarma,

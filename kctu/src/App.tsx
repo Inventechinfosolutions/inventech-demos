@@ -11,6 +11,7 @@ import { UdyamSlide } from "@/slides/UdyamSlide"
 import { TwoWaySlide } from "@/slides/TwoWaySlide"
 import { PlatformsSlide } from "@/slides/PlatformsSlide"
 import { GainsSlide } from "@/slides/GainsSlide"
+import { ReleaseTag } from "@/components/ReleaseTag"
 import { SlideIndex } from "@/components/SlideIndex"
 import { useCallback, useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
@@ -47,6 +48,10 @@ import { InsightsSlide } from "@/slides/InsightsSlide"
 import { OperationsSlide } from "@/slides/OperationsSlide"
 import { RolesSlide } from "@/slides/RolesSlide"
 import { SecuritySlide } from "@/slides/SecuritySlide"
+import { TimelineSlide } from "@/slides/TimelineSlide"
+import { ProductsSlide } from "@/slides/ProductsSlide"
+import { RegGetsSlide, RegMsmeSlide, RegOthersSlide, RegSecuritySlide } from "@/slides/RegistrationSlides"
+import { SchemeListSlide, SchemeMatchSlide, SchemePublishSlide, SchemeSearchSlide } from "@/slides/SchemeSplitSlides"
 import { ThanksSlide } from "@/slides/ThanksSlide"
 
 const STAGE_W = 1440
@@ -171,6 +176,8 @@ export default function App() {
               <InsightsSlide beat={beat} />
             ) : slide === "security" ? (
               <SecuritySlide beat={beat} />
+            ) : slide === "timeline" ? (
+              <TimelineSlide beat={beat} />
             ) : slide === "operations" ? (
               <OperationsSlide beat={beat} />
             ) : slide === "admin" ? (
@@ -195,7 +202,7 @@ export default function App() {
               <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
-            ) : slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
               <DividerSlide id={slide} />
             ) : slide === "aiask" ? (
               <AiAskSlide beat={beat} />
@@ -223,6 +230,24 @@ export default function App() {
               <ProposalSlide beat={beat} />
             ) : slide === "ramp" ? (
               <RampSlide beat={beat} />
+            ) : slide === "products" ? (
+              <ProductsSlide beat={beat} />
+            ) : slide === "regmsme" ? (
+              <RegMsmeSlide beat={beat} />
+            ) : slide === "regothers" ? (
+              <RegOthersSlide beat={beat} />
+            ) : slide === "regsecurity" ? (
+              <RegSecuritySlide beat={beat} />
+            ) : slide === "reggets" ? (
+              <RegGetsSlide beat={beat} />
+            ) : slide === "schemepublish" ? (
+              <SchemePublishSlide beat={beat} />
+            ) : slide === "schemesearch" ? (
+              <SchemeSearchSlide beat={beat} />
+            ) : slide === "schemematch" ? (
+              <SchemeMatchSlide beat={beat} />
+            ) : slide === "schemelist" ? (
+              <SchemeListSlide beat={beat} />
             ) : slide === "brand" ? (
               <BrandSlide beat={beat} />
             ) : slide === "awards" ? (
@@ -258,6 +283,7 @@ export default function App() {
             )}
           </motion.div>
         </AnimatePresence>
+        <ReleaseTag slide={slide} />
       </div>
       {!capture && <SlideIndex current={slide} height={INDEX_H} onSelect={goTo} />}
     </div>

@@ -13,8 +13,7 @@ type Card = { title: string; note: string }
  * One card per click: card `i` shows from beat `i + 1`.
  * `stairs` drops each card by that many pixels, to read as a hierarchy.
  */
-export function FlowCards({ cards, icons, beat, y, h, stairs = 0, noteSize = 21 }: { cards: readonly Card[]; icons: KctuIcon[]; beat: number; y: number; h: number; stairs?: number; noteSize?: number }) {
-  const gap = 54
+export function FlowCards({ cards, icons, beat, y, h, stairs = 0, noteSize = 21, gap = 54 }: { cards: readonly Card[]; icons: KctuIcon[]; beat: number; y: number; h: number; stairs?: number; noteSize?: number; gap?: number }) {
   const w = (WIDTH - gap * (cards.length - 1)) / cards.length
   return (
     <>
@@ -32,7 +31,7 @@ export function FlowCards({ cards, icons, beat, y, h, stairs = 0, noteSize = 21 
               <p className="m-0 mt-5 text-[30px] leading-[34px] font-extrabold whitespace-pre-line text-[#0b1f55]">{card.title}</p>
               <p className="m-0 mt-3 font-semibold whitespace-pre-line text-[#4a5a78]" style={{ fontSize: noteSize, lineHeight: 1.3 }}>{card.note}</p>
             </div>
-            {i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap + 7, top: top - stairs / 2 + h / 2 - 20 }} />}
+            {i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap / 2 - 20, top: top - stairs / 2 + h / 2 - 20 }} />}
           </FinanceReveal>
         )
       })}
@@ -95,5 +94,39 @@ export function TwoWayLink({ x, y, w, label }: { x: number; y: number; w: number
         <path d={`M0 17 30 0v11h${w - 60}V0l30 17-30 17V23H30v11z`} />
       </svg>
     </div>
+  )
+}
+
+/** Columns of bullet points joined by arrows; column `i` shows from beat `i + 1`. */
+export function ListCards({ cards, icons, beat, y, h }: { cards: readonly { title: string; items: readonly string[] }[]; icons: KctuIcon[]; beat: number; y: number; h: number }) {
+  const gap = 54
+  const w = (WIDTH - gap * (cards.length - 1)) / cards.length
+  return (
+    <>
+      {cards.map((card, i) => {
+        const Icon = icons[i]
+        const x = LEFT + i * (w + gap)
+        const tone = TONES[i % TONES.length]
+        return (
+          <FinanceReveal key={card.title} show={beat >= i + 1}>
+            <div className="flex flex-col items-center rounded-[28px] bg-white px-6 shadow-[0_14px_34px_rgba(11,31,85,0.10)]" style={{ ...at(x, y, w, h), borderTop: `10px solid ${tone}` }}>
+              <span className="mt-6 flex size-[104px] shrink-0 items-center justify-center rounded-full" style={{ background: `${tone}14`, color: tone }}>
+                <Icon size={62} weight="duotone" />
+              </span>
+              <p className="m-0 mt-4 text-center text-[30px] leading-[34px] font-extrabold text-[#0b1f55]">{card.title}</p>
+              <ul className="m-0 mt-5 flex list-none flex-col gap-4 self-stretch p-0">
+                {card.items.map((item) => (
+                  <li key={item} className="flex gap-3 text-[25px] leading-[32px] font-semibold text-[#10192f]">
+                    <CheckCircle size={28} weight="fill" className="shrink-0 text-[#15800d]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap / 2 - 20, top: y + h / 2 - 20 }} />}
+          </FinanceReveal>
+        )
+      })}
+    </>
   )
 }
