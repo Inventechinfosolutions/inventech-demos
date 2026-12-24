@@ -108,3 +108,4 @@ export { PresentationChart } from "@phosphor-icons/react/dist/csr/PresentationCh
 export { UserPlus } from "@phosphor-icons/react/dist/csr/UserPlus"
 export { CalendarCheck } from "@phosphor-icons/react/dist/csr/CalendarCheck"
 export { PencilSimpleLine } from "@phosphor-icons/react/dist/csr/PencilSimpleLine"
+export { ArrowUUpLeft } from "@phosphor-icons/react/dist/csr/ArrowUUpLeft"

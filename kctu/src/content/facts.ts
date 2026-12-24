@@ -1852,6 +1852,43 @@ export const BRAND_OUTCOMES = [
   { id: "identity", text: "Stronger brand identity\nfor Karnataka's MSME ecosystem", icon: "hands" },
 ] as const
 
+export const RAMP_SPLIT = {
+  offer: { titleRight: "RAMP: What It Offers MSMEs", highlight: "4 interventions", subtitle: "approved for Karnataka, each with its own page",
+    cards: [
+      { title: "ZED", note: "Zero Defect Zero Effect", items: ["Purpose and benefits", "Who is eligible", "Certification training agencies", "Awareness workshop sign-up", "Support and contacts"] },
+      { title: "LEAN", note: "Lean Manufacturing Competitiveness", items: ["Purpose and benefits", "Who is eligible", "Certification training agencies", "Awareness workshop sign-up", "Support and contacts"] },
+      { title: "Incubation", note: "Ministry of MSME scheme", items: ["Purpose and benefits", "Awareness workshops", "Online registration", "Support and contacts"] },
+      { title: "Hackathon", note: "Under the RAMP programme", items: ["Overview", "Selection process", "Online enrolment", "Support and contacts"] },
+    ] },
+  build: { titleRight: "RAMP: Building the Programme", highlight: "Officials", subtitle: "organise RAMP into four levels",
+    examples: "(e.g., ZED, LEAN, Incubation, Hackathon)",
+    define: "For each intervention and subcomponent",
+    points: [
+      ["Master record", "Scheme summary, eligibility, benefits and how to apply"],
+      ["Tags and labels", "To group and find interventions"],
+      ["Data collection forms", "Any field type, conditions, sections and repeating blocks"],
+      ["Ready for RAMP 2.0", "New interventions can be added when it is rolled out"],
+    ] },
+  targets: { titleRight: "RAMP: Setting and Allocating Targets", highlight: "Officials", subtitle: "set physical and financial targets for each subcomponent",
+    columns: ["Intervention", "Physical target (output)", "Financial target"],
+    rows: [["ZED awareness", "500 MSMEs", "₹50 lakh"], ["LEAN workshops", "300 MSMEs", "₹40 lakh"], ["Incubation support", "100 MSMEs", "₹1 crore"]],
+    share: "Budgets include the Central and State share",
+    where: "Allocated by", levels: ["State", "District", "Programme"],
+    when: "Tracked", periods: ["Overall", "Monthly", "Quarterly", "Yearly"],
+    disbursed: "Money is paid outside the portal; the portal tracks it",
+    warn: "Illustrative figures only, not actual approved RAMP allocations" },
+  setup: { titleRight: "RAMP: From Setup to a Working Programme", highlight: "6 steps", subtitle: "give officials a programme ready to run",
+    steps: [
+      { role: "Officials", title: "Open RAMP\nAdmin", note: "Authorised\nofficials only" },
+      { role: "Officials", title: "Create\nInterventions", note: "The master record\nfor each one" },
+      { role: "Officials", title: "Add\nComponents", note: "Subcomponents\nand data forms" },
+      { role: "Officials", title: "Set\nTargets", note: "Physical and\nfinancial" },
+      { role: "Officials", title: "Allocate", note: "State, district\nand by period" },
+      { role: "Portal", title: "Ready", note: "For proposals,\nevents and\nmonitoring" },
+    ],
+    warn: "Setup only: IA proposals, DIC checks, work orders and monitoring come later" },
+} as const
+
 export const RAMP = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "RAMP Programme Setup",
@@ -1903,6 +1940,29 @@ export const RAMP_NOTES = {
   covers: "Covers programme\nconfiguration and target setting only.",
   excludes: "Does not cover IA proposals, DIC verification,\nwork orders or actual fund disbursement.",
   separate: "Actual implementation, physical & financial\nprogress monitoring will be covered separately.",
+} as const
+
+export const PROPOSAL_SPLIT = {
+  submit: { titleRight: "RAMP Proposals: Submitting a Proposal", highlight: "Implementation Agency", subtitle: "proposes a RAMP activity",
+    steps: [
+      { role: "IA", title: "Log In", note: "To the MSME Portal,\nRAMP module" },
+      { role: "IA", title: "Choose\nIntervention", note: "The approved RAMP\nintervention (e.g.\nZED, LEAN) and its\ncomponent" },
+      { role: "IA", title: "Submit\nProposal", note: "Activity details, schedule,\ntargets, budget and\nsupporting documents" },
+    ],
+    next: "The proposal then goes to DIC officials for verification" },
+  verify: { titleRight: "RAMP Proposals: DIC Verification", highlight: "DIC officials", subtitle: "check every proposal before it moves on",
+    submitted: ["Proposal submitted", "By the Implementation Agency"], review: ["DIC review", "Officials check the proposal"],
+    yes: ["Verified", "Goes on to the work order"], no: ["Not verified", "Returned for correction"],
+    rework: "Rework and resubmit",
+    warn: "A proposal must be verified by DIC before it can proceed" },
+  order: { titleRight: "RAMP Proposals: Work Order to Implementation", highlight: "3 steps", subtitle: "turn a verified proposal into action",
+    steps: [
+      { role: "Department", title: "Issue Work\nOrder", note: "Offline, by the\nDepartment or\nPrescribed Authority" },
+      { role: "IA", title: "Upload\nWork Order", note: "Proposal and work order\nare recorded\nin the portal" },
+      { role: "IA", title: "Schedule\nActivities", note: "Events, workshops,\nseminars and\ntraining" },
+    ],
+    outcomes: ["Verified and approved proposals", "Work order recorded in the portal", "Authorised RAMP activities"],
+    warn: "Events can be scheduled only for approved interventions and components" },
 } as const
 
 export const PROPOSAL = {
@@ -2805,6 +2865,9 @@ export const RECORDS = {
 
 /** Release labels taken from the release plan table in the RFP. */
 export const RELEASE_TAGS = {
+  propsubmit: "Release 2 as per RFP",
+  propverify: "Release 2 as per RFP",
+  proporder: "Release 2 as per RFP",
   bkwhy: "Release 2 as per RFP",
   bkcycle: "Release 2 as per RFP",
   bktools: "Release 2 as per RFP",
@@ -2846,7 +2909,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -2914,8 +2977,13 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "bktools", label: "Brand Karnataka: Tools & Outcomes", beats: 5 },
   { id: "products", label: "Brand Karnataka Products", beats: 9 },
   { id: "topic-ramp", label: "Topic: RAMP Programme and Events", beats: 1 },
-  { id: "ramp", label: "RAMP Programme Setup", beats: 5 },
-  { id: "proposal", label: "IA Proposal & Work Order", beats: 5 },
+  { id: "rampoffer", label: "RAMP: Interventions", beats: 5 },
+  { id: "rampbuild", label: "RAMP: Programme Structure", beats: 7 },
+  { id: "ramptargets", label: "RAMP: Targets", beats: 4 },
+  { id: "rampsteps", label: "RAMP: Setup Steps", beats: 9 },
+  { id: "propsubmit", label: "Proposals: Submitting", beats: 5 },
+  { id: "propverify", label: "Proposals: DIC Verification", beats: 5 },
+  { id: "proporder", label: "Proposals: Work Order", beats: 6 },
   { id: "events", label: "Events & Training", beats: 5 },
   { id: "execution", label: "Event Execution", beats: 5 },
   { id: "tracker", label: "Physical & Financial Tracker", beats: 5 },
@@ -2957,6 +3025,8 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "circular", label: "Appendix: Circular Economy", beats: 5 },
   { id: "awards", label: "Appendix: MSME Awards", beats: 5 },
   { id: "brand", label: "Appendix: Brand Karnataka", beats: 5 },
+  { id: "ramp", label: "Appendix: RAMP Programme Setup", beats: 5 },
+  { id: "proposal", label: "Appendix: IA Proposal & Work Order", beats: 5 },
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },

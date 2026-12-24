@@ -689,6 +689,13 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `bkwhy` | 4 — Brand Karnataka: why | `src/slides/BrandSplitSlides.tsx` |
 | `bkcycle` | 8 — Brand Karnataka: promotion cycle | `src/slides/BrandSplitSlides.tsx` |
 | `bktools` | 5 — Brand Karnataka: tools and outcomes | `src/slides/BrandSplitSlides.tsx` |
+| `rampoffer` | 5 — RAMP: interventions | `src/slides/RampSplitSlides.tsx` |
+| `rampbuild` | 7 — RAMP: programme structure | `src/slides/RampSplitSlides.tsx` |
+| `ramptargets` | 4 — RAMP: targets (illustrative figures) | `src/slides/RampSplitSlides.tsx` |
+| `rampsteps` | 9 — RAMP: setup steps and outcomes | `src/slides/RampSplitSlides.tsx` |
+| `propsubmit` | 5 — proposals: submitting | `src/slides/ProposalSplitSlides.tsx` |
+| `propverify` | 5 — proposals: DIC verification | `src/slides/ProposalSplitSlides.tsx` |
+| `proporder` | 6 — proposals: work order to implementation | `src/slides/ProposalSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
 | `benvisit` | 8 — visit to action | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |
