@@ -3,7 +3,7 @@ import { EventsCapabilities, EventsReleaseBar, EventsRolesPanel, EventsSteps } f
 import { FinanceReveal } from "@/components/finance"
 import { RefSlide } from "@/components/refSlide"
 
-const LAYOUT = { logoX: 76, emblemX: 1127, titleX: 37, titleY: 72, titleSize: 36, subtitleSize: 26 }
+const LAYOUT = { logoX: 76, emblemX: 1127, titleX: 37, titleY: 72, titleSize: 34, subtitleSize: 26 }
 
 export function EventsSlide({ beat }: { beat: number }) {
   return (

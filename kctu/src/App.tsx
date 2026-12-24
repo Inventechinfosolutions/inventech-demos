@@ -1,3 +1,17 @@
+import { AlertsSlide } from "@/slides/AlertsSlide"
+import { ChannelsSlide } from "@/slides/ChannelsSlide"
+import { LibrarySlide } from "@/slides/LibrarySlide"
+import { RecordsSlide } from "@/slides/RecordsSlide"
+import { DividerSlide } from "@/slides/DividerSlide"
+import { AiAskSlide } from "@/slides/AiAskSlide"
+import { AiExampleSlide } from "@/slides/AiExampleSlide"
+import { AiGuideSlide } from "@/slides/AiGuideSlide"
+import { AiExpectSlide } from "@/slides/AiExpectSlide"
+import { UdyamSlide } from "@/slides/UdyamSlide"
+import { TwoWaySlide } from "@/slides/TwoWaySlide"
+import { PlatformsSlide } from "@/slides/PlatformsSlide"
+import { GainsSlide } from "@/slides/GainsSlide"
+import { SlideIndex } from "@/components/SlideIndex"
 import { useCallback, useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { SLIDES, type SlideId } from "@/content/facts"
@@ -29,12 +43,18 @@ import { AssistantSlide } from "@/slides/AssistantSlide"
 import { IntegrationsSlide } from "@/slides/IntegrationsSlide"
 import { NotificationsSlide } from "@/slides/NotificationsSlide"
 import { AdminSlide } from "@/slides/AdminSlide"
+import { InsightsSlide } from "@/slides/InsightsSlide"
+import { OperationsSlide } from "@/slides/OperationsSlide"
+import { RolesSlide } from "@/slides/RolesSlide"
+import { SecuritySlide } from "@/slides/SecuritySlide"
 import { ThanksSlide } from "@/slides/ThanksSlide"
 
 const STAGE_W = 1440
 const STAGE_H = 810
 const ease = [0.22, 1, 0.36, 1] as const
 const capture = new URLSearchParams(window.location.search).has("capture")
+/** Room kept under the stage for the slide index; none when capturing screenshots. */
+const INDEX_H = capture ? 0 : 72
 
 function beatsFor(id: SlideId) {
   return SLIDES.find((item) => item.id === id)?.beats ?? 1
@@ -101,7 +121,7 @@ export default function App() {
   }, [slide, beat])
 
   useEffect(() => {
-    const fit = () => setScale(Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H))
+    const fit = () => setScale(Math.min(window.innerWidth / STAGE_W, (window.innerHeight - INDEX_H) / STAGE_H))
     fit()
     window.addEventListener("resize", fit)
     return () => window.removeEventListener("resize", fit)
@@ -125,8 +145,9 @@ export default function App() {
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#2a1614]">
       <div
-        className="absolute top-1/2 left-1/2 shrink-0 origin-center overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
+        className="absolute left-1/2 shrink-0 origin-center overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.35)]"
         style={{
+          top: `calc(50% - ${INDEX_H / 2}px)`,
           width: STAGE_W,
           height: STAGE_H,
           transform: `translate(-50%, -50%) scale(${scale})`,
@@ -144,12 +165,46 @@ export default function App() {
           >
             {slide === "thanks" ? (
               <ThanksSlide />
+            ) : slide === "roles" ? (
+              <RolesSlide beat={beat} />
+            ) : slide === "insights" ? (
+              <InsightsSlide beat={beat} />
+            ) : slide === "security" ? (
+              <SecuritySlide beat={beat} />
+            ) : slide === "operations" ? (
+              <OperationsSlide beat={beat} />
             ) : slide === "admin" ? (
               <AdminSlide beat={beat} />
+            ) : slide === "alerts" ? (
+              <AlertsSlide beat={beat} />
+            ) : slide === "channels" ? (
+              <ChannelsSlide beat={beat} />
+            ) : slide === "library" ? (
+              <LibrarySlide beat={beat} />
+            ) : slide === "records" ? (
+              <RecordsSlide beat={beat} />
             ) : slide === "notifications" ? (
               <NotificationsSlide beat={beat} />
+            ) : slide === "udyam" ? (
+              <UdyamSlide beat={beat} />
+            ) : slide === "twoway" ? (
+              <TwoWaySlide beat={beat} />
+            ) : slide === "platforms" ? (
+              <PlatformsSlide beat={beat} />
+            ) : slide === "gains" ? (
+              <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
+            ) : slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+              <DividerSlide id={slide} />
+            ) : slide === "aiask" ? (
+              <AiAskSlide beat={beat} />
+            ) : slide === "aiexample" ? (
+              <AiExampleSlide beat={beat} />
+            ) : slide === "aiguide" ? (
+              <AiGuideSlide beat={beat} />
+            ) : slide === "aiexpect" ? (
+              <AiExpectSlide beat={beat} />
             ) : slide === "assistant" ? (
               <AssistantSlide beat={beat} />
             ) : slide === "dpr" ? (
@@ -204,6 +259,7 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </div>
+      {!capture && <SlideIndex current={slide} height={INDEX_H} onSelect={goTo} />}
     </div>
   )
 }

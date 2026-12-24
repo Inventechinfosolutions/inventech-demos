@@ -136,7 +136,7 @@ export function DirectoryPanel({ panel }: { panel: (typeof DIRECTORY_PANELS)[num
       <div className={cn("flex min-h-0 flex-1 items-center gap-2")}>
         <Mark
           src={PANEL_ART[panel.art]}
-          className={cn("shrink-0 self-center", compact ? "h-[112px] w-[132px]" : "h-[188px] w-[168px]")}
+          className={cn("shrink-0 self-center", compact ? "h-[96px] w-[96px]" : "h-[188px] w-[168px]")}
         />
         <div className="flex min-w-0 flex-1 flex-col rounded-[12px] bg-white/95 px-2 py-1.5 ring-1 ring-white">
           <p className={cn("text-[13px] leading-[1.15] font-extrabold", tone.intro)}>{panel.intro}</p>

@@ -56,7 +56,7 @@ export function DirectoriesSlide({ beat }: { beat: number }) {
               </FinanceReveal>
             </div>
             <div className="relative flex min-h-0 flex-col">
-              <div className="h-[168px] shrink-0">
+              <div className="h-[198px] shrink-0">
                 <DirectoryPanel panel={DIRECTORY_PANELS[1]} />
               </div>
               <div className="relative min-h-0 flex-1">

@@ -57,7 +57,6 @@ export function IntegrationSteps({ from, to }: { from: number; to: number }) {
             </span>
             <Lines text={step.title} x={card.titleX - 130} y={182} w={260} size={index === 0 ? 16.2 : 17.4} leading={26} className={`text-center ${STRONG}`} />
             <Art {...card.art} />
-            {step.id === "connect" && <TwoWay x={1046} y={294} w={52} />}
             {step.points.map(([checkY, textY, text]) => (
               <div key={text}>
                 <Check x={card.checkX} y={checkY} />
@@ -77,11 +76,10 @@ export function IntegrationSteps({ from, to }: { from: number; to: number }) {
 }
 
 const LIST_SPOTS = {
-  udyam: { src: ASSETS.integListUdyam, x: 32, y: 564, w: 100, h: 62, ty: 569 },
-  portal: { src: ASSETS.integListPortal, x: 46, y: 636, w: 74, h: 56, ty: 635 },
-  central: { src: ASSETS.integListCentral, x: 52, y: 700, w: 62, h: 66, ty: 702 },
-  karnataka: { src: ASSETS.integListKarnataka, x: 42, y: 770, w: 80, h: 58, ty: 770 },
-  micro: { src: ASSETS.integListMicro, x: 50, y: 840, w: 66, h: 60, ty: 840 },
+  udyam: { src: ASSETS.integListUdyam, x: 32, y: 573, w: 100, h: 62, ty: 585 },
+  central: { src: ASSETS.integListCentral, x: 52, y: 667, w: 62, h: 66, ty: 679 },
+  karnataka: { src: ASSETS.integListKarnataka, x: 42, y: 758, w: 80, h: 58, ty: 764 },
+  micro: { src: ASSETS.integListMicro, x: 50, y: 844, w: 66, h: 60, ty: 850 },
 } as const
 
 export function IntegrationListPanel() {
@@ -92,7 +90,7 @@ export function IntegrationListPanel() {
         <Link size={32} weight="bold" />
         <span style={{ fontSize: 19.5 }}>{INTEGRATION.listTitle}</span>
       </Pill>
-      {[630, 698, 767, 836].map((y) => (
+      {[652, 740, 827].map((y) => (
         <span key={y} className="bg-[#c9d8ee]" style={at(24, y, 405, 1.5)} />
       ))}
       {INTEGRATION_LIST.map((item) => {
@@ -134,14 +132,8 @@ export function IntegrationOverviewPanel() {
 
       <Art src={ASSETS.integHub} x={686} y={564} w={246} h={134} />
 
-      <div className="rounded-[10px] border-2 border-[#8d6ad0] bg-white" style={at(1004, 574, 144, 87)} />
-      <Lines text={INTEGRATION.portal} x={1004} y={581} w={144} size={16} leading={21} className={`text-center ${STRONG}`} />
-      <Lines text={INTEGRATION.portalText} x={1004} y={630} w={144} size={13.5} leading={20} className={`text-center ${BODY}`} />
-
       <TwoWay x={611} y={619} w={98} />
-      <TwoWay x={909} y={619} w={92} />
       <Lines text={INTEGRATION.apiLink} x={598} y={558} w={124} size={12.6} leading={17} className={`text-center ${STRONG}`} />
-      <Lines text={INTEGRATION.link} x={894} y={558} w={120} size={12.6} leading={17} className={`text-center ${STRONG}`} />
 
       {INTEGRATION_UDYAM_POINTS.map((text, i) => (
         <div key={text}>
@@ -151,8 +143,8 @@ export function IntegrationOverviewPanel() {
       ))}
       {INTEGRATION_PORTAL_POINTS.map((text, i) => (
         <div key={text}>
-          <Check x={984} y={[677, 697][i]} size={21} />
-          <Lines text={text} x={1013} y={[667, 687][i]} w={130} size={13} leading={19} className={BODY} />
+          <Check x={960} y={[592, 636, 680][i]} size={21} />
+          <Lines text={text} x={979} y={[574, 618, 662][i]} w={170} size={13} leading={18} className={BODY} />
         </div>
       ))}
       <TwoWay x={789} y={716} w={36} vertical />

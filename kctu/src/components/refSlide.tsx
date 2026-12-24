@@ -39,13 +39,15 @@ type Props = {
   titleLeft: string
   titleRight: string
   subtitle: string
+  /** Shows the sub-heading as a large band, with this key figure picked out ahead of it. */
+  highlight?: string
   /** Header offsets measured from the slide's reference image. */
   layout: { logoX: number; emblemX: number; titleX: number; titleY: number; titleSize: number; subtitleSize: number; ribbon?: boolean }
   children: ReactNode
 }
 
 /** White 1440×810 slide with the KCTU / Government header, title and subtitle. */
-export function RefSlide({ titleLeft, titleRight, subtitle, layout, children }: Props) {
+export function RefSlide({ titleLeft, titleRight, subtitle, highlight, layout, children }: Props) {
   const { logoX, emblemX, titleX, titleY, titleSize, subtitleSize, ribbon = true } = layout
   return (
     <div className="relative h-full overflow-hidden bg-white">
@@ -76,10 +78,19 @@ export function RefSlide({ titleLeft, titleRight, subtitle, layout, children }: 
           <h1 className="absolute font-extrabold whitespace-nowrap text-[#0b2a66]" style={{ left: titleX, top: titleY, fontSize: titleSize, lineHeight: "48px" }}>
             {titleLeft} <span className="text-[#c4121a]">{titleRight}</span>
           </h1>
-          <p className="absolute font-semibold whitespace-nowrap text-[#1f3a6b]" style={{ left: titleX + 1, top: titleY + 48, fontSize: subtitleSize, lineHeight: "28px" }}>
-            {subtitle}
-          </p>
-          <span className="absolute h-[6px] w-[72px] rounded-full bg-[#f9bc0b]" style={{ left: titleX + 1, top: titleY + 84 }} />
+          {highlight ? (
+            <p className="absolute flex items-center justify-center gap-5 rounded-[20px] bg-[linear-gradient(180deg,#0b4a9e,#062a66)] font-extrabold whitespace-nowrap text-white" style={{ left: 60, top: titleY + 60, width: 1552, height: 88, fontSize: 36 }}>
+              <span className="text-[52px] text-[#f9bc0b] uppercase">{highlight}</span>
+              {subtitle}
+            </p>
+          ) : (
+            <>
+              <p className="absolute font-semibold whitespace-nowrap text-[#1f3a6b]" style={{ left: titleX + 1, top: titleY + 48, fontSize: subtitleSize, lineHeight: "28px" }}>
+                {subtitle}
+              </p>
+              <span className="absolute h-[6px] w-[72px] rounded-full bg-[#f9bc0b]" style={{ left: titleX + 1, top: titleY + 84 }} />
+            </>
+          )}
         </header>
 
         {children}

@@ -1,0 +1,99 @@
+/** Large, low-text flow pieces for presenting. Positions are in the 1672×941 space used by `RefSlide`. */
+import { FinanceReveal } from "@/components/finance"
+import { at } from "@/components/refSlide"
+import { ArrowRight, CheckCircle, ShieldCheck, type KctuIcon } from "@/lib/icons"
+
+const TONES = ["#0a4296", "#4f1d9e", "#15700d", "#d9540a", "#0b6b8f"]
+const LEFT = 60
+const WIDTH = 1552
+
+type Card = { title: string; note: string }
+
+/**
+ * One card per click: card `i` shows from beat `i + 1`.
+ * `stairs` drops each card by that many pixels, to read as a hierarchy.
+ */
+export function FlowCards({ cards, icons, beat, y, h, stairs = 0, noteSize = 21 }: { cards: readonly Card[]; icons: KctuIcon[]; beat: number; y: number; h: number; stairs?: number; noteSize?: number }) {
+  const gap = 54
+  const w = (WIDTH - gap * (cards.length - 1)) / cards.length
+  return (
+    <>
+      {cards.map((card, i) => {
+        const Icon = icons[i]
+        const x = LEFT + i * (w + gap)
+        const top = y + i * stairs
+        const tone = TONES[i % TONES.length]
+        return (
+          <FinanceReveal key={card.title} show={beat >= i + 1}>
+            <div className="flex flex-col items-center rounded-[28px] bg-white px-3 text-center shadow-[0_14px_34px_rgba(11,31,85,0.10)]" style={{ ...at(x, top, w, h), borderTop: `10px solid ${tone}` }}>
+              <span className="mt-7 flex size-[132px] shrink-0 items-center justify-center rounded-full" style={{ background: `${tone}14`, color: tone }}>
+                <Icon size={78} weight="duotone" />
+              </span>
+              <p className="m-0 mt-5 text-[30px] leading-[34px] font-extrabold whitespace-pre-line text-[#0b1f55]">{card.title}</p>
+              <p className="m-0 mt-3 font-semibold whitespace-pre-line text-[#4a5a78]" style={{ fontSize: noteSize, lineHeight: 1.3 }}>{card.note}</p>
+            </div>
+            {i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap + 7, top: top - stairs / 2 + h / 2 - 20 }} />}
+          </FinanceReveal>
+        )
+      })}
+    </>
+  )
+}
+
+export function TakeawayRow({ items, y }: { items: readonly string[]; y: number }) {
+  return (
+    <div className="flex items-center justify-center gap-8" style={at(LEFT, y, WIDTH, 68)}>
+      {items.map((item) => (
+        <span key={item} className="flex h-full items-center gap-3 rounded-full bg-[#eef5fe] px-9 text-[27px] font-extrabold whitespace-nowrap text-[#0b1f55] ring-2 ring-[#c4dbf5]">
+          <CheckCircle size={34} weight="fill" className="text-[#15800d]" />
+          {item}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+export function Banner({ text, y }: { text: string; y: number }) {
+  return (
+    <div className="flex items-center justify-center gap-4 rounded-[20px] bg-[linear-gradient(180deg,#1d7a14,#0d5408)] text-[32px] font-extrabold whitespace-nowrap text-white" style={at(LEFT, y, WIDTH, 92)}>
+      <ShieldCheck size={50} weight="fill" />
+      {text}
+    </div>
+  )
+}
+
+/** A system in an integration diagram: icon, name and what is exchanged. */
+export function SystemCard({ x, y, w, h, tone, icon: Icon, title, note, points = [] }: { x: number; y: number; w: number; h: number; tone: number; icon: KctuIcon; title: string; note: string; points?: readonly string[] }) {
+  const color = TONES[tone % TONES.length]
+  return (
+    <div className="flex flex-col items-center rounded-[28px] bg-white px-4 text-center shadow-[0_14px_34px_rgba(11,31,85,0.10)]" style={{ ...at(x, y, w, h), borderTop: `10px solid ${color}` }}>
+      <span className="mt-6 flex size-[108px] shrink-0 items-center justify-center rounded-full" style={{ background: `${color}14`, color }}>
+        <Icon size={66} weight="duotone" />
+      </span>
+      <p className="m-0 mt-4 text-[29px] leading-[33px] font-extrabold whitespace-pre-line text-[#0b1f55]">{title}</p>
+      <p className="m-0 mt-2 text-[20px] leading-[26px] font-semibold whitespace-pre-line text-[#4a5a78]">{note}</p>
+      {points.length > 0 && (
+        <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0 text-left">
+          {points.map((point) => (
+            <li key={point} className="flex items-center gap-3 text-[22px] leading-[28px] font-bold whitespace-pre text-[#10192f]">
+              <CheckCircle size={28} weight="fill" className="shrink-0 text-[#15800d]" />
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+/** Labelled double-headed connector between two systems. */
+export function TwoWayLink({ x, y, w, label }: { x: number; y: number; w: number; label: string }) {
+  return (
+    <div className="flex flex-col items-center gap-2 text-center" style={at(x, y, w, 120)}>
+      <span className="text-[24px] leading-[29px] font-extrabold whitespace-pre-line text-[#0a4296]">{label}</span>
+      <svg width={w} height="34" viewBox={`0 0 ${w} 34`} fill="#1266d6">
+        <path d={`M0 17 30 0v11h${w - 60}V0l30 17-30 17V23H30v11z`} />
+      </svg>
+    </div>
+  )
+}

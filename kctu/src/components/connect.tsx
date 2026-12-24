@@ -119,7 +119,7 @@ export function ConnectCurveArrow({ side }: { side: "left" | "right" }) {
 
 export function ConnectDemandPanel() {
   return (
-    <section className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-[22px] bg-[#eef6ff] px-2.5 pt-7 pb-2 ring-1 ring-[#c9ddf4]">
+    <section className="relative flex h-full min-h-0 flex-col rounded-[22px] bg-[#eef6ff] px-2.5 pt-7 pb-2 ring-1 ring-[#c9ddf4]">
       <SectionPill tone="navy" className="absolute -top-3 left-1/2 -translate-x-1/2 flex-col gap-0 px-5 py-1 text-center leading-none">
         <span>{CONNECT.demand}</span>
         <span className="text-[13px] font-semibold text-white/90">{CONNECT.demandSub}</span>
@@ -146,7 +146,7 @@ export function ConnectDemandPanel() {
 
 export function ConnectCapabilityPanel() {
   return (
-    <section className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-[22px] bg-[#f1faf3] px-2.5 pt-7 pb-2 ring-1 ring-[#cfe6d4]">
+    <section className="relative flex h-full min-h-0 flex-col rounded-[22px] bg-[#f1faf3] px-2.5 pt-7 pb-2 ring-1 ring-[#cfe6d4]">
       <SectionPill tone="green" className="absolute -top-3 left-1/2 -translate-x-1/2 flex-col gap-0 px-5 py-1 text-center leading-none">
         <span>{CONNECT.capabilities}</span>
         <span className="text-[13px] font-semibold text-white/90">{CONNECT.capabilitiesSub}</span>

@@ -2035,10 +2035,7 @@ export const INTEGRATION = {
   overviewTitle: "Integration Overview",
   udyam: "UDYAM",
   udyamText: "Registration\n(GoI)",
-  portal: "Karnataka\nMSME Portal",
-  portalText: "(Karnataka)",
   apiLink: "Two-Way\nAPI Integration",
-  link: "Two-Way\nIntegration",
   links: "Links to Other Government Platforms",
   outcomesTitle: "Key Outcomes",
   rfpTitle: "Important (RFP Distinction)",
@@ -2049,21 +2046,20 @@ export const INTEGRATION_STEPS = [
   { id: "access", title: "MSME Accesses\nKarnataka MSME Portal", points: [[382, 367, "Open the Karnataka\nMSME Portal."], [436, 421, "Register or login using\nUdyam Registration Number."]] },
   { id: "udyam", title: "Portal Connects to\nUdyam Portal", points: [[381, 362, "Two-way API integration\nwith the Government of\nIndia’s Udyam Portal."], [437, 429, "Real-time identity and\nlogin validation."]] },
   { id: "validate", title: "Validate and\nRetrieve Information", points: [[346, 335, "Validate Udyam registration."], [369, 358, "Retrieve registered mobile\nnumber for OTP login."], [409, 398, "Map and validate MSME\ninformation."], [448, 438, "Migrate relevant Udyam data\ninto the MSME Portal."]] },
-  { id: "connect", title: "Connect Karnataka\nMSME Portal", points: [[370, 353, "Two-way integration\nwith the Karnataka MSME\nPortal."], [431, 417, "Supports MSME login\nvalidation and information\nexchange."]] },
+  { id: "connect", title: "Validate\nMSME Login", points: [[370, 353, "Two-way, real-time\nintegration between\nUdyam and the portal."], [431, 417, "Supports MSME login\nvalidation and information\nexchange."]] },
   { id: "platforms", title: "Access Other\nGovernment Platforms", points: [[362, 351, "Provide links to relevant\nCentral Government portals."], [403, 390, "Provide links to Karnataka\nGovernment portals."], [441, 429, "Link to other micro-scheme\nportals as required."]] },
   { id: "unified", title: "Unified MSME\nService Experience", points: [[376, 364, "Access relevant government\ninformation, services and\nresources."], [440, 427, "A single, integrated and\nsimpler experience for MSMEs."]] },
 ] as const
 
 export const INTEGRATION_LIST = [
   { id: "udyam", title: "Government of India – Udyam Portal", text: "Two-way API integration, registration\nvalidation and MSME data." },
-  { id: "portal", title: "Karnataka MSME Portal", text: "Two-way login validation and\ninformation exchange." },
   { id: "central", title: "Central Government Portals", text: "Links to relevant MSME services\nand schemes." },
   { id: "karnataka", title: "Karnataka Government Portals", text: "Links to relevant State services\nand schemes." },
   { id: "micro", title: "Other Micro-Scheme Portals", text: "Links to specific scheme portals\nas required." },
 ] as const
 
 export const INTEGRATION_UDYAM_POINTS = ["Registration validation", "Mobile number for OTP", "Data mapping & migration"] as const
-export const INTEGRATION_PORTAL_POINTS = ["Login validation", "Information\nexchange"] as const
+export const INTEGRATION_PORTAL_POINTS = ["Login\nvalidation", "Profile creation\nfrom Udyam data", "Information\nexchange"] as const
 
 export const INTEGRATION_TARGETS = [
   { id: "central", title: "Central Government\nPortals", text: "(Schemes & Services)" },
@@ -2081,7 +2077,7 @@ export const INTEGRATION_OUTCOMES = [
 ] as const
 
 export const INTEGRATION_RFP = [
-  "Udyam and Karnataka MSME Portal integrations are\nexplicitly two-way, real-time integrations for login validation.",
+  "Udyam integration with the Karnataka MSME Portal is\nexplicitly two-way and real-time, for login validation.",
   "Udyam data migration requires data mapping and validation.",
   "Other government and scheme portals may be linked as needed\n(not all require live API integration).",
   "The RFP also refers to an Udyam MSME Dashboard developed\nby CSG, which pulls Udyam data through an API for Karnataka\nMSME statistics.",
@@ -2225,7 +2221,224 @@ export const ADMIN_OUTCOMES = [
   { id: "continuous", text: "Continuous, secure\nand improved platform operations" },
 ] as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "cms" | "access" | "profile" | "hub" | "schemes" | "finance" | "bdsp" | "connect" | "directories" | "circular" | "awards" | "brand" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "thanks"
+export const ROLES = {
+  titleRight: "Administration: Who Can Do What",
+  highlight: "Role-based",
+  subtitle: "access: each user sees only what is permitted",
+  cards: [
+    { title: "Super Admin", note: "KCTU" },
+    { title: "Department\nAdmin", note: "Directorate" },
+    { title: "DIC Admin", note: "District" },
+    { title: "Site Admin", note: "Programme" },
+    { title: "MSMEs &\nViewers", note: "Stakeholders" },
+  ],
+  takeaways: ["Role-based access", "Single sign-on", "Bulk user upload", "E-sign and DSC for approvals"],
+} as const
+
+export const INSIGHTS = {
+  titleRight: "Administration: From Data to Decisions",
+  highlight: "About 50",
+  subtitle: "reports, with dashboards for officials",
+  cards: [
+    { title: "Dashboards", note: "Key indicators" },
+    { title: "Drill Down", note: "Filter by date\nand district" },
+    { title: "Reports", note: "About 50 planned" },
+    { title: "Schedule", note: "Generated and\nshared automatically" },
+    { title: "Export", note: "PDF, Excel, CSV, JSON" },
+  ],
+  stats: [
+    { value: "12,500", label: "Registered MSMEs" },
+    { value: "320", label: "Events conducted" },
+    { value: "50", label: "Planned reports" },
+  ],
+  statsNote: "Illustrative figures",
+} as const
+
+export const SECURITY = {
+  titleRight: "Administration: Security Built In",
+  highlight: "VAPT",
+  subtitle: "testing before every release and every quarter after",
+  cards: [
+    { title: "Release 1", note: "Test before\ngo-live" },
+    { title: "Release 2", note: "Test before\ngo-live" },
+    { title: "Every quarter", note: "36 months of O&M\n(12 cycles)" },
+    { title: "Fix", note: "Within 5\nworking days" },
+    { title: "Report", note: "Within 3\nworking days" },
+  ],
+  banner: "Zero critical or high-severity vulnerabilities before go-live",
+  takeaways: ["Central logs", "Real-time alerts", "GIGW & OWASP"],
+} as const
+
+export const OPERATIONS = {
+  titleRight: "Administration: Kept Running and Improving",
+  highlight: "36 months",
+  subtitle: "of operations and maintenance",
+  cards: [
+    { title: "Monitor", note: "Uptime and speed" },
+    { title: "Resolve", note: "Service desk" },
+    { title: "Update", note: "Security patches" },
+    { title: "Recover", note: "Backups" },
+    { title: "Enhance", note: "Approved changes" },
+  ],
+  takeaways: ["Secure access", "Better visibility", "Reliable service"],
+} as const
+
+export const UDYAM_SIGNIN = {
+  titleRight: "Integrations: One Login with Udyam",
+  highlight: "Real-time",
+  subtitle: "two-way API with the Government of India’s Udyam Portal",
+  cards: [
+    { title: "Open the Portal", note: "Register or log in with\nUdyam Registration\nNumber" },
+    { title: "Check with Udyam", note: "Real-time identity\nand login validation" },
+    { title: "Verify by OTP", note: "Registered mobile\nnumber retrieved\nfrom Udyam" },
+    { title: "Bring in Data", note: "Map, validate and\nmigrate relevant\nMSME information" },
+  ],
+} as const
+
+export const TWO_WAY = {
+  titleRight: "Integrations: Two-Way Data Exchange",
+  highlight: "Two-way",
+  subtitle: "flow of information for validation and data exchange",
+  udyam: { title: "Udyam Portal", note: "Government of India", points: ["Registration validation", "Mobile number for OTP", "Data mapping and migration"] },
+  portal: { title: "Karnataka MSME Portal", note: "Government of Karnataka", points: ["Login validation", "Profile creation from Udyam data", "Information exchange"] },
+  apiLink: "Two-way\nAPI",
+  banner: "Two-way, real-time integration for MSME login validation",
+} as const
+
+export const PLATFORMS = {
+  titleRight: "Integrations: Central and State Platforms",
+  highlight: "One portal",
+  subtitle: "that leads MSMEs to other government services",
+  hub: "Karnataka MSME Portal",
+  targets: [
+    { title: "Central\nGovernment", note: "Links to relevant MSME\nschemes and services" },
+    { title: "Karnataka\nGovernment", note: "Links to relevant State\nschemes and services" },
+    { title: "Micro-Scheme\nPortals", note: "Links to specific schemes,\nas required" },
+    { title: "Udyam MSME\nDashboard", note: "Developed by CSG; pulls\nUdyam data by API for\nKarnataka MSME statistics" },
+  ],
+  banner: "Linked as needed: not every portal requires live API integration",
+} as const
+
+export const GAINS = {
+  titleRight: "Integrations: What MSMEs Gain",
+  highlight: "Single",
+  subtitle: "integrated and simpler service experience",
+  cards: [
+    { title: "Verified\nIdentity", note: "Confirmed using\nUdyam" },
+    { title: "No Re-typing", note: "MSME data retrieved\nand reused" },
+    { title: "Faster\nOnboarding", note: "Reduced data\nentry" },
+    { title: "Scheme Access", note: "Seamless access to\nCentral and State\nschemes" },
+    { title: "One Place", note: "Government\ninformation, services\nand resources" },
+  ],
+} as const
+
+export const AI_ASK = {
+  titleRight: "AI Assistant: Open It, Pick a Language and Ask",
+  highlight: "24/7",
+  subtitle: "guidance in English or Kannada on schemes and services",
+  cards: [
+    { title: "1. Open the Assistant", note: "Access the chatbot from", points: ["Karnataka MSME Portal (website)", "WhatsApp"] },
+    { title: "2. Select a Language", note: "Choose your preferred language", points: ["English", "Kannada (ಕನ್ನಡ)"] },
+    { title: "3. Ask a Question", note: "Ask about", points: ["Government schemes", "Policies and guidelines", "Subsidies and incentives", "Loans and financing", "Registration and portal services"] },
+  ],
+} as const
+
+export const AI_EXAMPLE = {
+  titleRight: "AI Assistant: From a Question to Scheme Options",
+  highlight: "Example",
+  subtitle: "a question, and the schemes it leads to",
+} as const
+
+export const AI_GUIDE = {
+  titleRight: "AI Assistant: Understands, Guides and Follows Up",
+  highlight: "Step-by-step",
+  subtitle: "help that remembers the conversation",
+  cards: [
+    { title: "4. AI Understands\nand Responds", note: "Using", points: ["Scheme and policy information", "FAQs and portal content", "Relevant links and forms", "Images, PDFs and videos"] },
+    { title: "5. Step-by-Step\nGuidance", note: "Profile creation, applications and tracking", points: ["How to create an MSME profile", "How to find an eligible scheme", "How to apply for a loan or subsidy", "How to track an application"] },
+    { title: "6. Continue the\nConversation", note: "Across sessions", points: ["Retains context across\nconversations", "Ask follow-up questions", "Share your feedback and rating"] },
+  ],
+  banner: "Guidance on policies, schemes and programmes",
+} as const
+
+export const AI_EXPECT = {
+  titleRight: "AI Assistant: What MSMEs Can Expect",
+  highlight: "Release 2",
+  subtitle: "what the assistant can and cannot do",
+  cards: [
+    { title: "24/7 Help", note: "Virtual assistance\nat any time" },
+    { title: "Two Channels", note: "Website chatbot and\nWhatsApp chatbot" },
+    { title: "Bilingual", note: "English and Kannada,\nboth required" },
+    { title: "Rich Replies", note: "Links, images\nand videos" },
+    { title: "Feedback", note: "User feedback, ratings\nand chatbot analytics" },
+    { title: "Secure", note: "Secure authentication\nand data privacy" },
+  ],
+  banner: "Guidance only: it does not approve loans, subsidies or scheme applications",
+  release: "All AI modules, including this assistant: Release 2",
+  outcome: "Faster guidance, better scheme discovery and a simpler MSME experience",
+} as const
+
+export const DIVIDERS = {
+  "topic-assistant": { title: "AI Virtual Assistant", line: "Guidance for MSMEs in English and Kannada" },
+  "topic-integrations": { title: "Government Integrations", line: "Udyam and other Central and State platforms" },
+  "topic-notifications": { title: "Notifications and Communication", line: "Alerts, announcements and marketing collateral" },
+  "topic-admin": { title: "Administration and Operations", line: "Roles, reports, security and platform upkeep" },
+} as const
+
+export type DividerId = keyof typeof DIVIDERS
+
+export const ALERTS = {
+  titleRight: "Notifications: Alerts from Every Module",
+  highlight: "Real-time",
+  subtitle: "alerts from across the portal to the right users",
+  cards: [
+    { title: "Something Happens", note: "In any module", points: ["New scheme announcement", "Application submitted", "Application approved or rejected", "Event published", "Compliance deadline approaching"] },
+    { title: "Portal Creates\nan Alert", note: "By notification rules", points: ["Event-based triggers", "User and role targeting", "Message templates"] },
+    { title: "Users Receive It", note: "MSMEs and stakeholders", points: ["Relevant alerts", "Reminders", "Detailed information"] },
+  ],
+} as const
+
+export const CHANNELS = {
+  titleRight: "Notifications: SMS, WhatsApp and Email",
+  highlight: "3 channels",
+  subtitle: "with message templates and bulk sending",
+  cards: [
+    { title: "SMS", note: "Alerts and\nreminders" },
+    { title: "WhatsApp", note: "Critical updates,\nwith templates per\nnotification type" },
+    { title: "Email", note: "Detailed updates,\nwith email\ntemplates" },
+  ],
+  banner: "WhatsApp and email: one-to-one and bulk messaging",
+} as const
+
+export const LIBRARY = {
+  titleRight: "Notifications: Documents and Media Library",
+  highlight: "One place",
+  subtitle: "for marketing collateral and official documents",
+  cards: [
+    { title: "Government Orders", note: "Orders and circulars" },
+    { title: "Tenders", note: "Open, closed and\nupcoming" },
+    { title: "Meeting Minutes", note: "Directorate officers only,\nnot public" },
+    { title: "Scheme Documents", note: "Documents and\nbrochures" },
+    { title: "Photo Gallery", note: "Photos and galleries" },
+    { title: "Videos", note: "Videos and\npromotional material" },
+    { title: "Version Control", note: "Version history\nand quick search" },
+  ],
+} as const
+
+export const RECORDS = {
+  titleRight: "Notifications: Publish, Search and Keep Records",
+  highlight: "Quick search",
+  subtitle: "and version history for all managed content",
+  cards: [
+    { title: "Upload", note: "Documents, photos\nand videos, with\norganisation and\nmetadata" },
+    { title: "Publish", note: "Announcements on\nschemes, events\nand news" },
+    { title: "Search", note: "Quick search and\nretrieval of\ndocuments" },
+    { title: "Track Versions", note: "Version history for\ndocuments and\ncollateral" },
+  ],
+  banner: "Communities and channels by sector, district or cluster",
+} as const
+
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "cms" | "access" | "profile" | "hub" | "schemes" | "finance" | "bdsp" | "connect" | "directories" | "circular" | "awards" | "brand" | "ramp" | "proposal" | "events" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -2252,9 +2465,29 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "forms", label: "Dynamic Forms & Surveys", beats: 5 },
   { id: "grievance", label: "Feedback & Grievance", beats: 5 },
   { id: "dpr", label: "AI-Based DPR", beats: 5 },
-  { id: "assistant", label: "AI Virtual Assistant", beats: 5 },
-  { id: "integrations", label: "Government Integrations", beats: 5 },
-  { id: "notifications", label: "Notifications & Collateral", beats: 5 },
-  { id: "admin", label: "Administration & Operations", beats: 5 },
+  { id: "topic-assistant", label: "Topic: AI Virtual Assistant", beats: 1 },
+  { id: "aiask", label: "AI Assistant: Ask", beats: 4 },
+  { id: "aiexample", label: "AI Assistant: Example", beats: 8 },
+  { id: "aiguide", label: "AI Assistant: Guidance", beats: 5 },
+  { id: "aiexpect", label: "AI Assistant: What to Expect", beats: 4 },
+  { id: "topic-integrations", label: "Topic: Government Integrations", beats: 1 },
+  { id: "udyam", label: "Login with Udyam", beats: 5 },
+  { id: "twoway", label: "Two-Way Integrations", beats: 4 },
+  { id: "platforms", label: "Connected Platforms", beats: 6 },
+  { id: "gains", label: "Integration Benefits", beats: 6 },
+  { id: "topic-notifications", label: "Topic: Notifications", beats: 1 },
+  { id: "alerts", label: "Notifications: Alerts", beats: 4 },
+  { id: "channels", label: "Notifications: Channels", beats: 4 },
+  { id: "library", label: "Notifications: Library", beats: 8 },
+  { id: "records", label: "Notifications: Records", beats: 6 },
+  { id: "topic-admin", label: "Topic: Administration", beats: 1 },
+  { id: "roles", label: "Roles & Access", beats: 7 },
+  { id: "insights", label: "Dashboards & Reports", beats: 7 },
+  { id: "security", label: "Security & VAPT", beats: 8 },
+  { id: "operations", label: "Platform Operations", beats: 7 },
   { id: "thanks", label: "Thank You", beats: 1 },
+  { id: "notifications", label: "Appendix: Notifications & Collateral", beats: 5 },
+  { id: "assistant", label: "Appendix: AI Virtual Assistant", beats: 5 },
+  { id: "integrations", label: "Appendix: Government Integrations", beats: 5 },
+  { id: "admin", label: "Appendix: Administration & Operations", beats: 5 },
 ]

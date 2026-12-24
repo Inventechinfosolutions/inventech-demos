@@ -540,6 +540,8 @@ Notifications-slide icons: `Bell`, `CheckCircle`, `GearSix`, `Info`, `Megaphone`
 
 Administration-slide icons: `ChartBar`, `CheckCircle`, `ClipboardText`, `Database`, `Info`, `Monitor`, `ShieldCheck`, `Target`, `UsersThree`. Larger marks are cropped in `public/ref/`.
 
+Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor icons only, including `Crown`.
+
 ## Components
 
 | Component | File |
@@ -607,6 +609,11 @@ Administration-slide icons: `ChartBar`, `CheckCircle`, `ClipboardText`, `Databas
 | `IntegrationSteps` / `IntegrationListPanel` / `IntegrationOverviewPanel` / `IntegrationOutcomesPanel` / `IntegrationRfpPanel` | `src/components/integrations.tsx` |
 | `NotifySteps` / `NotifyExamplePanel` / `NotifyFlowPanel` / `NotifyCollateralPanel` / `NotifyCapabilitiesPanel` / `NotifyRfpPanel` | `src/components/notifications.tsx` |
 | `AdminSteps` / `AdminHierarchy` / `AdminConsole` / `AdminDashboard` / `AdminVaptTimeline` / `AdminRequirements` / `AdminOutcomes` | `src/components/admin.tsx` |
+| `SlideIndex` — numbered jump bar under the stage (hidden in capture mode) | `src/components/SlideIndex.tsx` |
+| `SystemCard` / `TwoWayLink` — integration diagram pieces | `src/components/flow.tsx` |
+| `ChatBubble` / `SchemeCard` — presenter-size chat and scheme result | `src/components/chat.tsx` |
+| `RefSlide` `highlight` — large sub-heading band with a key figure | `src/components/refSlide.tsx` |
+| `FlowCards` / `TakeawayRow` / `Banner` — large low-text flow pieces | `src/components/flow.tsx` |
 
 ## Slides
 
@@ -640,4 +647,21 @@ Administration-slide icons: `ChartBar`, `CheckCircle`, `ClipboardText`, `Databas
 | `integrations` | 5 — title, access to validation, portal to unified experience, list and overview, outcomes and RFP note | `src/slides/IntegrationsSlide.tsx` |
 | `notifications` | 5 — title, event to channel, receipt to records, example and flows, capabilities and RFP note | `src/slides/NotificationsSlide.tsx` |
 | `admin` | 5 — title, user to module steps, monitoring steps, hierarchy and console, dashboard with requirements and outcomes | `src/slides/AdminSlide.tsx` |
+| `udyam` | 5 — title, one sign-in step per click | `src/slides/UdyamSlide.tsx` |
+| `twoway` | 4 — title, Udyam, portal link, commitment | `src/slides/TwoWaySlide.tsx` |
+| `platforms` | 6 — title, one platform per click, note | `src/slides/PlatformsSlide.tsx` |
+| `gains` | 6 — title, one benefit per click | `src/slides/GainsSlide.tsx` |
+| `aiask` | 4 — title, one step per click | `src/slides/AiAskSlide.tsx` |
+| `aiexample` | 8 — title, one message per click, one scheme per click | `src/slides/AiExampleSlide.tsx` |
+| `aiguide` | 5 — title, one stage per click, note | `src/slides/AiGuideSlide.tsx` |
+| `aiexpect` | 4 — title, capabilities, limits, release and outcome | `src/slides/AiExpectSlide.tsx` |
+| `topic-*` | 1 — topic divider; titles in `DIVIDERS` | `src/slides/DividerSlide.tsx` |
+| `alerts` | 4 — title, one stage per click | `src/slides/AlertsSlide.tsx` |
+| `channels` | 4 — title, channels, example, bulk note | `src/slides/ChannelsSlide.tsx` |
+| `library` | 8 — title, one collection per click | `src/slides/LibrarySlide.tsx` |
+| `records` | 6 — title, one step per click, note | `src/slides/RecordsSlide.tsx` |
+| `roles` | 7 — title, one role per click, takeaways | `src/slides/RolesSlide.tsx` |
+| `insights` | 7 — title, one step per click, figures | `src/slides/InsightsSlide.tsx` |
+| `security` | 8 — title, one test stage per click, commitment | `src/slides/SecuritySlide.tsx` |
+| `operations` | 7 — title, one activity per click, takeaways | `src/slides/OperationsSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |

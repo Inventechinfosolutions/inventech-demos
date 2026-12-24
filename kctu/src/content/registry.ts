@@ -741,4 +741,12 @@ export const COMPONENTS = [
   "AdminVaptTimeline",
   "AdminRequirements",
   "AdminOutcomes",
+  "FlowCards",
+  "ChatBubble",
+  "SchemeCard",
+  "SystemCard",
+  "TwoWayLink",
+  "SlideIndex",
+  "TakeawayRow",
+  "Banner",
 ] as const
