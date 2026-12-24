@@ -43,6 +43,7 @@ import { EventsJoinSlide, EventsPlanSlide, EventsPublishSlide } from "@/slides/E
 import { EventsSlide } from "@/slides/EventsSlide"
 import { ExecutionAfterSlide, ExecutionAttendSlide, ExecutionRecordsSlide } from "@/slides/ExecutionSplitSlides"
 import { ExecutionSlide } from "@/slides/ExecutionSlide"
+import { FundReleaseSlide, FundSpendSlide, FundViewSlide } from "@/slides/TrackerSplitSlides"
 import { TrackerSlide } from "@/slides/TrackerSlide"
 import { FormsSlide } from "@/slides/FormsSlide"
 import { GrievanceSlide } from "@/slides/GrievanceSlide"
@@ -218,7 +219,7 @@ export default function App() {
               <GainsSlide beat={beat} />
             ) : slide === "integrations" ? (
               <IntegrationsSlide beat={beat} />
-            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-circular" || slide === "topic-awards" || slide === "topic-brand" || slide === "topic-events" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
+            ) : slide === "topic-about" || slide === "topic-registration" || slide === "topic-services" || slide === "topic-linkages" || slide === "topic-ramp" || slide === "topic-tools" || slide === "topic-plan" || slide === "topic-appendix" || slide === "topic-benefits" || slide === "topic-cms" || slide === "topic-profile" || slide === "topic-schemes" || slide === "topic-finance" || slide === "topic-connect" || slide === "topic-directories" || slide === "topic-circular" || slide === "topic-awards" || slide === "topic-brand" || slide === "topic-events" || slide === "topic-funds" || slide === "topic-assistant" || slide === "topic-integrations" || slide === "topic-notifications" || slide === "topic-admin" ? (
               <DividerSlide id={slide} />
             ) : slide === "aiask" ? (
               <AiAskSlide beat={beat} />
@@ -236,6 +237,12 @@ export default function App() {
               <GrievanceSlide beat={beat} />
             ) : slide === "forms" ? (
               <FormsSlide beat={beat} />
+            ) : slide === "fundrelease" ? (
+              <FundReleaseSlide beat={beat} />
+            ) : slide === "fundspend" ? (
+              <FundSpendSlide beat={beat} />
+            ) : slide === "fundview" ? (
+              <FundViewSlide beat={beat} />
             ) : slide === "tracker" ? (
               <TrackerSlide beat={beat} />
             ) : slide === "exattend" ? (

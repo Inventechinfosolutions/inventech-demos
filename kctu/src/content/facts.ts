@@ -2135,6 +2135,33 @@ export const EXECUTION_OUTCOMES = [
   "Event completion reports and analytics\n(attendance, certificates, feedback)",
 ] as const
 
+export const TRACKER_SPLIT = {
+  release: { titleRight: "RAMP Funds: From Request to District", highlight: "4 steps", subtitle: "plan the money and release it to districts",
+    steps: [
+      { role: "Officials", title: "Set Targets\nand Budget", note: "Physical and financial\ntargets, with Central\nand State share, for\neach intervention and\nsubcomponent" },
+      { role: "Officials", title: "Request\nFunds", note: "Raised in the\nportal against the\nintervention" },
+      { role: "Officials", title: "Approve", note: "Through the\nprescribed approval\nhierarchy" },
+      { role: "Officials", title: "Record the\nRelease", note: "Amount allotted and\ndisbursed to each\ndistrict office" },
+    ],
+    warn: "Money moves outside the portal; the portal only records and tracks it" },
+  spend: { titleRight: "RAMP Funds: Spending and Approval", highlight: "District", subtitle: "reports what was done and spent, for approval",
+    steps: [
+      { role: "District", title: "Record\nProgress", note: "Activities completed\nand MSMEs covered,\nagainst targets" },
+      { role: "District", title: "Submit\nExpenditure", note: "Against interventions\nand components, with\ninvoices and\ndocuments" },
+      { role: "Directorate", title: "Review", note: "Checks expenditure\nand invoices" },
+      { role: "Directorate", title: "Approve", note: "As per the\nprescribed hierarchy" },
+    ],
+    note: "Balance funds are tracked at district and Directorate level" },
+  view: { titleRight: "RAMP Funds: The Programme at a Glance", highlight: "Officials", subtitle: "see physical and financial progress together",
+    sample: "Illustrative figures",
+    physical: "Physical progress", target: ["Events targeted", "100"], achieved: ["Events conducted", "72"], percent: 72,
+    watch: "Also tracked: activities planned, MSMEs covered, targets achieved and district-wise progress",
+    financial: "Financial progress",
+    money: [["Budget allocated", "₹50 lakh", 100], ["Funds disbursed", "₹40 lakh", 80], ["Expenditure recorded", "₹25 lakh", 50], ["Balance of disbursed funds", "₹15 lakh", 30]],
+    periods: "Overall, district-wise, monthly, quarterly and yearly utilisation",
+    certificates: "Utilisation and Expenditure Certificates, overall, by intervention or component, at District and Directorate levels" },
+} as const
+
 export const TRACKER = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "Physical & Financial Tracker",
@@ -2843,6 +2870,7 @@ export const DIVIDERS = {
   "topic-finance": { title: "Access to Finance", line: "Finance options, loan requests and partner banks" },
   "topic-linkages": { title: "BDSP Marketplace", line: "Find, compare and hire business service providers" },
   "topic-ramp": { title: "RAMP Programme", line: "Interventions, targets and proposals" },
+  "topic-funds": { title: "RAMP: Fund Tracking", line: "Targets, funds, expenditure and certificates" },
   "topic-events": { title: "RAMP: Events and Training", line: "Plan, publish and join events, workshops and training" },
   "topic-tools": { title: "Forms, Grievances and DPR", line: "Applications, feedback and project reports" },
   "topic-plan": { title: "Implementation Plan", line: "Timeline, two releases and ongoing support" },
@@ -2913,6 +2941,9 @@ export const RECORDS = {
 
 /** Release labels taken from the release plan table in the RFP. */
 export const RELEASE_TAGS = {
+  fundrelease: "Release 2 as per RFP",
+  fundspend: "Release 2 as per RFP",
+  fundview: "Release 2 as per RFP",
   exattend: "Release 2 as per RFP",
   exafter: "Release 2 as per RFP",
   exrecords: "Release 2 as per RFP",
@@ -2963,7 +2994,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "forms" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3045,7 +3076,10 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "exattend", label: "Execution: Attendance", beats: 6 },
   { id: "exafter", label: "Execution: Certificates & Feedback", beats: 4 },
   { id: "exrecords", label: "Execution: Records & Reports", beats: 5 },
-  { id: "tracker", label: "Physical & Financial Tracker", beats: 5 },
+  { id: "topic-funds", label: "Topic: RAMP Fund Tracking", beats: 1 },
+  { id: "fundrelease", label: "Funds: Request to District", beats: 6 },
+  { id: "fundspend", label: "Funds: Spending & Approval", beats: 6 },
+  { id: "fundview", label: "Funds: At a Glance", beats: 4 },
   { id: "topic-tools", label: "Topic: Forms, Grievances and DPR", beats: 1 },
   { id: "forms", label: "Dynamic Forms & Surveys", beats: 5 },
   { id: "grievance", label: "Feedback & Grievance", beats: 5 },
@@ -3088,6 +3122,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "proposal", label: "Appendix: IA Proposal & Work Order", beats: 5 },
   { id: "events", label: "Appendix: Events & Training", beats: 5 },
   { id: "execution", label: "Appendix: Event Execution", beats: 5 },
+  { id: "tracker", label: "Appendix: Physical & Financial Tracker", beats: 5 },
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },

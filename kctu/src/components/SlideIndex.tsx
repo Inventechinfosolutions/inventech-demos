@@ -21,6 +21,7 @@ const SECTIONS: Record<DividerId, string> = {
   "topic-brand": "Brand Karnataka",
   "topic-ramp": "RAMP",
   "topic-events": "RAMP Events",
+  "topic-funds": "RAMP Funds",
   "topic-tools": "Forms & DPR",
   "topic-assistant": "AI Assistant",
   "topic-integrations": "Integrations",
