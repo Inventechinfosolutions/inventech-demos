@@ -680,10 +680,10 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `channels` | 4 — title, channel screens, sample message, bulk note | `src/slides/ChannelsSlide.tsx` |
 | `library` | 3 — sample library screen, then files | `src/slides/LibrarySlide.tsx` |
 | `records` | 6 — title, one step per click, sample communities | `src/slides/RecordsSlide.tsx` |
-| `roles` | 9 — four administrators, three user types | `src/slides/RolesSlide.tsx` |
-| `insights` | 7 — title, one step per click, figures | `src/slides/InsightsSlide.tsx` |
-| `security` | 8 — title, one test stage per click, commitment | `src/slides/SecuritySlide.tsx` |
-| `operations` | 7 — title, one activity per click, takeaways | `src/slides/OperationsSlide.tsx` |
+| `roles` | 9 — four administrators, three user types (access levels) | `src/slides/RolesSlide.tsx` |
+| `insights` | 7 — title, one step per click, figures (sample report screen) | `src/slides/InsightsSlide.tsx` |
+| `security` | 8 — title, one test stage per click, commitment (VAPT spelled out) | `src/slides/SecuritySlide.tsx` |
+| `operations` | 7 — title, one activity per click, takeaways (99.5% uptime target) | `src/slides/OperationsSlide.tsx` |
 | `regmsme` | 7 — MSME sign-up with a registered / not registered fork | `src/slides/RegistrationSlides.tsx` |
 | `regothers` | 3 — partners, first time and returning | `src/slides/RegistrationSlides.tsx` |
 | `regofficers` | 3 — officer login and user tasks | `src/slides/RegistrationSlides.tsx` |

@@ -3011,7 +3011,7 @@ export const ROLES = {
   subtitle: "access: each user sees only what is permitted",
   groups: [
     { head: "Administrators", cards: [
-      { title: "Super Admin", note: "KCTU: configures modules and users" },
+      { title: "Super Admin", note: "KCTU: configures modules; adds, edits and deactivates users" },
       { title: "Department Admin", note: "Controls its users and features" },
       { title: "DIC Admin", note: "Manages district activities" },
       { title: "Site Admin", note: "Updates portal content" },
@@ -3022,7 +3022,9 @@ export const ROLES = {
       { title: "Viewer", note: "Views reports" },
     ] },
   ],
-  takeaways: ["Role-based access", "Single sign-on", "Bulk user upload", "E-sign and DSC for approvals"],
+  levelsTitle: "Access by level",
+  levels: ["State", "Region", "District", "MSMEs and agencies"],
+  takeaways: ["Department single sign-on", "Bulk user upload", "e-Sign and DSC, if required"],
 } as const
 
 export const INSIGHTS = {
@@ -3036,18 +3038,18 @@ export const INSIGHTS = {
     { role: "Portal", title: "Share on Time", note: "Generated and\nshared automatically" },
     { role: "Officials", title: "Export", note: "PDF, Excel, CSV, JSON" },
   ],
-  stats: [
-    { value: "25 lakh", label: "Udyam MSMEs in Karnataka, April 2026" },
-    { value: "320", label: "Events conducted*" },
-    { value: "50", label: "Planned reports" },
-  ],
-  statsNote: "*Illustrative figure",
+  report: { title: "Events conducted by district", sample: "Illustrative report",
+    filters: ["Date range", "District", "Sector"], exports: ["PDF", "Excel", "CSV"],
+    districts: [["Bengaluru", 120], ["Mysuru", 80], ["Belagavi", 65], ["Dharwad", 55]], total: "320 events in all",
+    figure: "25 lakh", figureLabel: "Udyam MSMEs in Karnataka, April 2026",
+    note: "Each user sees only the reports their role allows" },
 } as const
 
 export const SECURITY = {
   titleRight: "Administration: Security Built In",
   highlight: "VAPT",
   subtitle: "testing before every release and every quarter after",
+  meaning: "VAPT: vulnerability assessment and penetration testing",
   cards: [
     { role: "CERT-In auditor", title: "Test Release 1", note: "Test before\ngo-live" },
     { role: "CERT-In auditor", title: "Test Release 2", note: "Test before\ngo-live" },
@@ -3070,7 +3072,8 @@ export const OPERATIONS = {
     { role: "Agency", title: "Recover", note: "Backups" },
     { role: "Agency", title: "Enhance", note: "Approved changes" },
   ],
-  takeaways: ["Secure access", "Better visibility", "Reliable service"],
+  uptime: "99.5%",
+  uptimeLabel: "uptime to be maintained for the portal, as set in the RFP",
 } as const
 
 /** Weeks are from the start of the assignment, as in the RFP's schedule of deliverables. */
