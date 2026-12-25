@@ -625,6 +625,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `asapproach` | 8 — five steps with roles, focus areas, outcomes | `src/slides/AssessmentSplitSlides.tsx` |
 | `asleading` | 5 — three practices from other states, first-look warning | `src/slides/AssessmentSplitSlides.tsx` |
 | `assessment` | 3 — appendix: title, approach, focus and outcomes | `src/slides/AssessmentSlide.tsx` |
+| `ecomap` | 7 — full ecosystem map | `src/slides/EcosystemSplitSlides.tsx` |
+| `ecogov` | 4 — government chain and five access levels | `src/slides/EcosystemSplitSlides.tsx` |
+| `ecopeople` | 4 — what each stakeholder gives and gets | `src/slides/EcosystemSplitSlides.tsx` |
 | `ecosystem` | 4 — title, governance chain, side panels, highlights | `src/slides/EcosystemSlide.tsx` |
 | `benefits` | 4 — title, portal hero, benefits, journey and value | `src/slides/BenefitsSlide.tsx` |
 | `cms` | 4 — title, CMS flow and capabilities, lifecycle, roles | `src/slides/CmsSlide.tsx` |

@@ -18,6 +18,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { SLIDES, type SlideId } from "@/content/facts"
 import { TitleSlide } from "@/slides/TitleSlide"
 import { AssessmentSlide } from "@/slides/AssessmentSlide"
+import { EcosystemGovSlide, EcosystemMapSlide, EcosystemPeopleSlide } from "@/slides/EcosystemSplitSlides"
 import { ApproachSlide, LeadingSlide, NeedsSlide } from "@/slides/AssessmentSplitSlides"
 import { EcosystemSlide } from "@/slides/EcosystemSlide"
 import { BenefitsSlide } from "@/slides/BenefitsSlide"
@@ -421,6 +422,12 @@ export default function App() {
               <CmsSlide beat={beat} />
             ) : slide === "benefits" ? (
               <BenefitsSlide beat={beat} />
+            ) : slide === "ecomap" ? (
+              <EcosystemMapSlide beat={beat} />
+            ) : slide === "ecogov" ? (
+              <EcosystemGovSlide beat={beat} />
+            ) : slide === "ecopeople" ? (
+              <EcosystemPeopleSlide beat={beat} />
             ) : slide === "ecosystem" ? (
               <EcosystemSlide beat={beat} />
             ) : slide === "asneeds" ? (

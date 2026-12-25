@@ -159,6 +159,46 @@ export const GOVERNANCE = {
   stakeholders: "External Stakeholders",
 } as const
 
+export const ECO_SPLIT = {
+  map: {
+    titleRight: "The Complete Ecosystem", highlight: "1 portal", subtitle: "connecting government, MSMEs, partners and systems",
+    government: { title: "Government (governs)", chain: ["Dept of Industries", "KCTU – Nodal Agency", "Regional Offices and DICs"], link: "policy and verification" },
+    msme: { title: "MSMEs", lines: ["Register and apply", "Find support", "Buy and sell"] },
+    portal: { title: "Karnataka\nMSME Portal", note: "Unified digital platform" },
+    partners: { title: "Partners", names: ["Implementation Agencies", "BDSPs", "Banks and FIs", "Anchor Units", "Recyclers", "Industry Associations", "Academic Institutions", "R&D Institutions"] },
+    connected: { title: "Connected systems", links: ["Udyam (data)", "Single Window (link)", "iPGRS (link)"], guide: "GeM, ONDC, Amazon Saheli (guidance)" },
+    builder: "Built and run by the Implementation and O&M Agency",
+  },
+  government: {
+    titleRight: "Who Runs It", highlight: "5 access levels", subtitle: "under KCTU as the nodal agency",
+    agency: "Builds and operates",
+    roles: [
+      { title: "Department\nAdmin", note: "State level: policy, configuration, monitoring" },
+      { title: "Regional Office\nAdmin", note: "Regional coordination, programme oversight" },
+      { title: "DIC\nAdmin", note: "District level operations, verification and support" },
+      { title: "Site\nAdmin", note: "Portal content and service management" },
+      { title: "Viewer", note: "Read-only access to dashboards and reports" },
+    ],
+    highlights: ["Institutional governance with KCTU as nodal agency", "State, regional and district-level administration", "Role-based and secure access", "End-to-end delivery: build, deploy, operate and maintain"],
+  },
+  people: {
+    titleRight: "Who Takes Part", highlight: "Give and get", subtitle: "what each group brings and receives",
+    heads: ["Who", "Gives", "Gets"],
+    rows: [
+      ["MSMEs", "Business profile and needs", "Schemes, finance and market links"],
+      ["Implementation Agencies", "Proposals and programme delivery", "Work orders and fund tracking"],
+      ["BDSPs", "Advisory, technical and market support", "Enquiries from MSMEs"],
+      ["Banks and Financial Institutions", "Credit, loans and financial support", "Loan requests from MSMEs"],
+      ["Anchor Units / Large Industries", "Buying needs and supply chain openings", "Suppliers and partners"],
+      ["Recyclers", "Recycling capacity", "Waste listings from MSMEs"],
+      ["Industry Associations", "Industry engagement and outreach", "Programme information and events"],
+      ["Academic Institutions", "Skills and research links", "Industry collaboration"],
+      ["R&D Institutions", "Technology and innovation support", "MSMEs that need it"],
+    ],
+    highlights: ["Centralised digital platform for all services", "Participation from MSMEs and partner organisations"],
+  },
+} as const
+
 export const GOV_CHAIN = [
   {
     id: "gok",
@@ -3097,7 +3137,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3105,7 +3145,9 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "asneeds", label: "What MSMEs Need Today", beats: 7 },
   { id: "asapproach", label: "Our Assessment Approach", beats: 8 },
   { id: "asleading", label: "What Leading Portals Offer", beats: 5 },
-  { id: "ecosystem", label: "Ecosystem & Governance", beats: 4 },
+  { id: "ecomap", label: "The Complete Ecosystem", beats: 7 },
+  { id: "ecogov", label: "Ecosystem: Who Runs It", beats: 4 },
+  { id: "ecopeople", label: "Ecosystem: Who Takes Part", beats: 4 },
   { id: "topic-benefits", label: "Topic: Benefits and MSME Journey", beats: 1 },
   { id: "bengets", label: "Benefits: What MSMEs Get", beats: 3 },
   { id: "benvisit", label: "Benefits: Visit to Action", beats: 8 },
@@ -3222,6 +3264,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "thanks", label: "Thank You", beats: 1 },
   { id: "topic-appendix", label: "Topic: Appendix", beats: 1 },
   { id: "assessment", label: "Appendix: Current-State Assessment", beats: 3 },
+  { id: "ecosystem", label: "Appendix: Ecosystem & Governance", beats: 4 },
   { id: "notifications", label: "Appendix: Notifications & Collateral", beats: 5 },
   { id: "assistant", label: "Appendix: AI Virtual Assistant", beats: 5 },
   { id: "integrations", label: "Appendix: Government Integrations", beats: 5 },
