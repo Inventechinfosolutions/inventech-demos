@@ -691,7 +691,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `schemepublish` | 4 — schemes split, publishing | `src/slides/SchemeSplitSlides.tsx` |
 | `schemesearch` | 4 — schemes split, search and filters | `src/slides/SchemeSplitSlides.tsx` |
 | `schemematch` | 5 — schemes split, match to application | `src/slides/SchemeSplitSlides.tsx` |
-| `schemelist` | 3 — schemes split, examples and highlights | `src/slides/SchemeSplitSlides.tsx` |
+| `schemelist` | 6 — 16 schemes in four groups, MSME action and state-scheme note | `src/slides/SchemeSplitSlides.tsx` |
 | `dirintro` | 5 — directories: overview | `src/slides/DirectorySplitSlides.tsx` |
 | `dirpairs` | 5 — directories: buyers & suppliers | `src/slides/DirectorySplitSlides.tsx` |
 | `dirjoin` | 7 — directories: getting listed as exporter | `src/slides/DirectorySplitSlides.tsx` |
@@ -750,7 +750,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `finfind` | 4 — bank adds products, MSME picks finance and sees lenders | `src/slides/FinanceSplitSlides.tsx` |
 | `fincredit` | 4 — MSME checks its credit report on a bureau website | `src/slides/FinanceSplitSlides.tsx` |
 | `finapply` | 6 — finance split, loan application | `src/slides/FinanceSplitSlides.tsx` |
-| `finafter` | 5 — finance split, after submission | `src/slides/FinanceSplitSlides.tsx` |
+| `finafter` | 6 — finance split, after submission and updates to the MSME | `src/slides/FinanceSplitSlides.tsx` |
 | `bdspjoin` | 7 — BDSP split, empanelment | `src/slides/BdspSplitSlides.tsx` |
 | `bdspuse` | 6 — BDSP split, find and use | `src/slides/BdspSplitSlides.tsx` |
 | `bdsprank` | 4 — BDSP split, ranking and outcomes | `src/slides/BdspSplitSlides.tsx` |

@@ -434,6 +434,7 @@ export function LoanShowcaseSlide({ beat }: { beat: number }) {
         <div>
           <p className="m-0 text-[28px] font-extrabold">Ready to send to 2 banks</p>
           <p className="m-0 text-[19px] font-semibold text-[#cfe0ff]">The bank contacts you for further processing</p>
+          <p className="m-0 mt-1 text-[17px] font-bold text-[#ffc43c]">☑ I agree to share my documents with these banks</p>
         </div>
         <span className={`ml-auto !text-[22px] ${GO}`}>Submit loan request →</span>
       </Rise>

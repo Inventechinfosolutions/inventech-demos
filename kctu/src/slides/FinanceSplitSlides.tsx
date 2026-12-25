@@ -1,11 +1,11 @@
 import { FINANCE, FINANCE_DISCOVER, FINANCE_POINTS, FINANCE_PRODUCTS, FINANCE_SPLIT, FINANCE_STORY } from "@/content/facts"
 import { BUREAUS, FinanceReveal, PARTNER_LOGOS } from "@/components/finance"
-import { Banner, FlowCards, RolePill, TakeawayRow } from "@/components/flow"
+import { Banner, FlowCards, RolePill } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
 import { StoryStrip } from "@/components/story"
 import { asset } from "@/lib/asset"
 import type { ReactNode } from "react"
-import { ArrowRight, ArrowSquareOut, Bank, ChatCircleDots, Coins, Envelope, FilePdf, FileText, Gear, Lock, Phone, UploadSimple, Wrench, type KctuIcon } from "@/lib/icons"
+import { ArrowRight, ArrowSquareOut, Bank, Bell, ChatCircleDots, Coins, Envelope, FilePdf, FileText, Gear, Lock, Phone, UploadSimple, WarningCircle, Wrench, type KctuIcon } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 34, subtitleSize: 26 }
 const TITLE = "Karnataka MSME Portal –"
@@ -41,7 +41,7 @@ function Big({ icon: Icon, tone }: { icon: KctuIcon; tone: string }) {
   )
 }
 
-function LogoTiles({ logos }: { logos: readonly { id: string; src: string }[] }) {
+function LogoTiles({ logos, extra }: { logos: readonly { id: string; src: string }[]; extra?: string }) {
   return (
     <div className="flex w-full flex-wrap justify-center gap-4">
       {logos.map((logo) => (
@@ -49,6 +49,7 @@ function LogoTiles({ logos }: { logos: readonly { id: string; src: string }[] })
           <img src={asset(logo.src, 1)} alt="" className="h-[52px] w-[170px] object-contain" />
         </span>
       ))}
+      {extra && <span className="flex h-[96px] w-[200px] items-center justify-center rounded-[20px] bg-white text-[32px] font-extrabold text-[#06296b] ring-2 ring-[#c4dbf5]">{extra}</span>}
     </div>
   )
 }
@@ -78,7 +79,7 @@ export function FinanceFindSlide({ beat }: { beat: number }) {
       </Step>
       <Step i={2} beat={beat} role="MSME" title="Sees who lends" note={institutions.body}>
         <p className="m-0 text-[21px] font-extrabold text-[#0b1f55]">{FINANCE.partners}</p>
-        <LogoTiles logos={PARTNER_LOGOS} />
+        <LogoTiles logos={PARTNER_LOGOS} extra="KSWDC" />
         <p className="m-0 text-[20px] leading-[27px] font-semibold text-[#4a5a78]">Examples. {FINANCE.partnersMore.replace("NBFCsand", "NBFCs and")} too.</p>
       </Step>
       <StoryStrip step={1} steps={FINANCE_STORY.steps} />
@@ -102,7 +103,7 @@ export function FinanceCreditSlide({ beat }: { beat: number }) {
       <Step i={1} beat={beat} role="Portal" title={"Opens the bureau’s site"} note="Takes the MSME to the official credit bureau website">
         <Big icon={ArrowSquareOut} tone={COLUMN_TONES[1]} />
       </Step>
-      <Step i={2} beat={beat} role="MSME" title="Gets the credit report" note="Views or downloads it on the bureau’s website">
+      <Step i={2} beat={beat} role="MSME" title="Gets the credit report" note="Enters PAN and mobile number there, then views or downloads it">
         <Big icon={FileText} tone={COLUMN_TONES[2]} />
       </Step>
       <StoryStrip step={2} steps={FINANCE_STORY.steps} />
@@ -122,14 +123,16 @@ export function FinanceApplySlide({ beat }: { beat: number }) {
 
 export function FinanceAfterSlide({ beat }: { beat: number }) {
   const t = FINANCE_SPLIT.after
-  const [facilitate, limit, banks] = FINANCE_POINTS.map((item) => item.text.replace(/\.$/, ""))
+  const limit = FINANCE_POINTS[1].text.replace(/\.$/, "")
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <FlowCards cards={t.cards} icons={[FilePdf, Envelope, Phone]} beat={beat} y={236} h={384} />
-      <FinanceReveal show={beat >= 4}>
-        <Banner warn text={limit} y={630} />
-        <TakeawayRow items={[facilitate]} y={736} />
-        <TakeawayRow items={[banks]} y={808} />
+      <FlowCards cards={t.cards} icons={[FilePdf, Envelope, Phone, Bell]} beat={beat} y={244} h={440} />
+      <FinanceReveal show={beat >= 5}>
+        <Banner warn text={limit} y={706} />
+        <p className="m-0 flex items-center justify-center gap-3 text-[24px] font-bold text-[#b23f00]" style={at(60, 814, 1552, 44)}>
+          <WarningCircle size={30} weight="fill" />
+          {t.pending}
+        </p>
       </FinanceReveal>
       <StoryStrip step={5} steps={FINANCE_STORY.steps} />
     </RefSlide>

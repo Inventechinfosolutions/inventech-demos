@@ -1,16 +1,14 @@
-import { SCHEMES, SCHEME_EXAMPLES, SCHEME_GOV_STEPS, SCHEME_HIGHLIGHTS, SCHEME_MSME_STEPS, SCHEME_NOTES, SCHEME_SPLIT, SCHEME_STORY } from "@/content/facts"
+import { SCHEME_GOV_STEPS, SCHEME_MSME_STEPS, SCHEME_NOTES, SCHEME_SPLIT, SCHEME_STORY } from "@/content/facts"
 import { FinanceReveal } from "@/components/finance"
-import { Banner, ListCards, TakeawayRow } from "@/components/flow"
+import { Banner, ListCards, RolePill } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
 import { StoryStrip } from "@/components/story"
-import { LOGOS } from "@/components/schemes"
-import { asset } from "@/lib/asset"
-import { Bell, Buildings, Factory, GearSix, MagnifyingGlass, NotePencil, ArrowSquareOut, RocketLaunch, Scales, ShareNetwork, Target, UsersThree } from "@/lib/icons"
+import { Bell, Buildings, Coins, Factory, GearSix, GraduationCap, MagnifyingGlass, NotePencil, ArrowSquareOut, RocketLaunch, Scales, ShareNetwork, Storefront, Target, UsersThree, WarningCircle } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 32, subtitleSize: 26 }
 const TITLE = "Karnataka MSME Portal –"
 const [SEARCH, FILTERS, VIEW, NOTIFY, APPLY] = SCHEME_MSME_STEPS
-const [INFO, ELIGIBILITY, LIMIT, FINAL] = SCHEME_NOTES
+const [, ELIGIBILITY, LIMIT, FINAL] = SCHEME_NOTES
 const FILTER_ICONS = [Factory, Scales, Buildings, RocketLaunch, UsersThree, Target]
 
 function Note({ text, y }: { text: string; y: number }) {
@@ -25,7 +23,13 @@ export function SchemePublishSlide({ beat }: { beat: number }) {
   const t = SCHEME_SPLIT.publish
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <ListCards cards={SCHEME_GOV_STEPS} icons={[NotePencil, GearSix, ShareNetwork]} beat={beat} y={250} h={600} />
+      <ListCards
+        cards={SCHEME_GOV_STEPS.map((step, i) => ({ title: step.title, role: SCHEME_SPLIT.publishRoles[i], items: SCHEME_SPLIT.publishExtra[i] ? [...step.items, SCHEME_SPLIT.publishExtra[i]] : step.items }))}
+        icons={[NotePencil, GearSix, ShareNetwork]}
+        beat={beat}
+        y={240}
+        h={622}
+      />
       <StoryStrip step={1} steps={SCHEME_STORY.steps} />
     </RefSlide>
   )
@@ -38,6 +42,7 @@ export function SchemeSearchSlide({ beat }: { beat: number }) {
       <FinanceReveal show={beat >= 1}>
         <p className="m-0 flex items-center justify-center gap-4 rounded-full bg-[#eef5fe] text-[28px] font-extrabold text-[#0b1f55] ring-2 ring-[#c4dbf5]" style={at(60, 240, 1552, 76)}>
           <MagnifyingGlass size={40} weight="bold" className="text-[#0a4296]" />
+          <RolePill role="MSME" />
           {SEARCH.lead}
         </p>
       </FinanceReveal>
@@ -55,7 +60,7 @@ export function SchemeSearchSlide({ beat }: { beat: number }) {
         })}
       </FinanceReveal>
       <FinanceReveal show={beat >= 3}>
-        <Banner text={ELIGIBILITY.text.replace(/\.$/, "")} y={766} />
+        <Banner warn text={ELIGIBILITY.text.replace(/\.$/, "")} y={766} />
       </FinanceReveal>
       <StoryStrip step={2} steps={SCHEME_STORY.steps} />
     </RefSlide>
@@ -85,23 +90,16 @@ export function SchemeListSlide({ beat }: { beat: number }) {
   const t = SCHEME_SPLIT.list
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <FinanceReveal show={beat >= 1}>
-        {SCHEME_EXAMPLES.map((item, i) => (
-          <div key={item.id} className="flex flex-col items-center justify-center gap-3 rounded-[28px] bg-white px-3 text-center shadow-[0_14px_34px_rgba(11,31,85,0.10)]" style={at(60 + i * 262, 245, 242, 240)}>
-            <img src={asset(LOGOS[item.logo], 1)} alt="" className="size-[100px] object-contain" />
-            <p className="m-0 text-[26px] leading-[30px] font-extrabold text-[#0b1f55]">
-              {item.name}
-              {item.note && <span className="mt-1 block text-[19px] leading-[24px] font-semibold text-[#4a5a78]">{item.note}</span>}
-            </p>
-          </div>
-        ))}
-        <Note text={SCHEMES.examplesMore} y={498} />
-      </FinanceReveal>
-      <FinanceReveal show={beat >= 2}>
-        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(0, 2)} y={560} />
-        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(2, 3)} y={640} />
-        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(3)} y={720} />
-        <Note text={INFO.text} y={812} />
+      <ListCards cards={SCHEME_SPLIT.groups} icons={[Coins, Factory, GraduationCap, Storefront]} beat={beat} y={234} h={554} arrows={false} />
+      <FinanceReveal show={beat >= 5}>
+        <div className="flex items-center justify-center gap-4 rounded-full bg-[#eef5fe] text-[26px] font-extrabold text-[#0b1f55] ring-2 ring-[#c4dbf5]" style={at(60, 794, 1552, 44)}>
+          <RolePill role="MSME" />
+          {SCHEME_SPLIT.listAction}
+        </div>
+        <p className="m-0 flex items-center justify-center gap-3 text-[22px] font-bold text-[#b23f00]" style={at(60, 842, 1552, 32)}>
+          <WarningCircle size={28} weight="fill" />
+          {SCHEME_SPLIT.stateNote}
+        </p>
       </FinanceReveal>
       <StoryStrip step={5} steps={SCHEME_STORY.steps} />
     </RefSlide>
