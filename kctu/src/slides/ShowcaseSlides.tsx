@@ -255,7 +255,7 @@ export function StateShowcaseSlide({ beat }: { beat: number }) {
 export function MyBusinessShowcaseSlide({ beat }: { beat: number }) {
   const schemes: [KctuIcon, string, string, string, string][] = [
     [Coins, "CGTMSE", "Collateral-free loan guarantee", "#2f7bff", "#0a3fb0"],
-    [Factory, "MSE-CDP", "Cluster development", "#8b5cf6", "#4f1d9e"],
+    [Factory, "ZED", "Quality certification", "#8b5cf6", "#4f1d9e"],
     [Storefront, "PM MUDRA", "Loans for micro enterprises", "#22b573", "#0a7a48"],
   ]
   const requests: [string, string, number, string][] = [
@@ -337,7 +337,7 @@ export function MyBusinessShowcaseSlide({ beat }: { beat: number }) {
 export function SchemeShowcaseSlide({ beat }: { beat: number }) {
   const schemes: [KctuIcon, string, string, string[], string, string][] = [
     [Coins, "CGTMSE", "Collateral-free loan guarantee", ["No collateral needed", "For eligible MSMEs", "Through member banks"], "#2f7bff", "#0a3fb0"],
-    [Factory, "MSE-CDP", "Cluster development support", ["Common facilities", "Technology upgrade", "For MSE clusters"], "#8b5cf6", "#4f1d9e"],
+    [Factory, "ZED", "Zero Defect Zero Effect certification", ["Better product quality", "Less waste", "For MSMEs"], "#8b5cf6", "#4f1d9e"],
     [Storefront, "PM MUDRA", "Loans for micro enterprises", ["No collateral needed", "Machinery and working capital", "Through banks and NBFCs"], "#22b573", "#0a7a48"],
   ]
   return (
@@ -346,11 +346,11 @@ export function SchemeShowcaseSlide({ beat }: { beat: number }) {
         <p className="m-0 text-[36px] font-extrabold text-white">Find the scheme that <span className="text-[#ffc43c]">fits your business</span></p>
         <div className="mx-auto mt-4 flex h-[66px] w-[900px] items-center gap-3 rounded-full bg-white pr-2 pl-6 shadow-[0_16px_40px_rgba(0,0,0,0.3)]">
           <MagnifyingGlass size={28} weight="bold" className="text-[#0a3a94]" />
-          <span className="text-[22px] font-bold text-[#0b1f55]">machinery loan</span>
+          <span className="text-[22px] font-bold text-[#0b1f55]">packing machine and quality</span>
           <span className={`ml-auto ${GO}`}>Search</span>
         </div>
         <div className="mt-4 flex justify-center gap-3">
-          {["Manufacturing", "Micro", "Mysuru", "Women-led", "Loan support"].map((item) => (
+          {["Manufacturing", "Micro", "Mysuru", "Women-led", "Loans and certification"].map((item) => (
             <span key={item} className="rounded-full bg-white/15 px-5 py-1 text-[18px] font-bold text-white ring-1 ring-white/35">{item} ✕</span>
           ))}
         </div>
