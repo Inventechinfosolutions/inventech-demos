@@ -3102,6 +3102,10 @@ export const UDYAM_SIGNIN = {
     { role: "Portal", title: "Verify by OTP", note: "Registered mobile\nnumber retrieved\nfrom Udyam" },
     { role: "Portal", title: "Bring in Data", note: "Map, validate and\nmigrate relevant\nMSME information" },
   ],
+  screens: { sample: "Illustrative screens",
+    login: ["Log in with Udyam", "UDYAM-KR-XX-XXXXXXX", "Send OTP"],
+    otp: ["Enter the OTP", "Sent to the mobile number registered in Udyam", "Verify"],
+    profile: { title: "Profile filled", rows: [["Enterprise", "Sample Engineering"], ["Category", "Micro"], ["District", "Bengaluru"]] } },
 } as const
 
 export const TWO_WAY = {
@@ -3126,18 +3130,22 @@ export const PLATFORMS = {
     { title: "Udyam MSME\nDashboard", note: "Developed by CSG; pulls\nUdyam data by API for\nKarnataka MSME statistics" },
   ],
   banner: "Linked as needed: not every portal requires live API integration",
+  servicesTitle: "Also connected",
+  services: ["SMS, email and WhatsApp", "e-Sign and DSC, if required", "Maps and payments, if needed", "iPGRS for grievances", "Social media"],
 } as const
 
 export const GAINS = {
   titleRight: "Integrations: What MSMEs Gain",
   highlight: "Single",
   subtitle: "integrated and simpler service experience",
+  before: "Without integration",
+  after: "With the portal",
   cards: [
-    { title: "Verified\nIdentity", note: "Confirmed using\nUdyam" },
-    { title: "No Re-typing", note: "MSME data retrieved\nand reused" },
-    { title: "Faster\nOnboarding", note: "Reduced data\nentry" },
-    { title: "Scheme Access", note: "Seamless access to\nCentral and State\nschemes" },
-    { title: "One Place", note: "Government\ninformation, services\nand resources" },
+    { title: "Verified Identity", before: "Prove who you are for each service", after: "Confirmed using Udyam" },
+    { title: "No Re-typing", before: "Type the same details again and again", after: "MSME data retrieved and reused" },
+    { title: "Faster Onboarding", before: "Long registration forms", after: "Reduced data entry" },
+    { title: "Scheme Access", before: "Search several websites", after: "Central and State schemes from one portal" },
+    { title: "One Place", before: "Information spread across portals", after: "Government information, services and resources together" },
   ],
 } as const
 
@@ -3279,6 +3287,7 @@ export const RELEASE_TAGS = {
   exafter: "Release 2 as per RFP",
   exrecords: "Release 2 as per RFP",
   aiask: "Release 2 as per RFP",
+  twoway: "Release 2 as per RFP",
   aiexample: "Release 2 as per RFP",
   aiguide: "Release 2 as per RFP",
   aiexpect: "Release 2 as per RFP",

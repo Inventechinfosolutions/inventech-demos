@@ -667,10 +667,10 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `integrations` | 5 — title, access to validation, portal to unified experience, list and overview, outcomes and RFP note | `src/slides/IntegrationsSlide.tsx` |
 | `notifications` | 5 — title, event to channel, receipt to records, example and flows, capabilities and RFP note | `src/slides/NotificationsSlide.tsx` |
 | `admin` | 5 — title, user to module steps, monitoring steps, hierarchy and console, dashboard with requirements and outcomes | `src/slides/AdminSlide.tsx` |
-| `udyam` | 5 — title, one sign-in step per click | `src/slides/UdyamSlide.tsx` |
+| `udyam` | 5 — title, one sign-in step per click (sample login screens) | `src/slides/UdyamSlide.tsx` |
 | `twoway` | 4 — title, Udyam, portal link, commitment | `src/slides/TwoWaySlide.tsx` |
-| `platforms` | 6 — title, one platform per click, note | `src/slides/PlatformsSlide.tsx` |
-| `gains` | 6 — title, one benefit per click | `src/slides/GainsSlide.tsx` |
+| `platforms` | 6 — title, one platform per click, services row and note | `src/slides/PlatformsSlide.tsx` |
+| `gains` | 6 — title, one before/after row per click | `src/slides/GainsSlide.tsx` |
 | `aiask` | 4 — title, one step per click (sample screens) | `src/slides/AiAskSlide.tsx` |
 | `aiexample` | 8 — title, one message per click, one scheme per click | `src/slides/AiExampleSlide.tsx` |
 | `aiguide` | 5 — title, one stage per click, note (sample chat screens) | `src/slides/AiGuideSlide.tsx` |
