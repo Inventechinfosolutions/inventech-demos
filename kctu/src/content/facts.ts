@@ -1299,6 +1299,7 @@ export const CONNECT_SPLIT = {
       { role: "Both sides", title: "Work and\nClose", note: "Messages, history,\nfeedback and\nclosure or archive" },
     ],
     needLead: "A posted need contains",
+    example: ["The food unit registers and is verified", "A retail chain asks for quotes on packed snacks", "The portal finds that the food unit fits", "The retail chain sees it with a match score", "The food unit gets the alert and sends a quote", "They agree, close the need and give feedback"],
     need: ["Title", "Description", "Category", "Sector", "Tags", "Geography", "Budget (where relevant)", "Response deadline", "Attachments"],
   },
   results: {
@@ -1312,6 +1313,7 @@ export const CONNECT_SPLIT = {
     titleRight: "SME Connect: Trust and Rules",
     highlight: "Trusted",
     subtitle: "only validated profiles take part, and every step is recorded",
+    example: ["The food unit replies with its validated profile", "Its quote is logged and time-stamped", "The Department sees the need was answered"],
     columns: [
       { role: "All users", title: "Take Part", items: ["Post or respond only with a validated profile", "Choose public or targeted needs", "Set a deadline for responses", "Archive or close an inquiry"] },
       { role: "Portal", title: "Runs It", items: ["Matches on new inquiries and profile updates", "Logs and time-stamps every inquiry and response", "Escalates inquiries nobody answers", "Keeps match history and outcomes"] },

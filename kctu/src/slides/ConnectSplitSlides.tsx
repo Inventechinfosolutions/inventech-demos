@@ -33,6 +33,24 @@ function Column({ x, color, title, sub, items, icons }: { x: number; color: stri
   )
 }
 
+/** What the illustrative food unit does at this step, in the story's purple. */
+function Example({ x, y, w, h, text }: { x: number; y: number; w: number; h: number; text: string }) {
+  return (
+    <p className="m-0 flex items-center justify-center rounded-[20px] bg-[#f3effc] px-3 text-center text-[20px] leading-[26px] font-bold text-[#2f1065] ring-2 ring-[#d5c8f4]" style={at(x, y, w, h)}>
+      {text}
+    </p>
+  )
+}
+
+/** Marks the card that is the food unit's own case. */
+function Tag({ x, y, w, text }: { x: number; y: number; w: number; text: string }) {
+  return (
+    <p className="m-0 flex items-center justify-center rounded-full bg-[#4f1d9e] text-[19px] font-extrabold whitespace-nowrap text-white" style={at(x, y, w, 36)}>
+      {text}
+    </p>
+  )
+}
+
 export function ConnectWhoSlide({ beat }: { beat: number }) {
   const t = CONNECT_SPLIT.who
   return (
@@ -49,6 +67,12 @@ export function ConnectWhoSlide({ beat }: { beat: number }) {
           {CONNECT.matchBody}
         </p>
       </FinanceReveal>
+      <FinanceReveal show={beat >= 1}>
+        <Tag x={440} y={292} w={210} text="Here: a retail chain" />
+      </FinanceReveal>
+      <FinanceReveal show={beat >= 2}>
+        <Tag x={1392} y={292} w={210} text="Here: the food unit" />
+      </FinanceReveal>
       <StoryStrip step={1} steps={CONNECT_STORY.steps} />
     </RefSlide>
   )
@@ -58,9 +82,14 @@ export function ConnectFlowSlide({ beat }: { beat: number }) {
   const t = CONNECT_SPLIT.flow
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <FlowCards cards={t.cards} icons={[ShieldCheck, FileText, MagnifyingGlass, CheckCircle, Bell, Handshake]} beat={beat} y={244} h={462} gap={44} noteSize={20} />
+      <FlowCards cards={t.cards} icons={[ShieldCheck, FileText, MagnifyingGlass, CheckCircle, Bell, Handshake]} beat={beat} y={244} h={402} gap={44} noteSize={20} />
+      {t.example.map((text, i) => (
+        <FinanceReveal key={text} show={beat >= i + 1}>
+          <Example x={60 + i * 266} y={658} w={222} h={96} text={text} />
+        </FinanceReveal>
+      ))}
       <FinanceReveal show={beat >= 7}>
-        <div className={`flex flex-col items-center justify-center gap-4 px-6 ${CARD}`} style={{ ...at(60, 724, 1552, 138), borderTop: "8px solid #4f1d9e" }}>
+        <div className={`flex flex-col items-center justify-center gap-2 px-6 ${CARD}`} style={{ ...at(60, 766, 1552, 100), borderTop: "8px solid #4f1d9e" }}>
           <p className="m-0 text-[25px] font-extrabold text-[#4f1d9e]">{t.needLead}</p>
           <div className="flex justify-center gap-3">
             {t.need.map((item) => (
@@ -97,6 +126,9 @@ export function ConnectResultsSlide({ beat }: { beat: number }) {
           )
         })}
       </FinanceReveal>
+      <FinanceReveal show={beat >= 1}>
+        <Tag x={534} y={256} w={210} text="The food unit" />
+      </FinanceReveal>
       <FinanceReveal show={beat >= 2}>
         <div className="flex flex-wrap content-center justify-center gap-x-3 gap-y-2.5" style={at(60, 556, 1552, 180)}>
           {t.sectors.map((item) => (
@@ -120,7 +152,12 @@ export function ConnectRulesSlide({ beat }: { beat: number }) {
   const t = CONNECT_SPLIT.rules
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <ListCards cards={t.columns} icons={[UsersThree, ArrowsClockwise, SlidersHorizontal]} beat={beat} y={240} h={622} arrows={false} />
+      <ListCards cards={t.columns} icons={[UsersThree, ArrowsClockwise, SlidersHorizontal]} beat={beat} y={236} h={564} arrows={false} />
+      {t.example.map((text, i) => (
+        <FinanceReveal key={text} show={beat >= i + 1}>
+          <Example x={60 + i * 535.3} y={810} w={481.3} h={58} text={text} />
+        </FinanceReveal>
+      ))}
       <StoryStrip step={3} steps={CONNECT_STORY.steps} />
     </RefSlide>
   )
