@@ -1918,6 +1918,7 @@ export const BRAND = {
 
 export const BRAND_SPLIT = {
   why: { titleRight: "Brand Karnataka: One Brand for Karnataka’s MSMEs", highlight: "Made in Karnataka", subtitle: "one identity for national and global markets",
+    badge: ["Made in", "Karnataka"], types: ["Silk", "Coffee", "Toys", "Sandalwood", "Spices", "Handicrafts", "Handlooms", "Food products"],
     microsite: "A Brand Karnataka microsite, linked to the MSME portal",
     support: "Directorate of MSME support: branding and promotion, market access, quality certification and a programme registration link" },
   cycle: { titleRight: "Brand Karnataka: The Promotion Cycle", highlight: "6 steps", subtitle: "take a Karnataka story to the market",
@@ -1943,11 +1944,20 @@ export const BRAND_PRODUCTS = {
     { role: "Department", title: "Identify", note: "Department users\nand invited external\nusers pick products" },
     { role: "Department", title: "Onboard", note: "Onboarding tasks,\nprogress updates\nand document\nuploads" },
     { role: "MSME", title: "Apply", note: "A form per product\ntype, open for set\ndates, with known\ndetails filled in" },
+    { role: "Department", title: "Review and\nApprove", note: "Checks the\napplication against\nthe criteria before\nit is shown" },
   ],
-  showCards: [
-    { role: "Portal", title: "Display", note: "Approved units\nand products shown\nby category" },
-    { role: "Public", title: "Discover", note: "Public view with\nQR codes, and\nproduct or unit\nsearch" },
-    { role: "Department", title: "Review", note: "Feedback, surveys,\ndashboards\nand reports" },
+  criteriaLead: "Selected for",
+  criteria: ["Sustainable production", "Ethical practices", "Quality standards", "Certifications"],
+  store: { sample: "Illustrative screen – sample units", title: ["Made in", "Karnataka"], search: "Search products or units", button: "Search", categories: ["All", "Textiles", "Toys and crafts", "Food and beverages"], approved: "Approved", scan: "Scan to view" },
+  products: [
+    { name: "Mysore Silk", unit: "Sample Silk Unit", place: "Mysuru" },
+    { name: "Channapatna Toys", unit: "Sample Toy Cluster", place: "Channapatna" },
+    { name: "Coorg Coffee", unit: "Sample Coffee Works", place: "Kodagu" },
+  ],
+  showSteps: [
+    { role: "Portal", text: "Shows approved units and products by category" },
+    { role: "Public", text: "Searches products or units, and scans the QR code" },
+    { role: "Department", text: "Reviews feedback, surveys, dashboards and reports" },
   ],
   banner: "Traditional art, craft and culture products are included along with ODOP",
   listTakeaways: ["Automatic notifications", "SMS, email and WhatsApp"],
@@ -3354,8 +3364,8 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "bkwhy", label: "Brand Karnataka: Why", beats: 4 },
   { id: "bkcycle", label: "Brand Karnataka: Promotion Cycle", beats: 8 },
   { id: "bktools", label: "Brand Karnataka: Tools & Outcomes", beats: 5 },
-  { id: "products", label: "Brand Karnataka: Listing a Product", beats: 5 },
-  { id: "productshow", label: "Brand Karnataka: Showcase", beats: 5 },
+  { id: "products", label: "Brand Karnataka: Listing a Product", beats: 6 },
+  { id: "productshow", label: "Brand Karnataka: Showcase", beats: 4 },
   { id: "topic-ramp", label: "Topic: RAMP Programme", beats: 1 },
   { id: "rampall", label: "RAMP: All Interventions", beats: 6 },
   { id: "rampoffer", label: "RAMP: Four in Detail", beats: 5 },

@@ -705,7 +705,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `awapply` | 5 — awards: applying, with role labels | `src/slides/AwardsSplitSlides.tsx` |
 | `awjudge` | 7 — awards: choosing winners, sample podium and certificate | `src/slides/AwardsSplitSlides.tsx` |
 | `awreport` | 4 — awards: sample dashboard and outcomes | `src/slides/AwardsSplitSlides.tsx` |
-| `bkwhy` | 4 — Brand Karnataka: why | `src/slides/BrandSplitSlides.tsx` |
+| `bkwhy` | 4 — Brand Karnataka: animated Made in Karnataka badge, pillars and microsite | `src/slides/BrandSplitSlides.tsx` |
 | `bkcycle` | 8 — Brand Karnataka: promotion cycle | `src/slides/BrandSplitSlides.tsx` |
 | `bktools` | 5 — Brand Karnataka: tools and outcomes | `src/slides/BrandSplitSlides.tsx` |
 | `rampall` | 6 — all 17 RFP interventions in five groups | `src/slides/RampSplitSlides.tsx` |
@@ -758,8 +758,8 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `conflow` | 8 — SME Connect split, six steps and what a need contains | `src/slides/ConnectSplitSlides.tsx` |
 | `conresults` | 4 — SME Connect split, examples, 19 sectors and outcomes | `src/slides/ConnectSplitSlides.tsx` |
 | `conrules` | 4 — SME Connect split, what users, portal and Department do | `src/slides/ConnectSplitSlides.tsx` |
-| `products` | 5 — identify, onboard and apply, note, notifications | `src/slides/ProductsSlide.tsx` |
-| `productshow` | 5 — display, discover and review, export | `src/slides/ProductsSlide.tsx` |
+| `products` | 6 — identify, onboard, apply and approve, criteria, note | `src/slides/ProductsSlide.tsx` |
+| `productshow` | 4 — sample storefront with QR codes and who does what | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |
 | `Pop`, `Loop` | Spring-in and repeating motion; still in capture mode | `src/components/showcase.tsx` |
