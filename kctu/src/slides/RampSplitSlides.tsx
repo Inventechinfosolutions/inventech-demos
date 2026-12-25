@@ -141,3 +141,26 @@ export function RampStepsSlide({ beat }: { beat: number }) {
     </RefSlide>
   )
 }
+
+export function RampAllSlide({ beat }: { beat: number }) {
+  const t = RAMP_SPLIT.all
+  const detailed: readonly string[] = t.detailed
+  return (
+    <RefSlide titleLeft="Karnataka MSME Portal –" titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={{ logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 32, subtitleSize: 26 }}>
+      {t.groups.map(([head, ...items], g) => (
+        <FinanceReveal key={head} show={beat >= g + 1}>
+          <div className="flex items-center rounded-[22px] border-l-[12px] border-[#4f1d9e] bg-white shadow-[0_8px_22px_rgba(11,31,85,0.10)]" style={{ position: "absolute", left: 60, top: 244 + g * 138, width: 1552, height: 124 }}>
+            <span className="w-[350px] shrink-0 px-6 text-[26px] leading-[32px] font-extrabold text-[#0b1f55]">{head}</span>
+            <div className="flex flex-1 flex-wrap items-center gap-3 pr-4">
+              {items.map((item) => (
+                <span key={item} className={`rounded-full px-5 py-1 text-[23px] leading-[34px] font-extrabold whitespace-nowrap ${detailed.includes(item) ? "bg-[#4f1d9e] text-white" : "bg-[#eef5fe] text-[#0b1f55] ring-2 ring-[#c4dbf5]"}`}>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </FinanceReveal>
+      ))}
+    </RefSlide>
+  )
+}

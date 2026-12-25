@@ -667,7 +667,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `channels` | 4 — title, channels, example, bulk note | `src/slides/ChannelsSlide.tsx` |
 | `library` | 8 — title, one collection per click | `src/slides/LibrarySlide.tsx` |
 | `records` | 6 — title, one step per click, note | `src/slides/RecordsSlide.tsx` |
-| `roles` | 7 — title, one role per click, takeaways | `src/slides/RolesSlide.tsx` |
+| `roles` | 9 — four administrators, three user types | `src/slides/RolesSlide.tsx` |
 | `insights` | 7 — title, one step per click, figures | `src/slides/InsightsSlide.tsx` |
 | `security` | 8 — title, one test stage per click, commitment | `src/slides/SecuritySlide.tsx` |
 | `operations` | 7 — title, one activity per click, takeaways | `src/slides/OperationsSlide.tsx` |
@@ -695,6 +695,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `bkwhy` | 4 — Brand Karnataka: why | `src/slides/BrandSplitSlides.tsx` |
 | `bkcycle` | 8 — Brand Karnataka: promotion cycle | `src/slides/BrandSplitSlides.tsx` |
 | `bktools` | 5 — Brand Karnataka: tools and outcomes | `src/slides/BrandSplitSlides.tsx` |
+| `rampall` | 6 — all 17 RFP interventions in five groups | `src/slides/RampSplitSlides.tsx` |
 | `rampoffer` | 5 — RAMP: interventions | `src/slides/RampSplitSlides.tsx` |
 | `rampbuild` | 7 — RAMP: programme structure | `src/slides/RampSplitSlides.tsx` |
 | `ramptargets` | 4 — RAMP: targets (illustrative figures) | `src/slides/RampSplitSlides.tsx` |

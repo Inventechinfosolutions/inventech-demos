@@ -173,13 +173,13 @@ export const ECO_SPLIT = {
     titleRight: "Who Runs It", highlight: "5 access levels", subtitle: "under KCTU as the nodal agency",
     agency: "Builds and operates",
     roles: [
+      { title: "Super\nAdmin", note: "Full access: configure modules and manage users" },
       { title: "Department\nAdmin", note: "State level: policy, configuration, monitoring" },
-      { title: "Regional Office\nAdmin", note: "Regional coordination, programme oversight" },
       { title: "DIC\nAdmin", note: "District level operations, verification and support" },
       { title: "Site\nAdmin", note: "Portal content and service management" },
       { title: "Viewer", note: "Read-only access to dashboards and reports" },
     ],
-    highlights: ["Institutional governance with KCTU as nodal agency", "State, regional and district-level administration", "Role-based and secure access", "End-to-end delivery: build, deploy, operate and maintain"],
+    highlights: ["Institutional governance with KCTU as nodal agency", "Access reaches state, region and district offices", "Role-based and secure access", "End-to-end delivery: build, deploy, operate and maintain"],
   },
   people: {
     titleRight: "Who Takes Part", highlight: "Give and get", subtitle: "what each group brings and receives",
@@ -1936,7 +1936,16 @@ export const BRAND_OUTCOMES = [
 ] as const
 
 export const RAMP_SPLIT = {
-  offer: { titleRight: "RAMP: What It Offers MSMEs", highlight: "4 interventions", subtitle: "approved for Karnataka, each with its own page",
+  all: { titleRight: "RAMP: All Interventions", highlight: "17 interventions", subtitle: "listed in the RFP, grouped for easy reading",
+    detailed: ["ZED", "LEAN", "Incubation", "Hackathon"],
+    groups: [
+      ["Quality and productivity", "ZED", "LEAN", "Technology Clinics"],
+      ["Innovation", "Incubation", "Hackathon"],
+      ["Markets", "Vendor Development", "Brand Karnataka", "Export Promotion", "TReDS"],
+      ["Support services", "BDSP", "Existing Service Providers", "Enterprise Facilitation Desk"],
+      ["People, finance and sustainability", "Capacity Building", "Skilling", "Women-headed MSMEs", "Funding Support to MSEs", "Environmental and Social Support"],
+    ] },
+  offer: { titleRight: "RAMP: What It Offers MSMEs", highlight: "4 examples", subtitle: "shown in detail, each with its own page",
     cards: [
       { title: "ZED", note: "Zero Defect Zero Effect", items: ["Purpose and benefits", "Who is eligible", "Certification training agencies", "Awareness workshop sign-up", "Support and contacts"] },
       { title: "LEAN", note: "Lean Manufacturing Competitiveness", items: ["Purpose and benefits", "Who is eligible", "Certification training agencies", "Awareness workshop sign-up", "Support and contacts"] },
@@ -2827,12 +2836,18 @@ export const ROLES = {
   titleRight: "Administration: Who Can Do What",
   highlight: "Role-based",
   subtitle: "access: each user sees only what is permitted",
-  cards: [
-    { title: "Super Admin", note: "KCTU" },
-    { title: "Department\nAdmin", note: "Directorate" },
-    { title: "DIC Admin", note: "District" },
-    { title: "Site Admin", note: "Programme" },
-    { title: "MSMEs &\nViewers", note: "Stakeholders" },
+  groups: [
+    { head: "Administrators", cards: [
+      { title: "Super Admin", note: "KCTU: configures modules and users" },
+      { title: "Department Admin", note: "Controls its users and features" },
+      { title: "DIC Admin", note: "Manages district activities" },
+      { title: "Site Admin", note: "Updates portal content" },
+    ] },
+    { head: "Users", cards: [
+      { title: "MSME", note: "Its own business activities" },
+      { title: "Other Stakeholders", note: "IAs, BDSPs, Anchor Units, Recyclers, Associations" },
+      { title: "Viewer", note: "Views reports" },
+    ] },
   ],
   takeaways: ["Role-based access", "Single sign-on", "Bulk user upload", "E-sign and DSC for approvals"],
 } as const
@@ -3137,7 +3152,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3209,7 +3224,8 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "bktools", label: "Brand Karnataka: Tools & Outcomes", beats: 5 },
   { id: "products", label: "Brand Karnataka Products", beats: 9 },
   { id: "topic-ramp", label: "Topic: RAMP Programme", beats: 1 },
-  { id: "rampoffer", label: "RAMP: Interventions", beats: 5 },
+  { id: "rampall", label: "RAMP: All Interventions", beats: 6 },
+  { id: "rampoffer", label: "RAMP: Four in Detail", beats: 5 },
   { id: "rampbuild", label: "RAMP: Programme Structure", beats: 7 },
   { id: "ramptargets", label: "RAMP: Targets", beats: 4 },
   { id: "rampsteps", label: "RAMP: Setup Steps", beats: 9 },
@@ -3255,7 +3271,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "library", label: "Notifications: Library", beats: 8 },
   { id: "records", label: "Notifications: Records", beats: 6 },
   { id: "topic-admin", label: "Topic: Administration", beats: 1 },
-  { id: "roles", label: "Roles & Access", beats: 7 },
+  { id: "roles", label: "Roles & Access", beats: 9 },
   { id: "insights", label: "Dashboards & Reports", beats: 7 },
   { id: "security", label: "Security & VAPT", beats: 8 },
   { id: "operations", label: "Platform Operations", beats: 7 },

@@ -37,7 +37,7 @@ import { AwardsApplySlide, AwardsJudgeSlide, AwardsReportSlide, AwardsSetupSlide
 import { AwardsSlide } from "@/slides/AwardsSlide"
 import { BrandCycleSlide, BrandToolsSlide, BrandWhySlide } from "@/slides/BrandSplitSlides"
 import { BrandSlide } from "@/slides/BrandSlide"
-import { RampBuildSlide, RampOfferSlide, RampStepsSlide, RampTargetsSlide } from "@/slides/RampSplitSlides"
+import { RampAllSlide, RampBuildSlide, RampOfferSlide, RampStepsSlide, RampTargetsSlide } from "@/slides/RampSplitSlides"
 import { RampSlide } from "@/slides/RampSlide"
 import { ProposalOrderSlide, ProposalSubmitSlide, ProposalVerifySlide } from "@/slides/ProposalSplitSlides"
 import { ProposalSlide } from "@/slides/ProposalSlide"
@@ -292,6 +292,8 @@ export default function App() {
               <ProposalOrderSlide beat={beat} />
             ) : slide === "proposal" ? (
               <ProposalSlide beat={beat} />
+            ) : slide === "rampall" ? (
+              <RampAllSlide beat={beat} />
             ) : slide === "rampoffer" ? (
               <RampOfferSlide beat={beat} />
             ) : slide === "rampbuild" ? (

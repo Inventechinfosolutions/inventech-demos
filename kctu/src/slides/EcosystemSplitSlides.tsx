@@ -2,7 +2,7 @@ import { ECO_SPLIT, GOV_CHAIN, GOV_OM } from "@/content/facts"
 import { FinanceReveal } from "@/components/finance"
 import { FlowCards } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
-import { ArrowRight, Buildings, CheckCircle, Desktop, Gear, Link, ShieldCheck, UsersThree } from "@/lib/icons"
+import { ArrowRight, Binoculars, Buildings, CheckCircle, Crown, Desktop, Gear, Link, MapPin, Monitor, UsersThree } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 32, subtitleSize: 26 }
 const TITLE = "Karnataka MSME Portal –"
@@ -125,7 +125,7 @@ export function EcosystemGovSlide({ beat }: { beat: number }) {
         <ArrowRight size={32} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: 555, top: 290 }} />
       </FinanceReveal>
       <FinanceReveal show={beat >= 2}>
-        <FlowCards cards={t.roles} icons={[Buildings, UsersThree, ShieldCheck, Desktop, CheckCircle]} beat={5} y={396} h={380} gap={24} noteSize={22} arrows={false} />
+        <FlowCards cards={t.roles} icons={[Crown, Buildings, MapPin, Monitor, Binoculars]} beat={5} y={396} h={380} gap={24} noteSize={22} arrows={false} />
       </FinanceReveal>
       <FinanceReveal show={beat >= 3}>
         {t.highlights.map((text, i) => (
