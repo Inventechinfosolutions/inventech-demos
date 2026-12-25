@@ -713,9 +713,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `rampbuild` | 7 — RAMP: programme structure | `src/slides/RampSplitSlides.tsx` |
 | `ramptargets` | 4 — RAMP: targets (illustrative figures) | `src/slides/RampSplitSlides.tsx` |
 | `rampsteps` | 9 — RAMP: setup steps and outcomes | `src/slides/RampSplitSlides.tsx` |
-| `propsubmit` | 5 — proposals: submitting | `src/slides/ProposalSplitSlides.tsx` |
-| `propverify` | 5 — proposals: DIC verification | `src/slides/ProposalSplitSlides.tsx` |
-| `proporder` | 6 — proposals: work order to implementation | `src/slides/ProposalSplitSlides.tsx` |
+| `propsubmit` | 5 — proposals: submitting (sample proposal form) | `src/slides/ProposalSplitSlides.tsx` |
+| `propverify` | 5 — proposals: DIC verification (rework path marked as a suggestion) | `src/slides/ProposalSplitSlides.tsx` |
+| `proporder` | 6 — proposals: work order to implementation (sample status bar) | `src/slides/ProposalSplitSlides.tsx` |
 | `evplan` | 5 — events: planning the calendar (state/district/taluk, officials' training row) | `src/slides/EventsSplitSlides.tsx` |
 | `evpublish` | 5 — events: publishing (proposal → work order → event strip) | `src/slides/EventsSplitSlides.tsx` |
 | `evjoin` | 5 — events: registering (illustrative screen with filters, mode, seats) | `src/slides/EventsSplitSlides.tsx` |

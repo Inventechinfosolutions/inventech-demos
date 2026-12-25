@@ -2172,11 +2172,14 @@ export const PROPOSAL_SPLIT = {
       { role: "IA", title: "Choose\nIntervention", note: "The approved RAMP\nintervention (e.g.\nZED, LEAN) and its\ncomponent" },
       { role: "IA", title: "Submit\nProposal", note: "Activity details, schedule,\ntargets, budget and\nsupporting documents" },
     ],
-    next: "The proposal then goes to DIC officials for verification" },
+    next: "The proposal then goes to DIC officials for verification",
+    form: { title: "New Proposal", sample: "Illustrative screen", button: "Submit proposal",
+      fields: [["Intervention", "ZED"], ["Component", "Awareness"], ["Activity", "ZED awareness workshop, Mysuru"], ["Targets", "100 MSMEs"], ["Budget", "₹10 lakh"], ["Documents", "2 files attached"]] } },
   verify: { titleRight: "RAMP Proposals: DIC Verification", highlight: "DIC officials", subtitle: "check every proposal before it moves on",
     submitted: ["Proposal submitted", "By the Implementation Agency"], review: ["DIC review", "Officials check the proposal"],
     yes: ["Verified", "Goes on to the work order"], no: ["Not verified", "Returned for correction"],
     rework: "Rework and resubmit",
+    suggestion: "Our suggestion, not in the RFP",
     warn: "A proposal must be verified by DIC before it can proceed" },
   order: { titleRight: "RAMP Proposals: Work Order to Implementation", highlight: "3 steps", subtitle: "turn a verified proposal into action",
     steps: [
@@ -2184,7 +2187,7 @@ export const PROPOSAL_SPLIT = {
       { role: "IA", title: "Upload\nWork Order", note: "Proposal and work order\nare recorded\nin the portal" },
       { role: "IA", title: "Schedule\nActivities", note: "Events, workshops,\nseminars and\ntraining" },
     ],
-    outcomes: ["Verified and approved proposals", "Work order recorded in the portal", "Authorised RAMP activities"],
+    status: { title: "Sample proposal: ZED awareness workshop, Mysuru", stages: ["Submitted", "Verified by DIC", "Work order uploaded", "Events scheduled"] },
     warn: "Events can be scheduled only for approved interventions and components" },
 } as const
 
