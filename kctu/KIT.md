@@ -702,9 +702,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `cerecycler` | 7 — circular economy: recycler journey | `src/slides/CircularSplitSlides.tsx` |
 | `cemonitor` | 4 — Department dashboard (sample data) and outcomes | `src/slides/CircularSplitSlides.tsx` |
 | `awsetup` | 3 — awards: setting up | `src/slides/AwardsSplitSlides.tsx` |
-| `awapply` | 5 — awards: applying | `src/slides/AwardsSplitSlides.tsx` |
-| `awjudge` | 7 — awards: choosing winners | `src/slides/AwardsSplitSlides.tsx` |
-| `awreport` | 4 — awards: reports and impact | `src/slides/AwardsSplitSlides.tsx` |
+| `awapply` | 5 — awards: applying, with role labels | `src/slides/AwardsSplitSlides.tsx` |
+| `awjudge` | 7 — awards: choosing winners, sample podium and certificate | `src/slides/AwardsSplitSlides.tsx` |
+| `awreport` | 4 — awards: sample dashboard and outcomes | `src/slides/AwardsSplitSlides.tsx` |
 | `bkwhy` | 4 — Brand Karnataka: why | `src/slides/BrandSplitSlides.tsx` |
 | `bkcycle` | 8 — Brand Karnataka: promotion cycle | `src/slides/BrandSplitSlides.tsx` |
 | `bktools` | 5 — Brand Karnataka: tools and outcomes | `src/slides/BrandSplitSlides.tsx` |

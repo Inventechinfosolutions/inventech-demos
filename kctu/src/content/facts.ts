@@ -1761,7 +1761,8 @@ export const AWARDS_SPLIT = {
     existing: ["Registered MSME", "Logs in"], filled: ["Portal fills in", "Profile details from the central database"],
     fresh: ["New MSME", "Registers on the portal"], profile: ["Completes", "the basic profile"],
     submit: ["Submits", "Award-specific details and documents"],
-    note: "Applying for several categories? Common details are asked only once" },
+    note: "Applying for several categories? Common details are asked only once",
+    roles: { existing: "MSME", filled: "Portal", fresh: "MSME", profile: "MSME", submit: "MSME" } },
   judge: { titleRight: "MSME Awards: From Application to Winner", highlight: "5 steps", subtitle: "from a submitted application to an award certificate",
     steps: [
       { role: "Department", title: "Scrutinise", note: "Applications and\ndocuments checked\nagainst the criteria\nand eligibility" },
@@ -1770,7 +1771,10 @@ export const AWARDS_SPLIT = {
       { role: "Department", title: "Decide", note: "Winners approved\nthrough the\nprescribed process" },
       { role: "Portal", title: "Recognise", note: "Results published,\ncertificates generated,\napplicants told by\nSMS, email or\nWhatsApp" },
     ],
-    warn: "Automated scores support the evaluation; the Department makes the final award decision" },
+    warn: "Automated scores support the evaluation; the Department makes the final award decision",
+    sample: "Illustrative – sample data", podiumTitle: "Top performers: Manufacturing",
+    podium: [["2", "Sample Foods", "86"], ["1", "Sample Engineering", "92"], ["3", "Sample Textiles", "81"]],
+    certificate: { title: "Certificate of Excellence", lead: "presented to", name: "Sample Engineering Works", line: "MSME Awards · Manufacturing category" } },
   report: { titleRight: "MSME Awards: Dashboards, Reports and Impact", highlight: "Department & public", subtitle: "see how the awards are doing",
     tiles: [
       ["Dashboards", "Public and internal views, linked to the portal dashboard"],
@@ -1781,7 +1785,11 @@ export const AWARDS_SPLIT = {
       ["Budget used", "Utilisation worked out for each category"],
       ["Feedback and surveys", "Admin builds forms with different question types"],
       ["Messages", "Single or bulk, with automatic notifications"],
-    ] },
+    ],
+    board: "MSME Awards dashboard", sample: "Illustrative screen – sample data", views: ["Public view", "Department view"],
+    categories: [["Manufacturing", 96], ["Services", 64], ["Women-led", 52], ["Export", 36]],
+    districts: [["BLR", 92], ["MYS", 54], ["BGM", 41], ["TMK", 33], ["HBL", 28]],
+    schedule: [["Weekly summary", "Every Monday"], ["Monthly report", "1st of the month"]] },
 } as const
 
 export const AWARDS = {
