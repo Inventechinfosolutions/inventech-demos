@@ -57,11 +57,15 @@ export function AssessmentSlide({ beat }: { beat: number }) {
             animate={{ opacity: showApproach ? 1 : 0, x: showApproach ? 0 : -24 }}
             transition={{ duration: capture ? 0 : 0.5, ease }}
           >
-            <img
-              src={asset(ASSETS.portalLaptop)}
-              alt="Existing Karnataka MSME Portal"
-              className="h-[276px] w-auto object-contain"
-            />
+            {/* The picture has a label baked in; the box below covers it. */}
+            <div className="relative aspect-[1064/856] w-full">
+              <img src={asset(ASSETS.portalLaptop)} alt="Existing government websites" className="size-full" />
+              <span className="absolute top-[31.4%] left-[20.3%] flex h-[17.8%] w-[63.2%] items-center justify-center bg-[#0647a0] text-center text-[14px] leading-[17px] font-bold text-white">
+                Existing Government
+                <br />
+                Websites
+              </span>
+            </div>
           </motion.div>
 
           <div className="flex min-w-0 flex-1 items-center gap-0.5 pt-3">

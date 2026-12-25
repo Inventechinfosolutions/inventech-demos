@@ -621,7 +621,10 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | Id | Beats | File |
 |---|---|---|
 | `title` | 3 — title, ecosystem, vision | `src/slides/TitleSlide.tsx` |
-| `assessment` | 3 — title, approach, focus and outcomes | `src/slides/AssessmentSlide.tsx` |
+| `asneeds` | 7 — five needs and what the portal does, first-look warning | `src/slides/AssessmentSplitSlides.tsx` |
+| `asapproach` | 8 — five steps with roles, focus areas, outcomes | `src/slides/AssessmentSplitSlides.tsx` |
+| `asleading` | 5 — three practices from other states, first-look warning | `src/slides/AssessmentSplitSlides.tsx` |
+| `assessment` | 3 — appendix: title, approach, focus and outcomes | `src/slides/AssessmentSlide.tsx` |
 | `ecosystem` | 4 — title, governance chain, side panels, highlights | `src/slides/EcosystemSlide.tsx` |
 | `benefits` | 4 — title, portal hero, benefits, journey and value | `src/slides/BenefitsSlide.tsx` |
 | `cms` | 4 — title, CMS flow and capabilities, lifecycle, roles | `src/slides/CmsSlide.tsx` |

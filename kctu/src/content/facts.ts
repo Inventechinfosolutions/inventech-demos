@@ -107,6 +107,49 @@ export const ASSESSMENT_OUTCOMES = [
   { id: "recommendations", label: "Actionable recommendations for a future-ready MSME portal" },
 ] as const
 
+export const ASSESSMENT_SPLIT = {
+  needs: {
+    titleRight: "What MSMEs Need Today",
+    subtitle: "A first look: Industries Dept and RAMP websites",
+    highlight: "Find, apply, connect",
+    needHead: "The need",
+    answerHead: "What our portal does",
+    rows: [
+      { who: "MSME", need: "Services are spread across separate sites", answer: "One place to start, linked to those systems" },
+      { who: "MSME", need: "Schemes are mostly documents to read", answer: "Scheme search, eligibility and recommendations" },
+      { who: "MSME", need: "Finding business partners is not easy", answer: "Directories, SME Connect and BDSP marketplace" },
+      { who: "MSME", need: "Events need a clear way to join", answer: "Event calendar and online registration" },
+      { who: "Officials", need: "RAMP progress needs one tracked view", answer: "RAMP targets and fund tracking" },
+    ],
+    note: "First look at public pages only – to be confirmed during the assessment",
+  },
+  approach: {
+    titleRight: "Our Assessment Approach",
+    subtitle: "Assess, find gaps, benchmark and recommend",
+    highlight: "As per RFP",
+    steps: [
+      { role: "Our team", title: "Study Existing\nPortal", note: "Review current portal, modules, services and workflows" },
+      { role: "Our team", title: "Stakeholder\nConsultation", note: "Understand requirements from KCTU, Departments, DICs and MSMEs" },
+      { role: "Our team", title: "Benchmarking", note: "Study at least five comparable MSME portals (national and state level)" },
+      { role: "Our team", title: "Gap & Opportunity\nAnalysis", note: "Compare existing capabilities against RFP requirements and stakeholder needs" },
+      { role: "Our team + KCTU", title: "Recommended\nImprovements", note: "Document findings and proposed enhancements for KCTU review and approval" },
+    ],
+    focusHead: "Focus areas",
+    outcomesHead: "Expected outcomes",
+  },
+  leading: {
+    titleRight: "What Leading Portals Offer",
+    subtitle: "Ideas from other states that we can adopt",
+    highlight: "Early benchmarking",
+    cards: [
+      { role: "MSME", title: "Incentive\nCalculator", note: "Estimate the incentives a business may be eligible for\n\nSeen in: Maharashtra,\nUttar Pradesh" },
+      { role: "Stakeholders", title: "Certificate and\nPermission Check", note: "Confirm online that a certificate or approval is genuine\n\nSeen in: Maharashtra,\nRajasthan" },
+      { role: "Officials", title: "Public Dashboards\nand Scheme Figures", note: "Show applications and progress at a glance\n\nSeen in: Maharashtra,\nUttar Pradesh" },
+    ],
+    note: "First look at public pages only – full benchmarking follows in the assessment",
+  },
+} as const
+
 export const GOVERNANCE = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "Ecosystem & Governance",
@@ -2917,7 +2960,7 @@ export const AI_EXPECT = {
 } as const
 
 export const DIVIDERS = {
-  "topic-about": { title: "About the Portal", line: "Assessment of the current portal and the MSME ecosystem" },
+  "topic-about": { title: "About the Portal", line: "What MSMEs need, how we assess it, and the ecosystem" },
   "topic-benefits": { title: "Benefits and MSME Journey", line: "What MSMEs gain and how they use the portal" },
   "topic-cms": { title: "Content Management", line: "Publishing, microsites and content tools" },
   "topic-registration": { title: "Registration and Profile", line: "Sign-up and secure access" },
@@ -3054,12 +3097,14 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
   { id: "topic-about", label: "Topic: About the Portal", beats: 1 },
-  { id: "assessment", label: "Current-State Assessment", beats: 3 },
+  { id: "asneeds", label: "What MSMEs Need Today", beats: 7 },
+  { id: "asapproach", label: "Our Assessment Approach", beats: 8 },
+  { id: "asleading", label: "What Leading Portals Offer", beats: 5 },
   { id: "ecosystem", label: "Ecosystem & Governance", beats: 4 },
   { id: "topic-benefits", label: "Topic: Benefits and MSME Journey", beats: 1 },
   { id: "bengets", label: "Benefits: What MSMEs Get", beats: 3 },
@@ -3176,6 +3221,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "timeline", label: "Implementation Timeline", beats: 9 },
   { id: "thanks", label: "Thank You", beats: 1 },
   { id: "topic-appendix", label: "Topic: Appendix", beats: 1 },
+  { id: "assessment", label: "Appendix: Current-State Assessment", beats: 3 },
   { id: "notifications", label: "Appendix: Notifications & Collateral", beats: 5 },
   { id: "assistant", label: "Appendix: AI Virtual Assistant", beats: 5 },
   { id: "integrations", label: "Appendix: Government Integrations", beats: 5 },
