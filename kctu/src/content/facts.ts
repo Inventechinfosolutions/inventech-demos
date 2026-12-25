@@ -2625,12 +2625,12 @@ export const GRIEVANCE_BENEFITS = [
 
 export const DPR_SPLIT = {
   releases: { titleRight: "AI-Based DPR: What Arrives When", highlight: "2 releases", subtitle: "sample reports first, automatic generation next",
-    cards: [
-      { tag: "Release 1", who: "Agency", title: "Sample DPR library", figure: "200", unit: "sample DPRs",
-        points: ["Sorted by sector", "By loan type, such as term loan and equipment finance", "By financial institution"] },
-      { tag: "Release 2", who: "MSME", title: "AI generates the DPR", figure: "AI", unit: "from the MSME’s inputs",
-        points: ["Sector, investment, location and more", "Financial forecasting and SWOT analysis", "Export to PDF or Word"] },
-    ] },
+    sample: "Illustrative screen",
+    library: { tag: "Release 1", who: "Agency", title: "Sample DPR library", count: "200 sample DPRs", filters: ["Sector", "Loan type", "Financial institution"], view: "View",
+      rows: [["Food processing unit", "Term loan · SIDBI"], ["Engineering unit", "Equipment finance · Public sector bank"], ["Textile unit", "Term loan · NSIC"]] },
+    generate: { tag: "Release 2", who: "MSME", title: "AI generates the DPR",
+      inputs: [["Sector", "Manufacturing"], ["Investment", "₹50 lakh"], ["Location", "Mysuru"], ["Loan needed", "Machinery and working capital"]],
+      button: "Generate DPR", note: "Includes financial forecasting and SWOT analysis; export to PDF or Word" } },
   flow: { titleRight: "AI-Based DPR: From Project Details to Report", highlight: "5 steps", subtitle: "take an MSME from an idea to a finished report",
     steps: [
       { role: "MSME", title: "Enter\nDetails", note: "Sector, project type,\ninvestment, location,\nloan requirement and\nproject details" },
@@ -2639,10 +2639,14 @@ export const DPR_SPLIT = {
       { role: "MSME", title: "Review and\nRefine", note: "Check, correct\nand finalise\nthe report" },
       { role: "MSME", title: "Download", note: "PDF or Word, for\nsubmission to\nfunding agencies" },
     ],
-    example: "Example: a small manufacturing unit, ₹50 lakh investment, seeking a machinery and working capital loan" },
+    example: "Example: a small manufacturing unit, ₹50 lakh investment, seeking a machinery and working capital loan",
+    report: { sample: "Illustrative report", summaryTitle: "Project summary",
+      summary: [["Sector", "Manufacturing"], ["Investment", "₹50 lakh"], ["Loan for", "Machinery, working capital"]],
+      forecastTitle: "Sales forecast (₹ lakh)", forecast: [["Year 1", 60], ["Year 2", 75], ["Year 3", 90]],
+      swotTitle: "SWOT analysis", swot: [["Strength", "Skilled team"], ["Weakness", "Old machines"], ["Opportunity", "Local OEM demand"], ["Threat", "Input price rise"]] } },
   standards: { titleRight: "AI-Based DPR: Built to Lender and Scheme Standards", highlight: "Bank compliant", subtitle: "reports for the agencies and schemes MSMEs use",
     lenders: "Funding agencies", schemes: "Ministry of MSME schemes",
-    access: "Opened from the MSME Portal, with multilingual support and a simple screen for all levels of digital skill",
+    access: "Opened from the MSME Portal, in English and Kannada, with a simple screen for all levels of digital skill",
     warn: "A preparation aid, not a guarantee of loan approval or funding eligibility" },
 } as const
 

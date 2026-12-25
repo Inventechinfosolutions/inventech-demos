@@ -731,9 +731,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `fbgive` | 4 — feedback: giving (sample feedback form) | `src/slides/GrievanceSplitSlides.tsx` |
 | `fbraise` | 5 — grievance: through iPGRS (sample handover screens) | `src/slides/GrievanceSplitSlides.tsx` |
 | `fblearn` | 3 — feedback: what the Department learns (sample report) | `src/slides/GrievanceSplitSlides.tsx` |
-| `dprwhen` | 3 — AI DPR: releases | `src/slides/DprSplitSlides.tsx` |
-| `dprflow` | 7 — AI DPR: from details to report | `src/slides/DprSplitSlides.tsx` |
-| `dprfit` | 4 — AI DPR: standards and outcomes | `src/slides/DprSplitSlides.tsx` |
+| `dprwhen` | 3 — AI DPR: releases (sample library and input screens) | `src/slides/DprSplitSlides.tsx` |
+| `dprflow` | 7 — AI DPR: from details to report (sample report) | `src/slides/DprSplitSlides.tsx` |
+| `dprfit` | 4 — AI DPR: standards and outcomes (lenders and schemes) | `src/slides/DprSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |
 | `cmswrite` | 6 — content writing and Kannada translation flow, migration and training | `src/slides/CmsSplitSlides.tsx` |
