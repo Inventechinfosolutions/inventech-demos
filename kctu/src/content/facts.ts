@@ -1433,7 +1433,7 @@ export const DIRECTORIES = {
 
 /** The directories slide split for presenting. Lists reuse the DIRECTORY_ data. */
 export const DIRECTORY_SPLIT = {
-  intro: { titleRight: "Business Directories: Three Directories, One Place", highlight: "3 directories", subtitle: "one place to find the right business in Karnataka",
+  intro: { titleRight: "Business Directories: Three Directories, One Place", highlight: "25 lakh", subtitle: "MSMEs registered on Udyam in Karnataka, April 2026",
     listed: "Who is listed", searches: "Who searches",
     cards: [
       { title: "Anchor Unit Directory", what: "What large industries need to buy", listed: "Large industries", searches: "MSMEs looking for buyers" },
@@ -1456,13 +1456,14 @@ export const DIRECTORY_SPLIT = {
     ],
     warn: "Listed only after all required details are submitted, including the IEC certificate" },
   search: { titleRight: "Business Directories: Search, View and Download", highlight: "Public users", subtitle: "search, filter, view and download",
-    sample: "Illustrative screen", placeholder: "Search by business name or product keyword", download: "Download list", views: ["Grid", "List"],
+    sample: "Illustrative screen – sample data", iecNote: "IEC display to be confirmed, as it can reveal PAN", placeholder: "Search by business name or product keyword", download: "Download list", views: ["Grid", "List"],
     tabs: ["Anchor Units", "Ancillary MSMEs", "Exporters"],
     sidebar: ["Business name", "Product keyword", "District / Taluk", "Export country"],
+    heading: ["Find a Karnataka", "exporter"], button: "Search", count: "3 sample exporters", profile: "View profile",
     results: [
-      { name: "Sample Exporter A", district: "Mysuru", markets: ["UAE", "Germany"] },
-      { name: "Sample Exporter B", district: "Belagavi", markets: ["USA", "Japan"] },
-      { name: "Sample Exporter C", district: "Tumakuru", markets: ["UK", "Singapore"] },
+      { name: "Sample Exporter A", district: "Mysuru", line: "Food products", products: ["Coffee", "Spice mixes", "Snacks"], markets: ["UAE", "Germany"] },
+      { name: "Sample Exporter B", district: "Belagavi", line: "Machine parts", products: ["Gears", "Tooling", "Fasteners"], markets: ["USA", "Japan"] },
+      { name: "Sample Exporter C", district: "Tumakuru", line: "Coconut products", products: ["Coir mats", "Coconut oil", "Cocopeat"], markets: ["UK", "Singapore"] },
     ],
     filters: [
       { title: "Anchor Units: filter by", text: "Name · Sector · District · Requirements" },
@@ -1487,7 +1488,7 @@ export const DIRECTORY_PANELS = [
     art: "anchor",
     bullets: [
       "Business name and sector",
-      "Area of operations (district / state)",
+      "Description of business and operations",
       "Ancillary / component requirements",
       "Contact details (masked where necessary)",
       "Website and supporting documents",
