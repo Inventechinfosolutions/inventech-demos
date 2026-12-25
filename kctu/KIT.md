@@ -752,7 +752,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `finapply` | 6 — finance split, loan application | `src/slides/FinanceSplitSlides.tsx` |
 | `finafter` | 6 — finance split, after submission and updates to the MSME | `src/slides/FinanceSplitSlides.tsx` |
 | `bdspjoin` | 7 — BDSP split, empanelment | `src/slides/BdspSplitSlides.tsx` |
-| `bdspuse` | 6 — BDSP split, find and use | `src/slides/BdspSplitSlides.tsx` |
+| `bdspuse` | 7 — BDSP split, services and five steps including the provider’s | `src/slides/BdspSplitSlides.tsx` |
 | `bdsprank` | 4 — BDSP split, ranking and outcomes | `src/slides/BdspSplitSlides.tsx` |
 | `conwho` | 4 — SME Connect split, who needs and offers | `src/slides/ConnectSplitSlides.tsx` |
 | `conflow` | 7 — SME Connect split, six steps | `src/slides/ConnectSplitSlides.tsx` |

@@ -1165,14 +1165,22 @@ export const BDSP_SPLIT = {
     subtitle: "means Business Development Service Provider: here is how one joins",
     cards: [
       { role: "BDSP", title: "Apply\nOnline", note: "Individual, firm\nor company sends\nan application" },
-      { role: "BDSP", title: "Submit\nCredentials", note: "PAN, GSTIN,\ncertificates,\nexperience and\nservice details" },
+      { role: "BDSP", title: "Submit\nDetails", note: "Experience,\nservice details\nand documents\nfor validation" },
       { role: "Department", title: "Verify", note: "Checks documents\nand sector-based\nqualification" },
       { role: "Department", title: "Approve or\nReject", note: "Status shown as\nPending, Verified\nor Rejected" },
       { role: "Portal", title: "Issue\nCertificate", note: "Empanelment\ncertificate\nas a PDF" },
     ],
-    banner: "After approval, the BDSP logs in to update its profile, fees and documents",
+    banner: "After approval, the BDSP uploads fees, PAN, GSTIN and registration certificates",
   },
-  use: { titleRight: "BDSP: How an MSME Finds and Uses a Provider", highlight: "6 services", subtitle: "from empanelled providers, for registered MSMEs" },
+  use: { titleRight: "BDSP: How an MSME Finds and Uses a Provider", highlight: "6 services", subtitle: "from empanelled providers, for registered MSMEs",
+    steps: [
+      { role: "MSME", title: "Search", note: "Filters by location, sector, service type, charges and rank" },
+      { role: "MSME", title: "Compare\nup to 5", note: "Sees services, fee range (minimum to maximum) and downloads rate cards" },
+      { role: "MSME", title: "Request a\nService", note: "Sends an enquiry, service request or callback request" },
+      { role: "BDSP", title: "Responds\nand Delivers", note: "Sees the lead, replies and completes the service" },
+      { role: "MSME", title: "Rate the\nService", note: "Gives a rating and feedback on the portal" },
+    ],
+  },
   rank: {
     titleRight: "BDSP: Ranking and Outcomes",
     highlight: "4 factors",
@@ -3290,7 +3298,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "finafter", label: "Finance: After You Apply", beats: 6 },
   { id: "topic-linkages", label: "Topic: Business Linkages and Promotion", beats: 1 },
   { id: "bdspjoin", label: "BDSP: Empanelment", beats: 7 },
-  { id: "bdspuse", label: "BDSP: Find and Use", beats: 6 },
+  { id: "bdspuse", label: "BDSP: Find and Use", beats: 7 },
   { id: "bdsprank", label: "BDSP: Ranking & Outcomes", beats: 4 },
   { id: "topic-connect", label: "Topic: SME Connect", beats: 1 },
   { id: "conwho", label: "SME Connect: Who", beats: 4 },
@@ -3448,9 +3456,20 @@ export const CONNECT_STORY = {
   ],
 } as const
 
+export const BDSP_STORY = {
+  business: SCHEME_STORY.business,
+  question: "“Who can help us get FSSAI certification?”",
+  steps: [
+    "A certification consultant applies and is verified",
+    "The food unit compares providers and sends a request",
+    "The unit’s rating feeds the consultant’s rank",
+  ],
+} as const
+
 /** Separators that open with the story's question. */
 export const DIVIDER_STORIES: Partial<Record<DividerId, { business: string; question: string }>> = {
   "topic-schemes": SCHEME_STORY,
   "topic-finance": FINANCE_STORY,
+  "topic-linkages": BDSP_STORY,
   "topic-connect": CONNECT_STORY,
 }
