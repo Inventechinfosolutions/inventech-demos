@@ -2305,20 +2305,24 @@ export const EVENTS_ROLES = [
 
 export const EXECUTION_SPLIT = {
   attend: { titleRight: "Event Execution: Marking Attendance", highlight: "3 ways", subtitle: "for the Implementation Agency to record who attended",
-    conduct: "The agency runs the approved workshop, seminar or training, then records attendance",
+    conduct: "Runs the approved event, then records attendance; officials' training works the same way",
     ways: [["Scan a QR code", "Each participant is marked on the spot"], ["Mark in the portal", "Tick participants in the back office"], ["Upload in bulk", "Using the Excel template"]],
-    result: ["One participation record", "Participant details and attendance, saved against the event"] },
+    sheet: { title: "Attendance", event: "ZED Awareness Workshop · 15 Mar 2027", sample: "Illustrative screen",
+      rows: [["Sample Engineering", "QR code"], ["Sample Foods", "QR code"], ["Sample Textiles", "Portal"], ["Sample Plastics", "Bulk upload"], ["Sample Tools", "QR code"]],
+      total: "46 of 50 marked present", note: "Saved against the event" } },
   after: { titleRight: "Event Execution: Certificates and Feedback", highlight: "After the event", subtitle: "certificates go out and feedback comes in",
-    certificate: { role: "Portal", title: "Certificate shared", programme: "RAMP", heading: "Certificate of Participation", note: "Issued to eligible participants after completion" },
-    feedback: { role: "MSME", title: "Feedback given", note: "Forms and surveys with different question types, set up by the admin", question: "How was the programme?" },
+    certificate: { role: "Portal", title: "Certificate shared", programme: "RAMP", heading: "Certificate of Participation", note: "Issued to eligible participants; officials get one after training",
+      intro: "This certifies that", name: "Sample Engineering", body: "attended the ZED Awareness Workshop", when: "Bengaluru · 15 March 2027" },
+    feedback: { role: "MSME", title: "Feedback given", note: "Collected from different stakeholders; the admin builds the forms and surveys", question: "How was the programme?" },
     sample: "Illustrative sample",
     message: "Participants can be messaged by SMS, email or WhatsApp, one at a time or in bulk" },
   records: { titleRight: "Event Execution: Records and Reports", highlight: "Every event", subtitle: "stays on record for the MSME and the Department",
     steps: [
-      { role: "Portal", title: "Update MSME\nProfile", note: "Events, workshops\nand training appear\non completion" },
-      { role: "Officials", title: "Add Event\nDocuments", note: "Reports and other\ndocuments uploaded\nagainst each event" },
-      { role: "DIC", title: "Review\nReports", note: "Attendance, certificates\nand feedback, with\ndynamic reports\nand graphs" },
-    ] },
+      { role: "Portal", title: "Update MSME\nProfile", note: "Events and training appear on completion; the MSME sees its history" },
+      { role: "Officials", title: "Add Event\nDocuments", note: "Reports and other documents uploaded against each event" },
+      { role: "DIC", title: "Review\nReports", note: "Attendance, certificates and feedback in dynamic reports and graphs" },
+    ],
+    report: { title: "Event Report", event: "ZED Awareness Workshop · Bengaluru", sample: "Illustrative screen", ratingsTitle: "Feedback ratings" } },
 } as const
 
 export const EXECUTION = {

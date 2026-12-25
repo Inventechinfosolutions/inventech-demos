@@ -719,9 +719,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `evplan` | 5 — events: planning the calendar (state/district/taluk, officials' training row) | `src/slides/EventsSplitSlides.tsx` |
 | `evpublish` | 5 — events: publishing (proposal → work order → event strip) | `src/slides/EventsSplitSlides.tsx` |
 | `evjoin` | 5 — events: registering (illustrative screen with filters, mode, seats) | `src/slides/EventsSplitSlides.tsx` |
-| `exattend` | 6 — event execution: attendance | `src/slides/ExecutionSplitSlides.tsx` |
-| `exafter` | 4 — event execution: certificates and feedback | `src/slides/ExecutionSplitSlides.tsx` |
-| `exrecords` | 5 — event execution: records and reports | `src/slides/ExecutionSplitSlides.tsx` |
+| `exattend` | 6 — event execution: attendance (sample attendance screen) | `src/slides/ExecutionSplitSlides.tsx` |
+| `exafter` | 4 — event execution: certificates and feedback (filled sample certificate) | `src/slides/ExecutionSplitSlides.tsx` |
+| `exrecords` | 5 — event execution: records and reports (sample event report) | `src/slides/ExecutionSplitSlides.tsx` |
 | `fundrelease` | 6 — RAMP funds: request to district | `src/slides/TrackerSplitSlides.tsx` |
 | `fundspend` | 6 — RAMP funds: spending and approval | `src/slides/TrackerSplitSlides.tsx` |
 | `fundview` | 4 — RAMP funds: at a glance (illustrative figures) | `src/slides/TrackerSplitSlides.tsx` |
