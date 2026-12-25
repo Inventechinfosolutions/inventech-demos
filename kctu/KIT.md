@@ -760,4 +760,4 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `products` | 9 — title, one product step per click, note, takeaways | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |
-| `StoryStrip` | Follows one illustrative business across a topic (Government Schemes, Access to Finance) | `src/components/story.tsx` |
+| `StoryStrip` | Follows one illustrative business across a topic (Government Schemes, Access to Finance, SME Connect) | `src/components/story.tsx` |

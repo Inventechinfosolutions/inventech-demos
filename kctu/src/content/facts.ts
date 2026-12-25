@@ -3213,8 +3213,8 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "topic-connect", label: "Topic: SME Connect", beats: 1 },
   { id: "conwho", label: "SME Connect: Who", beats: 4 },
   { id: "conflow", label: "SME Connect: Flow", beats: 7 },
-  { id: "conresults", label: "SME Connect: Examples", beats: 3 },
   { id: "conrules", label: "SME Connect: Rules", beats: 3 },
+  { id: "conresults", label: "SME Connect: Examples", beats: 3 },
   { id: "topic-directories", label: "Topic: Business Directories", beats: 1 },
   { id: "dirintro", label: "Directories: Overview", beats: 5 },
   { id: "dirpairs", label: "Directories: Buyers & Suppliers", beats: 5 },
@@ -3354,8 +3354,20 @@ export const FINANCE_STORY = {
   ],
 } as const
 
+export const CONNECT_STORY = {
+  business: SCHEME_STORY.business,
+  question: "“If we can pack more, who will buy from us?”",
+  steps: [
+    "The food unit joins as a verified supplier",
+    "A buyer posts a need; the unit gets an alert and responds",
+    "Only verified profiles take part, and every reply is recorded",
+    "The unit has a new way to reach buyers",
+  ],
+} as const
+
 /** Separators that open with the story's question. */
 export const DIVIDER_STORIES: Partial<Record<DividerId, { business: string; question: string }>> = {
   "topic-schemes": SCHEME_STORY,
   "topic-finance": FINANCE_STORY,
+  "topic-connect": CONNECT_STORY,
 }

@@ -1,7 +1,8 @@
-import { CONNECT, CONNECT_CAPABILITIES, CONNECT_DEMAND, CONNECT_FEATURES, CONNECT_OUTCOMES, CONNECT_SCENARIOS, CONNECT_SPLIT } from "@/content/facts"
+import { CONNECT, CONNECT_CAPABILITIES, CONNECT_DEMAND, CONNECT_FEATURES, CONNECT_OUTCOMES, CONNECT_SCENARIOS, CONNECT_SPLIT, CONNECT_STORY } from "@/content/facts"
 import { FinanceReveal } from "@/components/finance"
 import { FlowCards, TakeawayRow, TwoWayLink } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
+import { StoryStrip } from "@/components/story"
 import { Bell, Buildings, CheckCircle, Factory, FileText, GraduationCap, Handshake, ListChecks, Lock, MagnifyingGlass, ShieldCheck, ShoppingCart, SlidersHorizontal, Gear, Lightbulb, UsersThree, ArrowsClockwise, ChartBar, type KctuIcon } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 34, subtitleSize: 26 }
@@ -13,7 +14,7 @@ const FEATURE_ICONS = [ShieldCheck, ListChecks, ArrowsClockwise, SlidersHorizont
 const flat = (text: string) => text.replace(/\n/g, " ")
 
 function Column({ x, color, title, sub, items, icons }: { x: number; color: string; title: string; sub: string; items: readonly { id: string; label: string }[]; icons: KctuIcon[] }) {
-  const h = (640 - 70 - 14 * (items.length - 1)) / items.length
+  const h = (620 - 70 - 14 * (items.length - 1)) / items.length
   return (
     <>
       <p className="m-0 flex items-center justify-center gap-3 text-[30px] font-extrabold" style={{ ...at(x, 236, 600, 56), color }}>
@@ -49,6 +50,7 @@ export function ConnectWhoSlide({ beat }: { beat: number }) {
           {CONNECT.matchBody}
         </p>
       </FinanceReveal>
+      <StoryStrip step={1} steps={CONNECT_STORY.steps} />
     </RefSlide>
   )
 }
@@ -58,6 +60,7 @@ export function ConnectFlowSlide({ beat }: { beat: number }) {
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
       <FlowCards cards={t.cards} icons={[ShieldCheck, FileText, MagnifyingGlass, CheckCircle, Bell, Handshake]} beat={beat} y={260} h={490} gap={44} noteSize={20} />
+      <StoryStrip step={2} steps={CONNECT_STORY.steps} />
     </RefSlide>
   )
 }
@@ -84,6 +87,7 @@ export function ConnectResultsSlide({ beat }: { beat: number }) {
         <TakeawayRow items={outcomes.slice(2, 4)} y={682} />
         <TakeawayRow items={outcomes.slice(4)} y={774} />
       </FinanceReveal>
+      <StoryStrip step={4} steps={CONNECT_STORY.steps} />
     </RefSlide>
   )
 }
@@ -96,7 +100,7 @@ export function ConnectRulesSlide({ beat }: { beat: number }) {
         {CONNECT_FEATURES.map((item, i) => {
           const Icon = FEATURE_ICONS[i]
           return (
-            <div key={item} className={`flex flex-col items-center justify-center gap-4 px-6 text-center ${CARD}`} style={{ ...at(60 + (i % 3) * 526, 244 + Math.floor(i / 3) * 278, 500, 254), borderTop: `10px solid ${["#0a4296", "#4f1d9e", "#15700d"][i % 3]}` }}>
+            <div key={item} className={`flex flex-col items-center justify-center gap-4 px-6 text-center ${CARD}`} style={{ ...at(60 + (i % 3) * 526, 244 + Math.floor(i / 3) * 262, 500, 240), borderTop: `10px solid ${["#0a4296", "#4f1d9e", "#15700d"][i % 3]}` }}>
               <Icon size={84} weight="duotone" className="text-[#0a4296]" />
               <p className="m-0 text-[25px] leading-[31px] font-extrabold text-[#0b1f55]">{item}</p>
             </div>
@@ -104,8 +108,9 @@ export function ConnectRulesSlide({ beat }: { beat: number }) {
         })}
       </FinanceReveal>
       <FinanceReveal show={beat >= 2}>
-        <TakeawayRow items={t.extra} y={826} />
+        <TakeawayRow items={t.extra} y={784} />
       </FinanceReveal>
+      <StoryStrip step={3} steps={CONNECT_STORY.steps} />
     </RefSlide>
   )
 }
