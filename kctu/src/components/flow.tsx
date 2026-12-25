@@ -111,7 +111,7 @@ export function TwoWayLink({ x, y, w, label }: { x: number; y: number; w: number
 }
 
 /** Columns of bullet points joined by arrows; column `i` shows from beat `i + 1`. */
-export function ListCards({ cards, icons, beat, y, h, arrows = true }: { cards: readonly { title: string; note?: string; role?: string; items: readonly string[] }[]; icons: KctuIcon[]; beat: number; y: number; h: number; arrows?: boolean }) {
+export function ListCards({ cards, icons, beat, y, h, arrows = true }: { cards: readonly { title: string; note?: string; role?: string; uses?: string; items: readonly string[] }[]; icons: KctuIcon[]; beat: number; y: number; h: number; arrows?: boolean }) {
   const gap = 54
   const w = (WIDTH - gap * (cards.length - 1)) / cards.length
   return (
@@ -141,6 +141,12 @@ export function ListCards({ cards, icons, beat, y, h, arrows = true }: { cards: 
                   </li>
                 ))}
               </ul>
+              {card.uses && (
+                <div className="mt-auto mb-5 flex flex-col items-center gap-2 self-stretch rounded-[20px] bg-[#eef8ec] px-3 py-3 text-center">
+                  <RolePill role="MSME" />
+                  <p className="m-0 text-[22px] leading-[28px] font-extrabold text-[#0d5408]">{card.uses}</p>
+                </div>
+              )}
             </div>
             {arrows && i > 0 && <ArrowRight size={40} weight="bold" className="absolute text-[#8aa6d1]" style={{ left: x - gap / 2 - 20, top: y + h / 2 - 20 }} />}
           </FinanceReveal>

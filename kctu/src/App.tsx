@@ -71,7 +71,7 @@ import { DirectoryAdminSlide, DirectoryIntroSlide, DirectoryJoinSlide, Directory
 import { BenefitGetsSlide, JourneySlide } from "@/slides/BenefitSplitSlides"
 import { CmsContentSlide, CmsFlowSlide, CmsToolsSlide, CmsWriteSlide } from "@/slides/CmsSplitSlides"
 import { ProfileCreateSlide, ProfileManageSlide, ProfileVerifySlide } from "@/slides/ProfileSplitSlides"
-import { HubFirstSlide, HubSecondSlide, HubUseSlide } from "@/slides/HubSplitSlides"
+import { HubFirstSlide, HubGrowSlide, HubSecondSlide, HubUseSlide } from "@/slides/HubSplitSlides"
 import { FinanceAfterSlide, FinanceApplySlide, FinanceCreditSlide, FinanceFindSlide } from "@/slides/FinanceSplitSlides"
 import { BdspJoinSlide, BdspRankSlide, BdspUseSlide } from "@/slides/BdspSplitSlides"
 import { ConnectFlowSlide, ConnectResultsSlide, ConnectRulesSlide, ConnectWhoSlide } from "@/slides/ConnectSplitSlides"
@@ -358,6 +358,8 @@ export default function App() {
               <HubFirstSlide beat={beat} />
             ) : slide === "hubsecond" ? (
               <HubSecondSlide beat={beat} />
+            ) : slide === "hubgrow" ? (
+              <HubGrowSlide beat={beat} />
             ) : slide === "hubuse" ? (
               <HubUseSlide beat={beat} />
             ) : slide === "fincredit" ? (

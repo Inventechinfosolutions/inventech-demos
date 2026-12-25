@@ -743,9 +743,10 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `profcreate` | 6 — four-step flow, then Udyam-filled and MSME-added fields | `src/slides/ProfileSplitSlides.tsx` |
 | `profverify` | 4 — business profile split, checks and activation | `src/slides/ProfileSplitSlides.tsx` |
 | `profmanage` | 5 — keep complete, get discovered, build trust, then outcomes | `src/slides/ProfileSplitSlides.tsx` |
-| `hubfirst` | 4 — service hub split, support, policies, industry | `src/slides/HubSplitSlides.tsx` |
-| `hubsecond` | 4 — service hub split, quality, learning, resources | `src/slides/HubSplitSlides.tsx` |
-| `hubuse` | 5 — service hub split, how an MSME uses it | `src/slides/HubSplitSlides.tsx` |
+| `hubfirst` | 4 — service hub, publisher and MSME action per card: state policies, regulations, documents | `src/slides/HubSplitSlides.tsx` |
+| `hubsecond` | 4 — service hub, publisher and MSME action per card: district centres, organisations, Single Window and investment | `src/slides/HubSplitSlides.tsx` |
+| `hubgrow` | 5 — service hub, publisher and MSME action per card: industry, startups, quality, learning | `src/slides/HubSplitSlides.tsx` |
+| `hubuse` | 6 — service hub, four steps with an illustrative example | `src/slides/HubSplitSlides.tsx` |
 | `finfind` | 4 — bank adds products, MSME picks finance and sees lenders | `src/slides/FinanceSplitSlides.tsx` |
 | `fincredit` | 4 — MSME checks its credit report on a bureau website | `src/slides/FinanceSplitSlides.tsx` |
 | `finapply` | 6 — finance split, loan application | `src/slides/FinanceSplitSlides.tsx` |

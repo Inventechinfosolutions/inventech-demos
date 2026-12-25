@@ -621,9 +621,44 @@ export const HUB = {
 
 /** The service hub slide split for presenting. Lists reuse the HUB_ data. */
 export const HUB_SPLIT = {
-  first: { titleRight: "Service Hub: Support, Policies and Industry", highlight: "For MSMEs", subtitle: "government support, rules and the industrial ecosystem" },
-  second: { titleRight: "Service Hub: Quality, Learning and Resources", highlight: "For MSMEs", subtitle: "certification, skills and documents to grow the business" },
-  use: { titleRight: "Service Hub: How an MSME Uses It", highlight: "4 steps", subtitle: "from a search to the right agency or service" },
+  first: {
+    titleRight: "Service Hub: Policies and Rules",
+    highlight: "Know the rules",
+    subtitle: "state policies, regulations and forms",
+    cards: [
+      { role: "Department", title: "State Policies", uses: "Reads and downloads them", items: ["Industrial and MSME policies", "Textile and IT policies", "Other MSME Department policies", "Policy documents and government orders to download"] },
+      { role: "Department", title: "Regulations", uses: "Checks what to file, and by when", items: ["GST and Income Tax", "PF, ESI and labour laws", "Environmental and statutory compliance", "Monthly and annual filing calendar", "SMS and email reminders to registered MSMEs"] },
+      { role: "Department", title: "Documents and Links", uses: "Downloads forms and opens links", items: ["Application forms and templates", "Compliance checklists", "Guidelines, manuals and best practices", "Links to Udyam, GST, GeM and more"] },
+    ],
+  },
+  second: {
+    titleRight: "Service Hub: Government Help",
+    highlight: "Get help",
+    subtitle: "from districts, organisations and state systems",
+    cards: [
+      { role: "DIC", title: "District Industries Centres", uses: "Contacts its district desk for guidance", items: ["Details of all 31 centres", "Business Facilitation Desk team at each", "Contacts, services and support"] },
+      { role: "Department", title: "Organisations", uses: "Finds the right body and visits its site", items: ["KCTU, KIADB, KSSIDC, NSIC and more", "Industry associations", "Technology and R&D institutions", "Search, filter and website links"] },
+      { role: "Department", title: "Single Window and Investment", uses: "Applies for approvals and explores investment", items: ["Single Window link to apply for and track approvals", "Investment guides and FAQs", "Link to Invest Karnataka"] },
+    ],
+  },
+  grow: {
+    titleRight: "Service Hub: Grow Your Business",
+    highlight: "Grow",
+    subtitle: "industry, startups, quality and skills in one place",
+    cards: [
+      { role: "Department", title: "Industry", uses: "Finds clusters and facilities nearby", items: ["Clusters and industrial parks", "District-wise information", "Common facilities", "Statistics and trends"] },
+      { role: "Department", title: "Startups", uses: "Finds an incubator or funding", items: ["Incubators and accelerators", "Seed funds and co-working spaces", "Startup India registration", "Patent and IP help"] },
+      { role: "Department", title: "Quality", uses: "Picks a certification and an agency", items: ["ZED and LEAN", "ISO, BIS, ISI, FSSAI, Agmark", "Testing laboratories", "Certification agencies"] },
+      { role: "Department", title: "Learning", uses: "Takes a course or a guide", items: ["E-learning and webinars", "NSDC, Tool Room and ITI courses", "Skill programmes", "Manuals, toolkits and guides"] },
+    ],
+  },
+  use: {
+    titleRight: "Service Hub: How an MSME Uses It",
+    highlight: "4 steps",
+    subtitle: "from a search to the right agency or service",
+    story: "Illustrative example: a food business owner needs FSSAI certification",
+    example: ["Types \u201cFSSAI\u201d in the search box", "Reads who needs it and how to apply", "Saves the guide and checklist", "Follows the link to apply, or calls a listed agency"],
+  },
 } as const
 
 export const HUB_SERVICES = [
@@ -3195,7 +3230,7 @@ export const RELEASE_TAGS = {
   mmobile: "Assistant: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "journey" | "cms" | "cmswrite" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regofficers" | "regsecurity" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "journey" | "cms" | "cmswrite" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regofficers" | "regsecurity" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubgrow" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3226,9 +3261,10 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "profmanage", label: "Profile: Manage & Grow", beats: 5 },
   { id: "mybiz", label: "Sample: My Business", beats: 3 },
   { id: "topic-services", label: "Topic: Services for MSMEs", beats: 1 },
-  { id: "hubfirst", label: "Hub: Support, Policies, Industry", beats: 4 },
-  { id: "hubsecond", label: "Hub: Quality, Learning, Resources", beats: 4 },
-  { id: "hubuse", label: "Hub: How MSMEs Use It", beats: 5 },
+  { id: "hubfirst", label: "Hub: Policies and Rules", beats: 4 },
+  { id: "hubsecond", label: "Hub: Government Help", beats: 4 },
+  { id: "hubgrow", label: "Hub: Grow Your Business", beats: 5 },
+  { id: "hubuse", label: "Hub: How MSMEs Use It", beats: 6 },
   { id: "topic-schemes", label: "Topic: Government Schemes", beats: 1 },
   { id: "schemepublish", label: "Schemes: Publishing", beats: 4 },
   { id: "schemesearch", label: "Schemes: Search & Filter", beats: 4 },
