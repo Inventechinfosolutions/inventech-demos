@@ -722,9 +722,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `exattend` | 6 — event execution: attendance (sample attendance screen) | `src/slides/ExecutionSplitSlides.tsx` |
 | `exafter` | 4 — event execution: certificates and feedback (filled sample certificate) | `src/slides/ExecutionSplitSlides.tsx` |
 | `exrecords` | 5 — event execution: records and reports (sample event report) | `src/slides/ExecutionSplitSlides.tsx` |
-| `fundrelease` | 6 — RAMP funds: request to district | `src/slides/TrackerSplitSlides.tsx` |
-| `fundspend` | 6 — RAMP funds: spending and approval | `src/slides/TrackerSplitSlides.tsx` |
-| `fundview` | 4 — RAMP funds: at a glance (illustrative figures) | `src/slides/TrackerSplitSlides.tsx` |
+| `fundrelease` | 6 — RAMP funds: request to district (follows one sample budget) | `src/slides/TrackerSplitSlides.tsx` |
+| `fundspend` | 6 — RAMP funds: spending and approval (same sample, with notifications) | `src/slides/TrackerSplitSlides.tsx` |
+| `fundview` | 4 — RAMP funds: at a glance (illustrative figures) (table by intervention and sample certificate) | `src/slides/TrackerSplitSlides.tsx` |
 | `formbuild` | 4 — dynamic forms: building (illustrative) | `src/slides/FormsSplitSlides.tsx` |
 | `formadapt` | 4 — dynamic forms: conditional example | `src/slides/FormsSplitSlides.tsx` |
 | `formcollect` | 5 — dynamic forms: publish and analyse | `src/slides/FormsSplitSlides.tsx` |

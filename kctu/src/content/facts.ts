@@ -2369,12 +2369,14 @@ export const EXECUTION_OUTCOMES = [
 export const TRACKER_SPLIT = {
   release: { titleRight: "RAMP Funds: From Request to District", highlight: "4 steps", subtitle: "plan the money and release it to districts",
     steps: [
-      { role: "Officials", title: "Set Targets\nand Budget", note: "Physical and financial\ntargets, with Central\nand State share, for\neach intervention and\nsubcomponent" },
+      { role: "Officials", title: "Set Targets\nand Budget", note: "Central and State share,\nby intervention and\nsubcomponent; overall,\nmonthly, quarterly,\nyearly and by district" },
       { role: "Officials", title: "Request\nFunds", note: "Raised in the\nportal against the\nintervention" },
       { role: "Officials", title: "Approve", note: "Through the\nprescribed approval\nhierarchy" },
       { role: "Officials", title: "Record the\nRelease", note: "Amount allotted and\ndisbursed to each\ndistrict office" },
     ],
-    warn: "Money moves outside the portal; the portal only records and tracks it" },
+    warn: "Money moves outside the portal; the portal only records and tracks it",
+    example: "Following one sample: ZED awareness · illustrative figures",
+    amounts: ["₹50 lakh budget", "₹40 lakh requested", "₹40 lakh approved", "₹40 lakh released"] },
   spend: { titleRight: "RAMP Funds: Spending and Approval", highlight: "District", subtitle: "reports what was done and spent, for approval",
     steps: [
       { role: "District", title: "Record\nProgress", note: "Activities completed\nand MSMEs covered,\nagainst targets" },
@@ -2382,15 +2384,23 @@ export const TRACKER_SPLIT = {
       { role: "Directorate", title: "Review", note: "Checks expenditure\nand invoices" },
       { role: "Directorate", title: "Approve", note: "As per the\nprescribed hierarchy" },
     ],
-    note: "Balance funds are tracked at district and Directorate level" },
+    note: "Users are notified automatically by SMS, email or WhatsApp; balances show at district and Directorate level",
+    example: "Following one sample: ZED awareness · ₹40 lakh released · illustrative figures",
+    amounts: ["360 of 500 MSMEs", "₹25 lakh with invoices", "₹25 lakh checked", "₹15 lakh balance"] },
   view: { titleRight: "RAMP Funds: The Programme at a Glance", highlight: "Officials", subtitle: "see physical and financial progress together",
     sample: "Illustrative figures",
-    physical: "Physical progress", target: ["Events targeted", "100"], achieved: ["Events conducted", "72"], percent: 72,
-    watch: "Also tracked: activities planned, MSMEs covered, targets achieved and district-wise progress",
-    financial: "Financial progress",
+    table: { title: "By intervention", head: ["Intervention", "MSMEs covered", "Budget", "Spent"] },
+    rows: [
+      { name: "ZED awareness", done: 360, target: 500, budget: "₹50 lakh", spent: "₹25 lakh" },
+      { name: "LEAN workshops", done: 150, target: 300, budget: "₹40 lakh", spent: "₹12 lakh" },
+      { name: "Incubation support", done: 40, target: 100, budget: "₹1 crore", spent: "₹30 lakh" },
+    ],
+    moneyTitle: "ZED awareness: where the money is",
     money: [["Budget allocated", "₹50 lakh", 100], ["Funds disbursed", "₹40 lakh", 80], ["Expenditure recorded", "₹25 lakh", 50], ["Balance of disbursed funds", "₹15 lakh", 30]],
-    periods: "Overall, district-wise, monthly, quarterly and yearly utilisation",
-    certificates: "Utilisation and Expenditure Certificates, overall, by intervention or component, at District and Directorate levels" },
+    periods: "Utilisation: overall, district-wise, monthly, quarterly and yearly",
+    certificate: { title: "Utilisation Certificate", scope: "ZED awareness · all districts",
+      lines: [["Funds released", "₹40 lakh"], ["Utilised", "₹25 lakh"], ["Balance", "₹15 lakh"]],
+      button: "Generate certificate", note: "Utilisation and Expenditure Certificates: overall, by intervention or component, at District and Directorate levels" } },
 } as const
 
 export const TRACKER = {
