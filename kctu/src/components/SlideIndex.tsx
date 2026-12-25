@@ -29,6 +29,7 @@ const SECTIONS: Record<DividerId, string> = {
   "topic-integrations": "Integrations",
   "topic-notifications": "Notifications",
   "topic-admin": "Admin",
+  "topic-security": "Security",
   "topic-plan": "Plan",
   "topic-appendix": "Appendix",
 }

@@ -3049,7 +3049,7 @@ export const INSIGHTS = {
 } as const
 
 export const SECURITY = {
-  titleRight: "Administration: Security Built In",
+  titleRight: "Security: Built In",
   highlight: "VAPT",
   subtitle: "testing before every release and every quarter after",
   meaning: "VAPT: vulnerability assessment and penetration testing",
@@ -3065,7 +3065,7 @@ export const SECURITY = {
 } as const
 
 export const OPERATIONS = {
-  titleRight: "Administration: Kept Running and Improving",
+  titleRight: "Operations: Kept Running and Improving",
   highlight: "36 months",
   subtitle: "of operations and maintenance",
   cards: [
@@ -3225,7 +3225,8 @@ export const DIVIDERS = {
   "topic-assistant": { title: "AI Virtual Assistant", line: "Guidance for MSMEs in English and Kannada" },
   "topic-integrations": { title: "Government Integrations", line: "Udyam and other Central and State platforms" },
   "topic-notifications": { title: "Notifications and Communication", line: "Alerts, announcements and marketing collateral" },
-  "topic-admin": { title: "Administration and Operations", line: "Roles, reports, security and platform upkeep" },
+  "topic-admin": { title: "Administration", line: "Roles, reports and dashboards" },
+  "topic-security": { title: "Security and Operations", line: "Security testing, uptime and platform upkeep" },
 } as const
 
 export type DividerId = keyof typeof DIVIDERS
@@ -3496,6 +3497,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "insights", label: "Dashboards & Reports", beats: 7 },
   { id: "dstate", label: "Sample: State Dashboard", beats: 4 },
   { id: "ddistrict", label: "Sample: District Dashboard", beats: 3 },
+  { id: "topic-security", label: "Topic: Security and Operations", beats: 1 },
   { id: "security", label: "Security & VAPT", beats: 8 },
   { id: "operations", label: "Platform Operations", beats: 7 },
   { id: "topic-plan", label: "Topic: Implementation Plan", beats: 1 },
