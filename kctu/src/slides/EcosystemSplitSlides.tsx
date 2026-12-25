@@ -1,7 +1,7 @@
 import { ECO_SPLIT, GOV_CHAIN, GOV_OM } from "@/content/facts"
 import { motion } from "motion/react"
 import { FinanceReveal } from "@/components/finance"
-import { Loop, Pop } from "@/components/showcase"
+import { Loop, Pop, Rise } from "@/components/showcase"
 import { FlowCards } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
 import { ArrowRight, Binoculars, Buildings, CheckCircle, Crown, Desktop, Gear, Link, MapPin, Monitor, UsersThree, Bank, Browser, ChatCircleDots, Factory, GraduationCap, Handshake, IdentificationCard, Lightbulb, Recycle, Bell, ChartBar, type KctuIcon } from "@/lib/icons"
@@ -145,25 +145,76 @@ export function EcosystemGovSlide({ beat }: { beat: number }) {
   )
 }
 
+
+/** One "Gives" or "Gets" line under a participant. */
+function Exchange({ label, text, color }: { label: string; text: string; color: string }) {
+  return (
+    <p className="m-0 flex items-center gap-3">
+      <span className="w-[66px] shrink-0 rounded-full text-center text-[15px] leading-[24px] font-extrabold text-white" style={{ background: color }}>{label}</span>
+      <span className="text-[19px] leading-[24px] font-bold whitespace-nowrap text-[#10192f]">{text}</span>
+    </p>
+  )
+}
+
+const GROUP_TONES = ["#0a4296", "#d9540a", "#4f1d9e"]
+const GROUP_ICONS = [Bank, Handshake, Lightbulb]
+
 export function EcosystemPeopleSlide({ beat }: { beat: number }) {
   const t = ECO_SPLIT.people
+  const [, gives, gets] = t.heads
+  const [msme] = t.rows
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      {t.heads.map((head, i) => (
-        <span key={head} className="px-6 text-[25px] font-extrabold text-[#8d1d2c]" style={at([60, 560, 1096][i], 238, 480, 36)}>{head}</span>
-      ))}
-      {t.rows.map(([who, gives, gets], i) => (
-        <FinanceReveal key={who} show={beat >= (i === 0 ? 1 : 2)}>
-          <div className={`flex items-center rounded-2xl text-[23px] whitespace-nowrap ${i === 0 ? "bg-[#e9f6e7] ring-2 ring-[#15700d]" : "bg-white shadow-[0_6px_18px_rgba(11,31,85,0.10)]"}`} style={at(60, 278 + i * 62, 1552, 54)}>
-            <span className="w-[500px] px-6 font-extrabold text-[#0b1f55]">{who}</span>
-            <span className="w-[536px] px-6 font-semibold text-[#10192f]">{gives}</span>
-            <span className="w-[516px] px-6 font-semibold text-[#10192f]">{gets}</span>
-          </div>
-        </FinanceReveal>
-      ))}
-      <FinanceReveal show={beat >= 3}>
+      <Rise show={beat >= 1} className="flex items-center gap-7 rounded-[26px] bg-[#e9f6e7] px-7 ring-[4px] ring-[#15700d]" style={at(60, 244, 1552, 104)}>
+        <Pop show={beat >= 1} delay={0.15} className="flex size-[76px] shrink-0 items-center justify-center rounded-full bg-[#15700d] text-white">
+          <UsersThree size={46} weight="fill" />
+        </Pop>
+        <span className="text-[38px] font-extrabold text-[#0b1f55]">{msme[0]}</span>
+        <span className="ml-auto flex items-center gap-3 text-[23px] font-extrabold text-[#10192f]">
+          <span className="rounded-full bg-[#0a4296] px-4 text-[18px] leading-[30px] text-white">Give</span>
+          {msme[1]}
+        </span>
+        <span className="flex items-center gap-3 text-[23px] font-extrabold text-[#10192f]">
+          <span className="rounded-full bg-[#15700d] px-4 text-[18px] leading-[30px] text-white">Get</span>
+          {msme[2]}
+        </span>
+      </Rise>
+
+      {t.groups.map((group, g) => {
+        const x = 60 + g * 526
+        const tone = GROUP_TONES[g]
+        const Head = GROUP_ICONS[g]
+        const show = beat >= g + 2
+        return (
+          <Rise key={group.title} show={show} className="flex flex-col overflow-hidden rounded-[26px] bg-white shadow-[0_16px_36px_rgba(11,31,85,0.14)]" style={at(x, 376, 500, 462)}>
+            <p className="m-0 flex h-[66px] shrink-0 items-center justify-center gap-3 text-[27px] font-extrabold text-white" style={{ background: tone }}>
+              <Head size={36} weight="fill" />
+              {group.title}
+            </p>
+            <div className="flex flex-1 flex-col justify-evenly px-5">
+              {group.members.map((row, i) => {
+                const [who, give, get] = t.rows[row]
+                const Icon = PARTNER_ICONS[row - 1]
+                return (
+                  <div key={who} className="flex flex-col gap-1.5">
+                    <p className="m-0 flex items-center gap-3">
+                      <Pop show={show} delay={0.2 + i * 0.12} className="flex size-[44px] shrink-0 items-center justify-center rounded-full text-white" style={{ background: tone }}>
+                        <Icon size={26} weight="fill" />
+                      </Pop>
+                      <span className="text-[22px] font-extrabold whitespace-nowrap" style={{ color: tone }}>{who}</span>
+                    </p>
+                    <Exchange label={gives} text={give} color="#0a4296" />
+                    <Exchange label={gets} text={get} color="#15700d" />
+                  </div>
+                )
+              })}
+            </div>
+          </Rise>
+        )
+      })}
+      <FinanceReveal show={beat >= 5}>
         {t.highlights.map((text, i) => (
-          <span key={text} className={`text-[22px] ${PILL}`} style={at(60 + i * 786, 850, 766, 56)}>
+          <span key={text} className={`text-[22px] ${PILL}`} style={at(60 + i * 786, 860, 766, 54)}>
             <CheckCircle size={26} weight="fill" className="text-[#15800d]" />
             {text}
           </span>

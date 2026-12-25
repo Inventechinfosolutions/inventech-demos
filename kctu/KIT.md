@@ -735,7 +735,6 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `dprflow` | 7 — AI DPR: from details to report | `src/slides/DprSplitSlides.tsx` |
 | `dprfit` | 4 — AI DPR: standards and outcomes | `src/slides/DprSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
-| `benvisit` | 8 — visit to action | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |
 | `cmsflow` | 7 — content management split, publishing | `src/slides/CmsSplitSlides.tsx` |
 | `cmscontent` | 3 — content management split, types and microsites | `src/slides/CmsSplitSlides.tsx` |

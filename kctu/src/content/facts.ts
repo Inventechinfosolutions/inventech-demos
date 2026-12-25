@@ -199,6 +199,12 @@ export const ECO_SPLIT = {
       ["R&D Institutions", "Technology and innovation support", "MSMEs that need it"],
     ],
     highlights: ["Centralised digital platform for all services", "Participation from MSMEs and partner organisations"],
+    // positions in `rows`; MSMEs (0) sit above the three groups
+    groups: [
+      { title: "Money and markets", members: [3, 4, 5] },
+      { title: "Guidance and delivery", members: [1, 2, 6] },
+      { title: "Knowledge and innovation", members: [7, 8] },
+    ],
   },
 } as const
 
@@ -299,18 +305,6 @@ export const BENEFITS = {
 /** The benefits slide split for presenting, plus the end-to-end MSME journey. */
 export const BENEFIT_SPLIT = {
   gets: { titleRight: "Benefits: What an MSME Can Get", highlight: "9 ways", subtitle: "the portal helps MSMEs grow and thrive" },
-  visit: {
-    titleRight: "Benefits: From Portal Visit to Action",
-    highlight: "5 steps",
-    subtitle: "for any MSME visiting the portal",
-    cards: [
-      { role: "MSME", title: "Visit", note: "Open the\nKarnataka MSME\nPortal" },
-      { role: "MSME", title: "Explore", note: "Use menus, links\nand announcements" },
-      { role: "MSME", title: "Search", note: "Find schemes,\nservices and\nresources" },
-      { role: "MSME", title: "View", note: "Access documents,\nFAQs and reports" },
-      { role: "MSME", title: "Act", note: "Apply, contact\nor register\nwhere needed" },
-    ],
-  },
   journey: {
     titleRight: "MSME Journey: From Sign-Up to Support",
     highlight: "One login",
@@ -3166,7 +3160,7 @@ export const RELEASE_TAGS = {
   mmobile: "Assistant: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3176,11 +3170,10 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "asleading", label: "What Leading Portals Offer", beats: 5 },
   { id: "ecomap", label: "The Complete Ecosystem", beats: 7 },
   { id: "ecogov", label: "Ecosystem: Who Runs It", beats: 4 },
-  { id: "ecopeople", label: "Ecosystem: Who Takes Part", beats: 4 },
+  { id: "ecopeople", label: "Ecosystem: Who Takes Part", beats: 6 },
   { id: "topic-benefits", label: "Topic: Benefits and MSME Journey", beats: 1 },
-  { id: "bengets", label: "Benefits: What MSMEs Get", beats: 3 },
-  { id: "benvisit", label: "Benefits: Visit to Action", beats: 8 },
-  { id: "journey", label: "MSME Journey", beats: 8 },
+  { id: "bengets", label: "Benefits: What MSMEs Get", beats: 6 },
+  { id: "journey", label: "MSME Journey", beats: 9 },
   { id: "topic-cms", label: "Topic: Content Management", beats: 1 },
   { id: "cmsflow", label: "Content: Publishing", beats: 7 },
   { id: "cmscontent", label: "Content: What Is Published", beats: 3 },

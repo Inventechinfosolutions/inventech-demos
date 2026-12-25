@@ -68,7 +68,7 @@ import { ProductShowSlide, ProductsSlide } from "@/slides/ProductsSlide"
 import { RegGetsSlide, RegMsmeSlide, RegOthersSlide, RegSecuritySlide } from "@/slides/RegistrationSlides"
 import { SchemeListSlide, SchemeMatchSlide, SchemePublishSlide, SchemeSearchSlide } from "@/slides/SchemeSplitSlides"
 import { DirectoryAdminSlide, DirectoryIntroSlide, DirectoryJoinSlide, DirectoryPairsSlide, DirectorySearchSlide } from "@/slides/DirectorySplitSlides"
-import { BenefitGetsSlide, BenefitVisitSlide, JourneySlide } from "@/slides/BenefitSplitSlides"
+import { BenefitGetsSlide, JourneySlide } from "@/slides/BenefitSplitSlides"
 import { CmsContentSlide, CmsFlowSlide, CmsToolsSlide } from "@/slides/CmsSplitSlides"
 import { ProfileCreateSlide, ProfileManageSlide, ProfileVerifySlide } from "@/slides/ProfileSplitSlides"
 import { HubFirstSlide, HubSecondSlide, HubUseSlide } from "@/slides/HubSplitSlides"
@@ -338,8 +338,6 @@ export default function App() {
               <DirectoryAdminSlide beat={beat} />
             ) : slide === "bengets" ? (
               <BenefitGetsSlide beat={beat} />
-            ) : slide === "benvisit" ? (
-              <BenefitVisitSlide beat={beat} />
             ) : slide === "journey" ? (
               <JourneySlide beat={beat} />
             ) : slide === "cmsflow" ? (
