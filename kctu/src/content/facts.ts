@@ -3245,21 +3245,32 @@ export const CHANNELS = {
     { title: "Email", note: "Detailed updates,\nwith email\ntemplates" },
   ],
   banner: "WhatsApp and email: one-to-one and bulk messaging",
+  from: "KCTU / Dept", fromText: "sends one alert", to: "MSME", toText: "receives it on any of the three",
+  sample: "Illustrative screens",
+  sender: "Karnataka MSME Portal",
+  sms: "New scheme information is available on the Karnataka MSME Portal. Log in to view eligibility.",
+  chat: "A new government scheme has been published. View details, eligibility conditions and application guidelines.",
+  chatButton: "View scheme",
+  subject: "New scheme information available",
+  mail: "A new government scheme has been published on the Karnataka MSME Portal. View scheme details, eligibility conditions and application guidelines.",
 } as const
 
 export const LIBRARY = {
   titleRight: "Notifications: Documents and Media Library",
   highlight: "One place",
   subtitle: "for marketing collateral and official documents",
-  cards: [
-    { title: "Government Orders", note: "Orders and circulars" },
-    { title: "Tenders", note: "Open, closed and\nupcoming" },
-    { title: "Meeting Minutes", note: "Directorate officers only,\nnot public" },
-    { title: "Scheme Documents", note: "Documents and\nbrochures" },
-    { title: "Photo Gallery", note: "Photos and galleries" },
-    { title: "Videos", note: "Videos and\npromotional material" },
-    { title: "Version Control", note: "Version history\nand quick search" },
+  sample: "Illustrative screen",
+  search: "Search documents, orders and media…",
+  tabs: ["All", "Government Orders", "Tenders", "Meeting Minutes", "Scheme Documents", "Photo Gallery", "Videos"],
+  files: [
+    { name: "Circular on cluster support", type: "Government Orders · orders and circulars", tag: "Version 2" },
+    { name: "Tender: training agency", type: "Tenders · open, closed and upcoming", tag: "Open" },
+    { name: "Advisory board meeting", type: "Meeting Minutes · Directorate officers only, not public", tag: "Officers only" },
+    { name: "ZED scheme brochure", type: "Scheme Documents · documents and brochures", tag: "Version 3" },
+    { name: "Workshop photos, Mysuru", type: "Photo Gallery · photos and galleries", tag: "24 photos" },
+    { name: "Programme highlights", type: "Videos · videos and promotional material", tag: "3 min" },
   ],
+  note: "Version history and quick search for every file",
 } as const
 
 export const RECORDS = {
@@ -3272,7 +3283,10 @@ export const RECORDS = {
     { role: "Users", title: "Search", note: "Quick search and\nretrieval of\ndocuments" },
     { role: "Portal", title: "Track Versions", note: "Version history for\ndocuments and\ncollateral" },
   ],
-  banner: "Communities and channels by sector, district or cluster",
+  groupsTitle: "Communities and channels",
+  sample: "Illustrative",
+  groups: [["Sector", "Food processing"], ["District", "Mysuru"], ["Cluster", "Peenya industrial area"]],
+  join: "Join",
 } as const
 
 /** Release labels taken from the release plan table in the RFP. */
@@ -3469,7 +3483,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "topic-notifications", label: "Topic: Notifications", beats: 1 },
   { id: "alerts", label: "Notifications: Alerts", beats: 4 },
   { id: "channels", label: "Notifications: Channels", beats: 4 },
-  { id: "library", label: "Notifications: Library", beats: 8 },
+  { id: "library", label: "Notifications: Library", beats: 3 },
   { id: "records", label: "Notifications: Records", beats: 6 },
   { id: "topic-admin", label: "Topic: Administration", beats: 1 },
   { id: "roles", label: "Roles & Access", beats: 9 },

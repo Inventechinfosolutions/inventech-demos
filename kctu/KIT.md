@@ -677,9 +677,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `aiexpect` | 4 — title, capabilities, limits, release and outcome | `src/slides/AiExpectSlide.tsx` |
 | `topic-*` | 1 — topic divider; titles in `DIVIDERS` | `src/slides/DividerSlide.tsx` |
 | `alerts` | 4 — title, one stage per click | `src/slides/AlertsSlide.tsx` |
-| `channels` | 4 — title, channels, example, bulk note | `src/slides/ChannelsSlide.tsx` |
-| `library` | 8 — title, one collection per click | `src/slides/LibrarySlide.tsx` |
-| `records` | 6 — title, one step per click, note | `src/slides/RecordsSlide.tsx` |
+| `channels` | 4 — title, channel screens, sample message, bulk note | `src/slides/ChannelsSlide.tsx` |
+| `library` | 3 — sample library screen, then files | `src/slides/LibrarySlide.tsx` |
+| `records` | 6 — title, one step per click, sample communities | `src/slides/RecordsSlide.tsx` |
 | `roles` | 9 — four administrators, three user types | `src/slides/RolesSlide.tsx` |
 | `insights` | 7 — title, one step per click, figures | `src/slides/InsightsSlide.tsx` |
 | `security` | 8 — title, one test stage per click, commitment | `src/slides/SecuritySlide.tsx` |
