@@ -711,6 +711,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `fbgive` | 4 — feedback: giving | `src/slides/GrievanceSplitSlides.tsx` |
 | `fbraise` | 5 — grievance: through iPGRS | `src/slides/GrievanceSplitSlides.tsx` |
 | `fblearn` | 3 — feedback: what the Department learns | `src/slides/GrievanceSplitSlides.tsx` |
+| `dprwhen` | 3 — AI DPR: releases | `src/slides/DprSplitSlides.tsx` |
+| `dprflow` | 7 — AI DPR: from details to report | `src/slides/DprSplitSlides.tsx` |
+| `dprfit` | 4 — AI DPR: standards and outcomes | `src/slides/DprSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
 | `benvisit` | 8 — visit to action | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |

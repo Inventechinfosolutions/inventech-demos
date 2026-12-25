@@ -2362,6 +2362,29 @@ export const GRIEVANCE_BENEFITS = [
   { id: "improve", text: "Continuous\nimprovement\nof services through\nfeedback insights" },
 ] as const
 
+export const DPR_SPLIT = {
+  releases: { titleRight: "AI-Based DPR: What Arrives When", highlight: "2 releases", subtitle: "sample reports first, automatic generation next",
+    cards: [
+      { tag: "Release 1", who: "Agency", title: "Sample DPR library", figure: "200", unit: "sample DPRs",
+        points: ["Sorted by sector", "By loan type, such as term loan and equipment finance", "By financial institution"] },
+      { tag: "Release 2", who: "MSME", title: "AI generates the DPR", figure: "AI", unit: "from the MSME’s inputs",
+        points: ["Sector, investment, location and more", "Financial forecasting and SWOT analysis", "Export to PDF or Word"] },
+    ] },
+  flow: { titleRight: "AI-Based DPR: From Project Details to Report", highlight: "5 steps", subtitle: "take an MSME from an idea to a finished report",
+    steps: [
+      { role: "MSME", title: "Enter\nDetails", note: "Sector, project type,\ninvestment, location,\nloan requirement and\nproject details" },
+      { role: "AI", title: "Recommend\nTemplate", note: "Based on MSME\nsector, project type\nand funding scheme" },
+      { role: "AI", title: "Prepare\nthe DPR", note: "Project details and\nstructure, financial\nforecast, SWOT and\nfunding format" },
+      { role: "MSME", title: "Review and\nRefine", note: "Check, correct\nand finalise\nthe report" },
+      { role: "MSME", title: "Download", note: "PDF or Word, for\nsubmission to\nfunding agencies" },
+    ],
+    example: "Example: a small manufacturing unit, ₹50 lakh investment, seeking a machinery and working capital loan" },
+  standards: { titleRight: "AI-Based DPR: Built to Lender and Scheme Standards", highlight: "Bank compliant", subtitle: "reports for the agencies and schemes MSMEs use",
+    lenders: "Funding agencies", schemes: "Ministry of MSME schemes",
+    access: "Opened from the MSME Portal, with multilingual support and a simple screen for all levels of digital skill",
+    warn: "A preparation aid, not a guarantee of loan approval or funding eligibility" },
+} as const
+
 export const DPR = {
   titleLeft: "Karnataka MSME Portal –",
   titleRight: "AI-Based DPR Preparation and Export",
@@ -2977,6 +3000,7 @@ export const RECORDS = {
 
 /** Release labels taken from the release plan table in the RFP. */
 export const RELEASE_TAGS = {
+  dprflow: "Release 2 as per RFP",
   fundrelease: "Release 2 as per RFP",
   fundspend: "Release 2 as per RFP",
   fundview: "Release 2 as per RFP",
@@ -3030,7 +3054,7 @@ export const RELEASE_TAGS = {
   insights: "Portal dashboard: Release 2",
 } as const
 
-export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "assessment" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3125,7 +3149,9 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "fbraise", label: "Grievance: Through iPGRS", beats: 5 },
   { id: "fblearn", label: "Feedback: What We Learn", beats: 3 },
   { id: "topic-dpr", label: "Topic: AI-Based DPR", beats: 1 },
-  { id: "dpr", label: "AI-Based DPR", beats: 5 },
+  { id: "dprwhen", label: "DPR: Releases", beats: 3 },
+  { id: "dprflow", label: "DPR: From Details to Report", beats: 7 },
+  { id: "dprfit", label: "DPR: Standards & Outcomes", beats: 4 },
   { id: "topic-assistant", label: "Topic: AI Virtual Assistant", beats: 1 },
   { id: "aiask", label: "AI Assistant: Ask", beats: 4 },
   { id: "aiexample", label: "AI Assistant: Example", beats: 8 },
@@ -3167,6 +3193,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "tracker", label: "Appendix: Physical & Financial Tracker", beats: 5 },
   { id: "forms", label: "Appendix: Dynamic Forms & Surveys", beats: 5 },
   { id: "grievance", label: "Appendix: Feedback & Grievance", beats: 5 },
+  { id: "dpr", label: "Appendix: AI-Based DPR", beats: 5 },
   { id: "benefits", label: "Appendix: Benefits for MSMEs", beats: 4 },
   { id: "cms", label: "Appendix: Content Management & Microsites", beats: 4 },
   { id: "profile", label: "Appendix: MSME Business Profile", beats: 4 },

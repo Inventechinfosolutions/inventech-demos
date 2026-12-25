@@ -49,6 +49,7 @@ import { FormAdaptSlide, FormBuildSlide, FormCollectSlide } from "@/slides/Forms
 import { FormsSlide } from "@/slides/FormsSlide"
 import { FeedbackGiveSlide, FeedbackLearnSlide, GrievanceRaiseSlide } from "@/slides/GrievanceSplitSlides"
 import { GrievanceSlide } from "@/slides/GrievanceSlide"
+import { DprFlowSlide, DprReleasesSlide, DprStandardsSlide } from "@/slides/DprSplitSlides"
 import { DprSlide } from "@/slides/DprSlide"
 import { AssistantSlide } from "@/slides/AssistantSlide"
 import { IntegrationsSlide } from "@/slides/IntegrationsSlide"
@@ -233,6 +234,12 @@ export default function App() {
               <AiExpectSlide beat={beat} />
             ) : slide === "assistant" ? (
               <AssistantSlide beat={beat} />
+            ) : slide === "dprwhen" ? (
+              <DprReleasesSlide beat={beat} />
+            ) : slide === "dprflow" ? (
+              <DprFlowSlide beat={beat} />
+            ) : slide === "dprfit" ? (
+              <DprStandardsSlide beat={beat} />
             ) : slide === "dpr" ? (
               <DprSlide beat={beat} />
             ) : slide === "fbgive" ? (
