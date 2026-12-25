@@ -3030,7 +3030,7 @@ export const DIVIDERS = {
   "topic-tools": { title: "Dynamic Forms", line: "Build, publish and analyse applications and surveys" },
   "topic-grievance": { title: "Feedback and Grievance Redressal", line: "Share suggestions, or raise a grievance through iPGRS" },
   "topic-dpr": { title: "AI-Based DPR", line: "Project reports prepared with AI assistance" },
-  "topic-plan": { title: "Implementation Plan", line: "Timeline, two releases and ongoing support" },
+  "topic-plan": { title: "Implementation Plan", line: "Timeline, deployment, service levels and ongoing support" },
   "topic-appendix": { title: "Appendix", line: "Detailed single-page views for reference" },
   "topic-connect": { title: "SME Connect", line: "Buyers post what they need, suppliers and partners respond" },
   "topic-brand": { title: "Brand Karnataka", line: "Take Karnataka’s products to national and global markets" },
@@ -3158,7 +3158,7 @@ export const RELEASE_TAGS = {
   mmobile: "Assistant: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3290,6 +3290,10 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "operations", label: "Platform Operations", beats: 7 },
   { id: "topic-plan", label: "Topic: Implementation Plan", beats: 1 },
   { id: "timeline", label: "Implementation Timeline", beats: 9 },
+  { id: "golive", label: "Delivery: Build to Live", beats: 3 },
+  { id: "promises", label: "Delivery: Service Levels", beats: 3 },
+  { id: "growth", label: "Delivery: Growth Targets", beats: 3 },
+  { id: "meet", label: "Delivery: How We Meet Them", beats: 3 },
   { id: "thanks", label: "Thank You", beats: 1 },
   { id: "topic-appendix", label: "Topic: Appendix", beats: 1 },
   { id: "assessment", label: "Appendix: Current-State Assessment", beats: 3 },

@@ -562,6 +562,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `ProcessStepCard` | `src/components/assessment.tsx` |
 | `FocusTile` | `src/components/assessment.tsx` |
 | `OutcomeTile` | `src/components/assessment.tsx` |
+| `Rise`, `Count`, `t` | `src/components/showcase.tsx` |
 | `SlideStage` / `SlideHeader` / `SlideFooter` / `DeckHeader` | `src/components/SlideChrome.tsx` |
 | `GovChainCard` | `src/components/governance.tsx` |
 | `DownLink` / `UpLink` / `SideLink` | `src/components/governance.tsx` |
@@ -631,6 +632,10 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `mmobile` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
 | `dstate` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
 | `ddistrict` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
+| `golive` | deployment and service levels | `src/slides/DeliverySlides.tsx` |
+| `promises` | deployment and service levels | `src/slides/DeliverySlides.tsx` |
+| `growth` | deployment and service levels | `src/slides/DeliverySlides.tsx` |
+| `meet` | deployment and service levels | `src/slides/DeliverySlides.tsx` |
 | `assessment` | 3 — appendix: title, approach, focus and outcomes | `src/slides/AssessmentSlide.tsx` |
 | `ecomap` | 7 — full ecosystem map | `src/slides/EcosystemSplitSlides.tsx` |
 | `ecogov` | 4 — government chain and five access levels | `src/slides/EcosystemSplitSlides.tsx` |

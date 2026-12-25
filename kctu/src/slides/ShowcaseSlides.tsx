@@ -1,34 +1,14 @@
 /** The two showcase screens: portal home page and state dashboard. All figures are sample data. */
-import { animate, motion } from "motion/react"
-import { useEffect, useState, type ReactNode } from "react"
+import { motion } from "motion/react"
+import type { ReactNode } from "react"
 import { ASSETS } from "@/content/registry"
 import { MOCKS } from "@/content/mocks"
 import { at, RefSlide } from "@/components/refSlide"
+import { Count, Rise, t } from "@/components/showcase"
 import { asset } from "@/lib/asset"
 import { ArrowRight, Bank, Bell, CalendarCheck, ChartBar, Coins, Factory, FileText, GraduationCap, Handshake, MagnifyingGlass, Medal, Recycle, Robot, SquaresFour, Storefront, UsersThree, type KctuIcon } from "@/lib/icons"
 
-const capture = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("capture")
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 32, subtitleSize: 24 }
-const t = (duration: number, delay = 0) => ({ duration: capture ? 0 : duration, delay: capture ? 0 : delay, ease: "easeOut" as const })
-
-function Rise({ show, delay = 0, className, children, style }: { show: boolean; delay?: number; className?: string; children: ReactNode; style?: React.CSSProperties }) {
-  return (
-    <motion.div className={className} style={style} initial={false} animate={{ opacity: show ? 1 : 0, y: show ? 0 : 26, scale: show ? 1 : 0.97 }} transition={t(0.5, show ? delay : 0)}>
-      {children}
-    </motion.div>
-  )
-}
-
-/** A number that counts up when it first shows. */
-function Count({ to, show }: { to: number; show: boolean }) {
-  const [value, setValue] = useState(capture ? to : 0)
-  useEffect(() => {
-    if (capture || !show) return
-    const run = animate(0, to, { duration: 1.2, ease: "easeOut", onUpdate: (n) => setValue(Math.round(n)) })
-    return () => run.stop()
-  }, [to, show])
-  return <>{value.toLocaleString("en-IN")}</>
-}
 
 function Screen({ slide, children }: { slide: { titleRight: string; highlight: string; subtitle: string }; children: ReactNode }) {
   return (
@@ -335,7 +315,7 @@ export function MyBusinessShowcaseSlide({ beat }: { beat: number }) {
       <Rise show={beat >= 2} delay={0.2} className={`absolute top-[430px] right-10 h-[264px] w-[520px] ${CARD}`}>
         <p className="m-0 text-[23px] font-extrabold text-[#0b1f55]">My events</p>
         {[["15", "MAR", "ZED awareness workshop", "Registered", "#0a7a48"], ["22", "MAR", "LEAN training", "Certificate ready", "#4f1d9e"]].map(([day, month, name, status, tone]) => (
-          <div key={name} className="mt-4 flex items-center gap-4 rounded-2xl bg-[#f4f7fc] p-3">
+          <div key={name} className="mt-3 flex items-center gap-4 rounded-2xl bg-[#f4f7fc] px-3 py-2">
             <span className="flex size-[66px] flex-col items-center justify-center rounded-xl bg-[#06296b] text-white">
               <span className="text-[25px] leading-[27px] font-extrabold">{day}</span>
               <span className="text-[13px] font-bold text-[#ffc43c]">{month}</span>
