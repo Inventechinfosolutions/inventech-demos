@@ -725,9 +725,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `fundrelease` | 6 — RAMP funds: request to district (follows one sample budget) | `src/slides/TrackerSplitSlides.tsx` |
 | `fundspend` | 6 — RAMP funds: spending and approval (same sample, with notifications) | `src/slides/TrackerSplitSlides.tsx` |
 | `fundview` | 4 — RAMP funds: at a glance (illustrative figures) (table by intervention and sample certificate) | `src/slides/TrackerSplitSlides.tsx` |
-| `formbuild` | 4 — dynamic forms: building (illustrative) | `src/slides/FormsSplitSlides.tsx` |
-| `formadapt` | 4 — dynamic forms: conditional example | `src/slides/FormsSplitSlides.tsx` |
-| `formcollect` | 5 — dynamic forms: publish and analyse | `src/slides/FormsSplitSlides.tsx` |
+| `formbuild` | 4 — dynamic forms: building (illustrative, named fields and rules) | `src/slides/FormsSplitSlides.tsx` |
+| `formadapt` | 4 — dynamic forms: conditional example (prefill and repeat) | `src/slides/FormsSplitSlides.tsx` |
+| `formcollect` | 5 — dynamic forms: publish and analyse (sample results screen) | `src/slides/FormsSplitSlides.tsx` |
 | `fbgive` | 4 — feedback: giving | `src/slides/GrievanceSplitSlides.tsx` |
 | `fbraise` | 5 — grievance: through iPGRS | `src/slides/GrievanceSplitSlides.tsx` |
 | `fblearn` | 3 — feedback: what the Department learns | `src/slides/GrievanceSplitSlides.tsx` |

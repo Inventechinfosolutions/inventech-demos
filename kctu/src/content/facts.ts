@@ -2455,19 +2455,27 @@ export const TRACKER_NOTES = [
 
 export const FORMS_SPLIT = {
   build: { titleRight: "Dynamic Forms: Building a Form", highlight: "Admin", subtitle: "builds any form without custom development",
-    uses: "For applications, registration, data collection, feedback and surveys",
+    usedFor: "Used for", uses: ["Award applications", "Brand Karnataka products", "Event participants", "Feedback and surveys"],
     palette: "Add a field", fields: ["Text box", "Dropdown", "Date", "Number", "File upload", "Checkbox, etc."],
-    canvas: "MSME Application Form (draft)", sections: ["Business details", "Project details"],
+    canvas: "MSME Application Form (draft)",
+    sections: [
+      { title: "Business details", badge: "", fields: [["Business name", ""], ["Type of support", ""]] },
+      { title: "Machine details", badge: "Repeats", fields: [["Machine name", ""], ["Estimated cost", "Only if Machinery Upgrade"]] },
+    ],
     rules: ["Show or hide fields based on answers", "Ask conditional questions", "Organise into multiple sections", "Repeat sections when needed"] },
   adapt: { titleRight: "Dynamic Forms: A Form that Adapts", highlight: "MSME", subtitle: "sees only the questions that apply",
     sample: "Illustrative example", before: "Before choosing a support type", after: "After choosing “Machinery Upgrade”", selected: "Machinery Upgrade",
-    note: "This shows the form capability; it is not a separate approval workflow" },
+    note: "This shows the form capability; it is not a separate approval workflow",
+    prefill: "Sample Engineering", prefillTag: "from your profile", addMore: "+ Add another machine", machine: "Machine Details" },
   collect: { titleRight: "Dynamic Forms: Publish, Collect and Analyse", highlight: "3 steps", subtitle: "from a finished form to a decision",
     steps: [
       { role: "Admin", title: "Publish or\nShare", note: "On the portal, or with\nchosen MSMEs,\ndepartments or districts;\nfor applications, with a\nregistration window" },
       { role: "Stakeholders", title: "Submit", note: "Filled in online or\nuploaded in bulk with\ntemplates; known details\nfilled in for applications" },
       { role: "Admin", title: "Analyse", note: "Dynamic reports,\ncharts and graphs;\ndifferent question types\nfor feedback and surveys" },
-    ] },
+    ],
+    results: { title: "Form Results", form: "Technology Upgradation Support – Application", sample: "Illustrative screen",
+      chartTitle: "Submissions by district", districts: [["Bengaluru", 32], ["Mysuru", 21], ["Hubballi", 18], ["Belagavi", 15]],
+      question: "Sample question: How easy was this form to fill?", answers: ["Very easy", "Easy", "Difficult"] } },
 } as const
 
 export const FORMS = {
