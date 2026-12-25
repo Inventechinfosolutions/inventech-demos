@@ -1606,6 +1606,8 @@ export const DIRECTORY_OUTCOMES = [
 
 export const CIRCULAR_SPLIT = {
   idea: { titleRight: "Circular Economy: Waste Becomes a Resource", highlight: "One MSME’s waste", subtitle: "becomes another business’s resource",
+    centre: "Circular\neconomy",
+    back: { role: "Business", title: "Back Into Use", note: "Recovered material\nbecomes another\nbusiness’s resource" },
     cards: [
       { role: "MSME", title: "List Waste", note: "Puts recyclable waste\non the portal instead\nof throwing it away" },
       { role: "Portal", title: "Waste\nExchange", note: "Shows the listings to\nrecyclers approved by\nthe Department" },
@@ -1622,7 +1624,8 @@ export const CIRCULAR_SPLIT = {
       ["Contact information", "Name, phone and email"],
     ],
     publish: "Publish listing", statusTitle: "Then keep the status up to date",
-    status: [["Cleared quantity", "300 kg"], ["Pending quantity", "200 kg"], ["Date of clearance", "DD / MM / YYYY"]] },
+    status: [["Cleared quantity", "300 kg"], ["Pending quantity", "200 kg"], ["Date of clearance", "DD / MM / YYYY"]],
+    preview: { title: "What the recycler sees", name: "Aluminium scrap", place: "Peenya, Bengaluru", qty: "200 kg available", filters: ["Waste type", "Location", "Quantity"], contact: "Contact the MSME by", ways: ["SMS", "WhatsApp", "Email"] } },
   recycler: { titleRight: "Circular Economy: From Approval to Collection", highlight: "5 steps", subtitle: "for a recycler, with two Department checks",
     steps: [
       { role: "Recycler", title: "Register", note: "On the portal,\nas a recycler" },
@@ -1633,7 +1636,10 @@ export const CIRCULAR_SPLIT = {
     ],
     warn: "Waste listings open to a recycler only after Department verification and approval" },
   monitor: { titleRight: "Circular Economy: Department Monitoring", highlight: "Department", subtitle: "tracks every listing, recycler and clearance",
-    tiles: ["Recycler registrations and approvals", "Waste listings across locations", "Cleared and pending quantities", "Recycler engagement and activity", "Waste clearance analytics and reports"] },
+    tiles: ["Recycler registrations and approvals", "Waste listings across locations", "Cleared and pending quantities", "Recycler engagement and activity", "Waste clearance analytics and reports"],
+    sample: "Illustrative screen – sample data", board: "Circular Economy dashboard",
+    districts: [["Bengaluru", 62], ["Mysuru", 28], ["Belagavi", 19], ["Tumakuru", 15]],
+    months: [["Jan", 6], ["Feb", 8], ["Mar", 9], ["Apr", 12], ["May", 15], ["Jun", 18]] },
 } as const
 
 export const CIRCULAR = {

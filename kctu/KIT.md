@@ -697,10 +697,10 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `dirjoin` | 7 — directories: getting listed as exporter | `src/slides/DirectorySplitSlides.tsx` |
 | `dirsearch` | 4 — directories: search (illustrative screen) | `src/slides/DirectorySplitSlides.tsx` |
 | `diradmin` | 5 — directories: admin & reports | `src/slides/DirectorySplitSlides.tsx` |
-| `ceidea` | 5 — circular economy: the idea | `src/slides/CircularSplitSlides.tsx` |
-| `celist` | 4 — circular economy: listing waste (illustrative screen) | `src/slides/CircularSplitSlides.tsx` |
+| `ceidea` | 5 — animated waste loop with four roles | `src/slides/CircularSplitSlides.tsx` |
+| `celist` | 4 — listing screen, status ring and the recycler’s view | `src/slides/CircularSplitSlides.tsx` |
 | `cerecycler` | 7 — circular economy: recycler journey | `src/slides/CircularSplitSlides.tsx` |
-| `cemonitor` | 4 — circular economy: department monitoring | `src/slides/CircularSplitSlides.tsx` |
+| `cemonitor` | 4 — Department dashboard (sample data) and outcomes | `src/slides/CircularSplitSlides.tsx` |
 | `awsetup` | 3 — awards: setting up | `src/slides/AwardsSplitSlides.tsx` |
 | `awapply` | 5 — awards: applying | `src/slides/AwardsSplitSlides.tsx` |
 | `awjudge` | 7 — awards: choosing winners | `src/slides/AwardsSplitSlides.tsx` |
