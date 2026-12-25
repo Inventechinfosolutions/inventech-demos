@@ -746,7 +746,8 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `hubfirst` | 4 — service hub split, support, policies, industry | `src/slides/HubSplitSlides.tsx` |
 | `hubsecond` | 4 — service hub split, quality, learning, resources | `src/slides/HubSplitSlides.tsx` |
 | `hubuse` | 5 — service hub split, how an MSME uses it | `src/slides/HubSplitSlides.tsx` |
-| `finfind` | 4 — finance split, options and credit score | `src/slides/FinanceSplitSlides.tsx` |
+| `finfind` | 4 — bank adds products, MSME picks finance and sees lenders | `src/slides/FinanceSplitSlides.tsx` |
+| `fincredit` | 4 — MSME checks its credit report on a bureau website | `src/slides/FinanceSplitSlides.tsx` |
 | `finapply` | 6 — finance split, loan application | `src/slides/FinanceSplitSlides.tsx` |
 | `finafter` | 5 — finance split, after submission | `src/slides/FinanceSplitSlides.tsx` |
 | `bdspjoin` | 7 — BDSP split, empanelment | `src/slides/BdspSplitSlides.tsx` |
@@ -759,3 +760,4 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `products` | 9 — title, one product step per click, note, takeaways | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |
+| `StoryStrip` | Follows one illustrative business across a topic (Government Schemes, Access to Finance) | `src/components/story.tsx` |

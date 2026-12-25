@@ -2,6 +2,8 @@
 import { motion } from "motion/react"
 import type { ReactNode } from "react"
 import { ASSETS } from "@/content/registry"
+import { FINANCE_STORY, SCHEME_STORY } from "@/content/facts"
+import { StoryStrip } from "@/components/story"
 import { MOCKS } from "@/content/mocks"
 import { at, RefSlide } from "@/components/refSlide"
 import { Count, Rise, t } from "@/components/showcase"
@@ -10,13 +12,14 @@ import { ArrowRight, Bank, Bell, CalendarCheck, ChartBar, Coins, Factory, FileTe
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 32, subtitleSize: 24 }
 
-function Screen({ slide, children }: { slide: { titleRight: string; highlight: string; subtitle: string }; children: ReactNode }) {
+function Screen({ slide, height = 748, footer, children }: { slide: { titleRight: string; highlight: string; subtitle: string }; height?: number; footer?: ReactNode; children: ReactNode }) {
   return (
     <RefSlide titleLeft="Karnataka MSME Portal –" titleRight={slide.titleRight} subtitle={`${slide.highlight} ${slide.subtitle}`} layout={LAYOUT}>
-      <div className="overflow-hidden rounded-[26px] bg-[#eef3fb] shadow-[0_30px_70px_rgba(6,25,70,0.35)] ring-1 ring-[#b8c9e8]" style={at(36, 180, 1600, 748)}>
+      <div className="overflow-hidden rounded-[26px] bg-[#eef3fb] shadow-[0_30px_70px_rgba(6,25,70,0.35)] ring-1 ring-[#b8c9e8]" style={at(36, 180, 1600, height)}>
         {children}
         <span className="absolute right-4 bottom-3 z-10 rounded-full bg-[#d9540a] px-4 py-1 text-[17px] font-extrabold text-white shadow-lg">Illustrative screen – sample data</span>
       </div>
+      {footer}
     </RefSlide>
   )
 }
@@ -338,8 +341,8 @@ export function SchemeShowcaseSlide({ beat }: { beat: number }) {
     [Storefront, "PMEGP", "Support for new units", ["New manufacturing units", "Bank-linked support", "Apply online"], "#22b573", "#0a7a48"],
   ]
   return (
-    <Screen slide={MOCKS.mscheme}>
-      <Rise show={beat >= 1} className="absolute inset-x-0 top-0 h-[232px] bg-[linear-gradient(115deg,#041a4d,#0a3a94_55%,#5b21b6)] px-10 pt-7 text-center">
+    <Screen slide={MOCKS.mscheme} height={686} footer={<StoryStrip step={4} steps={SCHEME_STORY.steps} />}>
+      <Rise show={beat >= 1} className="absolute inset-x-0 top-0 h-[206px] bg-[linear-gradient(115deg,#041a4d,#0a3a94_55%,#5b21b6)] px-10 pt-4 text-center">
         <p className="m-0 text-[36px] font-extrabold text-white">Find the scheme that <span className="text-[#ffc43c]">fits your business</span></p>
         <div className="mx-auto mt-4 flex h-[66px] w-[900px] items-center gap-3 rounded-full bg-white pr-2 pl-6 shadow-[0_16px_40px_rgba(0,0,0,0.3)]">
           <MagnifyingGlass size={28} weight="bold" className="text-[#0a3a94]" />
@@ -352,11 +355,11 @@ export function SchemeShowcaseSlide({ beat }: { beat: number }) {
           ))}
         </div>
       </Rise>
-      <p className="absolute top-[250px] left-10 m-0 text-[24px] font-extrabold text-[#0b1f55]"><Count to={3} show={beat >= 2} /> schemes match your profile</p>
-      <div className="absolute inset-x-10 top-[294px] grid grid-cols-3 gap-6">
+      <p className="absolute top-[218px] left-10 m-0 text-[24px] font-extrabold text-[#0b1f55]"><Count to={3} show={beat >= 2} /> schemes match your profile</p>
+      <div className="absolute inset-x-10 top-[260px] grid grid-cols-3 gap-6">
         {schemes.map(([Icon, name, note, points, from, to], i) => (
-          <Rise key={name} show={beat >= 2} delay={i * 0.15} className="h-[376px] overflow-hidden rounded-[26px] bg-white shadow-[0_18px_36px_rgba(6,25,70,0.18)]">
-            <div className="relative flex h-[132px] flex-col justify-center overflow-hidden px-6 text-white" style={{ background: `linear-gradient(135deg,${from},${to})` }}>
+          <Rise key={name} show={beat >= 2} delay={i * 0.15} className="h-[358px] overflow-hidden rounded-[26px] bg-white shadow-[0_18px_36px_rgba(6,25,70,0.18)]">
+            <div className="relative flex h-[118px] flex-col justify-center overflow-hidden px-6 text-white" style={{ background: `linear-gradient(135deg,${from},${to})` }}>
               <Icon size={150} weight="fill" className="absolute -right-5 -bottom-8 opacity-20" />
               <p className="m-0 text-[36px] font-extrabold">{name}</p>
               <p className="m-0 text-[18px] font-semibold">{note}</p>
@@ -387,11 +390,11 @@ export function LoanShowcaseSlide({ beat }: { beat: number }) {
   const docs: [string, boolean][] = [["PAN", true], ["Udyam certificate", true], ["Bank statements", true], ["GST returns", false], ["Project report", false]]
   const banks: [string, string, boolean][] = [["SIDBI", ASSETS.financeLogoSidbi, true], ["KSFC", ASSETS.financeLogoKsfc, true], ["NABARD", ASSETS.financeLogoNabard, false]]
   return (
-    <Screen slide={MOCKS.mloan}>
-      <div className="absolute inset-x-0 top-0 h-[170px] bg-[linear-gradient(115deg,#041a4d,#0a3a94_55%,#5b21b6)]">
-        <span className="absolute top-[86px] right-[190px] left-[190px] h-[6px] rounded-full bg-white/20" />
-        <motion.span className="absolute top-[86px] left-[190px] h-[6px] rounded-full bg-[#ffc43c]" initial={false} animate={{ width: beat >= 1 ? 610 : 0 }} transition={t(1.2, 0.2)} />
-        <div className="absolute inset-x-10 top-[56px] flex">
+    <Screen slide={MOCKS.mloan} height={686} footer={<StoryStrip step={4} steps={FINANCE_STORY.steps} />}>
+      <div className="absolute inset-x-0 top-0 h-[150px] bg-[linear-gradient(115deg,#041a4d,#0a3a94_55%,#5b21b6)]">
+        <span className="absolute top-[70px] right-[190px] left-[190px] h-[6px] rounded-full bg-white/20" />
+        <motion.span className="absolute top-[70px] left-[190px] h-[6px] rounded-full bg-[#ffc43c]" initial={false} animate={{ width: beat >= 1 ? 610 : 0 }} transition={t(1.2, 0.2)} />
+        <div className="absolute inset-x-10 top-[40px] flex">
           {steps.map((step, i) => (
             <Rise key={step} show={beat >= 1} delay={i * 0.12} className="flex flex-1 flex-col items-center">
               <span className={`relative flex size-[64px] items-center justify-center rounded-full text-[24px] font-extrabold ring-4 ${i < 2 ? "bg-[#22b573] text-white ring-white/40" : i === 2 ? "bg-[#ffc43c] text-[#06296b] ring-white" : "bg-[#1b3a80] text-white/70 ring-white/20"}`}>{i < 2 ? "✓" : i + 1}</span>
@@ -400,7 +403,7 @@ export function LoanShowcaseSlide({ beat }: { beat: number }) {
           ))}
         </div>
       </div>
-      <Rise show={beat >= 1} delay={0.4} className={`absolute top-[194px] left-10 h-[512px] w-[500px] ${CARD}`}>
+      <Rise show={beat >= 1} delay={0.4} className={`absolute top-[166px] left-10 h-[504px] w-[500px] ${CARD}`}>
         <div className="flex items-center gap-4">
           <Ring percent={60} show={beat >= 1} size={104} stroke={14} delay={0.6}>
             <span className="text-[24px] font-extrabold text-[#0b1f55]">3/5</span>
@@ -415,10 +418,10 @@ export function LoanShowcaseSlide({ beat }: { beat: number }) {
           </div>
         ))}
       </Rise>
-      <p className="absolute top-[194px] left-[580px] m-0 text-[24px] font-extrabold text-[#0b1f55]">One request, sent to the banks you choose</p>
-      <div className="absolute top-[238px] right-10 left-[580px] grid grid-cols-3 gap-5">
+      <p className="absolute top-[166px] left-[580px] m-0 text-[24px] font-extrabold text-[#0b1f55]">One request, sent to the banks you choose</p>
+      <div className="absolute top-[208px] right-10 left-[580px] grid grid-cols-3 gap-5">
         {banks.map(([name, logo, on], i) => (
-          <Rise key={name} show={beat >= 2} delay={i * 0.14} className={`relative flex h-[246px] flex-col items-center justify-center rounded-[24px] bg-white shadow-[0_16px_32px_rgba(6,25,70,0.15)] ${on ? "ring-[5px] ring-[#22b573]" : ""}`}>
+          <Rise key={name} show={beat >= 2} delay={i * 0.14} className={`relative flex h-[230px] flex-col items-center justify-center rounded-[24px] bg-white shadow-[0_16px_32px_rgba(6,25,70,0.15)] ${on ? "ring-[5px] ring-[#22b573]" : ""}`}>
             {on && <span className="absolute -top-3 -right-3 flex size-[44px] items-center justify-center rounded-full bg-[#22b573] text-[24px] font-extrabold text-white">✓</span>}
             <img src={asset(logo)} alt="" className="h-[86px] w-[200px] object-contain" />
             <span className="mt-3 text-[24px] font-extrabold text-[#0b1f55]">{name}</span>
@@ -426,7 +429,7 @@ export function LoanShowcaseSlide({ beat }: { beat: number }) {
           </Rise>
         ))}
       </div>
-      <Rise show={beat >= 2} delay={0.5} className="absolute top-[506px] right-10 left-[580px] flex h-[150px] items-center gap-5 rounded-[24px] bg-[linear-gradient(120deg,#0a3a94,#5b21b6)] px-7 text-white shadow-[0_18px_36px_rgba(6,25,70,0.3)]">
+      <Rise show={beat >= 2} delay={0.5} className="absolute top-[460px] right-10 left-[580px] flex h-[140px] items-center gap-5 rounded-[24px] bg-[linear-gradient(120deg,#0a3a94,#5b21b6)] px-7 text-white shadow-[0_18px_36px_rgba(6,25,70,0.3)]">
         <Bank size={72} weight="duotone" className="text-[#ffc43c]" />
         <div>
           <p className="m-0 text-[28px] font-extrabold">Ready to send to 2 banks</p>
@@ -434,7 +437,7 @@ export function LoanShowcaseSlide({ beat }: { beat: number }) {
         </div>
         <span className={`ml-auto !text-[22px] ${GO}`}>Submit loan request →</span>
       </Rise>
-      <p className="absolute top-[674px] left-[580px] m-0 text-[19px] font-extrabold text-[#d9540a]">The portal does not sanction or disburse loans</p>
+      <p className="absolute top-[624px] left-[580px] m-0 text-[19px] font-extrabold text-[#d9540a]">The portal does not sanction or disburse loans</p>
     </Screen>
   )
 }

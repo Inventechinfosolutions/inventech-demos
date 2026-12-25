@@ -1,7 +1,8 @@
-import { SCHEMES, SCHEME_EXAMPLES, SCHEME_GOV_STEPS, SCHEME_HIGHLIGHTS, SCHEME_MSME_STEPS, SCHEME_NOTES, SCHEME_SPLIT } from "@/content/facts"
+import { SCHEMES, SCHEME_EXAMPLES, SCHEME_GOV_STEPS, SCHEME_HIGHLIGHTS, SCHEME_MSME_STEPS, SCHEME_NOTES, SCHEME_SPLIT, SCHEME_STORY } from "@/content/facts"
 import { FinanceReveal } from "@/components/finance"
 import { Banner, ListCards, TakeawayRow } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
+import { StoryStrip } from "@/components/story"
 import { LOGOS } from "@/components/schemes"
 import { asset } from "@/lib/asset"
 import { Bell, Buildings, Factory, GearSix, MagnifyingGlass, NotePencil, ArrowSquareOut, RocketLaunch, Scales, ShareNetwork, Target, UsersThree } from "@/lib/icons"
@@ -24,7 +25,8 @@ export function SchemePublishSlide({ beat }: { beat: number }) {
   const t = SCHEME_SPLIT.publish
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <ListCards cards={SCHEME_GOV_STEPS} icons={[NotePencil, GearSix, ShareNetwork]} beat={beat} y={250} h={620} />
+      <ListCards cards={SCHEME_GOV_STEPS} icons={[NotePencil, GearSix, ShareNetwork]} beat={beat} y={250} h={600} />
+      <StoryStrip step={1} steps={SCHEME_STORY.steps} />
     </RefSlide>
   )
 }
@@ -53,8 +55,9 @@ export function SchemeSearchSlide({ beat }: { beat: number }) {
         })}
       </FinanceReveal>
       <FinanceReveal show={beat >= 3}>
-        <Banner text={ELIGIBILITY.text.replace(/\.$/, "")} y={786} />
+        <Banner text={ELIGIBILITY.text.replace(/\.$/, "")} y={766} />
       </FinanceReveal>
+      <StoryStrip step={2} steps={SCHEME_STORY.steps} />
     </RefSlide>
   )
 }
@@ -68,11 +71,12 @@ export function SchemeMatchSlide({ beat }: { beat: number }) {
   ]
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <ListCards cards={cards} icons={[MagnifyingGlass, Bell, ArrowSquareOut]} beat={beat} y={236} h={520} />
+      <ListCards cards={cards} icons={[MagnifyingGlass, Bell, ArrowSquareOut]} beat={beat} y={232} h={510} />
       <FinanceReveal show={beat >= 4}>
-        <Banner warn text={LIMIT.text.replace(/\.$/, "")} y={772} />
-        <Note text={FINAL.text} y={878} />
+        <Banner warn text={LIMIT.text.replace(/\.$/, "")} y={750} />
+        <Note text={FINAL.text} y={838} />
       </FinanceReveal>
+      <StoryStrip step={3} steps={SCHEME_STORY.steps} />
     </RefSlide>
   )
 }
@@ -91,14 +95,15 @@ export function SchemeListSlide({ beat }: { beat: number }) {
             </p>
           </div>
         ))}
-        <Note text={SCHEMES.examplesMore} y={508} />
+        <Note text={SCHEMES.examplesMore} y={498} />
       </FinanceReveal>
       <FinanceReveal show={beat >= 2}>
-        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(0, 2)} y={580} />
-        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(2, 3)} y={664} />
-        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(3)} y={748} />
-        <Note text={INFO.text} y={852} />
+        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(0, 2)} y={560} />
+        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(2, 3)} y={640} />
+        <TakeawayRow items={SCHEME_HIGHLIGHTS.slice(3)} y={720} />
+        <Note text={INFO.text} y={812} />
       </FinanceReveal>
+      <StoryStrip step={5} steps={SCHEME_STORY.steps} />
     </RefSlide>
   )
 }

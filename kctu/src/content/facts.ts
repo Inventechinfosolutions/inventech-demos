@@ -944,7 +944,8 @@ export const FINANCE = {
 
 /** The finance slide split for presenting. Lists reuse the FINANCE_ data. */
 export const FINANCE_SPLIT = {
-  find: { titleRight: "Finance: Find Options and Check Your Credit", highlight: "For MSMEs", subtitle: "to compare finance options and see their credit report" },
+  find: { titleRight: "Finance: Find a Loan", highlight: "3 steps", subtitle: "to find a loan that suits the business" },
+  credit: { titleRight: "Finance: Check Your Credit", highlight: "4 bureaus", subtitle: "where the MSME can check its credit before applying" },
   apply: {
     titleRight: "Finance: How an MSME Applies for a Loan",
     highlight: "5 steps",
@@ -3140,6 +3141,7 @@ export const RELEASE_TAGS = {
   bdspuse: "Release 2 as per RFP",
   bdsprank: "Release 2 as per RFP",
   finfind: "Release 2 as per RFP",
+  fincredit: "Release 2 as per RFP",
   finapply: "Release 2 as per RFP",
   finafter: "Release 2 as per RFP",
   dirintro: "Release 2 as per RFP",
@@ -3158,7 +3160,7 @@ export const RELEASE_TAGS = {
   mmobile: "Assistant: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3199,10 +3201,11 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "mscheme", label: "Sample: Scheme Search", beats: 3 },
   { id: "schemelist", label: "Schemes: What MSMEs Find", beats: 3 },
   { id: "topic-finance", label: "Topic: Access to Finance", beats: 1 },
-  { id: "finfind", label: "Finance: Find Options", beats: 4 },
+  { id: "finfind", label: "Finance: Find a Loan", beats: 4 },
+  { id: "fincredit", label: "Finance: Check Your Credit", beats: 4 },
   { id: "finapply", label: "Finance: Apply for a Loan", beats: 6 },
-  { id: "finafter", label: "Finance: After You Apply", beats: 5 },
   { id: "mloan", label: "Sample: Loan Application", beats: 3 },
+  { id: "finafter", label: "Finance: After You Apply", beats: 5 },
   { id: "topic-linkages", label: "Topic: Business Linkages and Promotion", beats: 1 },
   { id: "bdspjoin", label: "BDSP: Empanelment", beats: 7 },
   { id: "bdspuse", label: "BDSP: Find and Use", beats: 6 },
@@ -3325,3 +3328,34 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "bdsp", label: "Appendix: BDSP Marketplace", beats: 5 },
   { id: "connect", label: "Appendix: SME Connect", beats: 5 },
 ]
+
+/** One illustrative business followed through the Government Schemes slides. */
+export const SCHEME_STORY = {
+  business: "A small food unit in Mysuru needs a new packing machine",
+  question: "“Which scheme can help us?”",
+  steps: [
+    "Officials publish schemes on the portal",
+    "The food unit searches and narrows the list",
+    "The portal shows schemes that may fit the unit",
+    "This is what the food unit sees",
+    "The unit knows its options and applies on the official portal",
+  ],
+} as const
+
+export const FINANCE_STORY = {
+  business: SCHEME_STORY.business,
+  question: "“Where can we get a loan for the machine?”",
+  steps: [
+    "The food unit looks for equipment finance for its machine",
+    "The unit checks its credit report before applying",
+    "The unit sends one request to the banks it chooses",
+    "This is what the food unit fills in",
+    "The chosen banks get the request and contact the unit",
+  ],
+} as const
+
+/** Separators that open with the story's question. */
+export const DIVIDER_STORIES: Partial<Record<DividerId, { business: string; question: string }>> = {
+  "topic-schemes": SCHEME_STORY,
+  "topic-finance": FINANCE_STORY,
+}
