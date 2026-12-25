@@ -624,6 +624,13 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `asneeds` | 7 — five needs and what the portal does, first-look warning | `src/slides/AssessmentSplitSlides.tsx` |
 | `asapproach` | 8 — five steps with roles, focus areas, outcomes | `src/slides/AssessmentSplitSlides.tsx` |
 | `asleading` | 5 — three practices from other states, first-look warning | `src/slides/AssessmentSplitSlides.tsx` |
+| `mhome` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
+| `mybiz` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
+| `mscheme` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
+| `mloan` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
+| `mmobile` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
+| `dstate` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
+| `ddistrict` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
 | `assessment` | 3 — appendix: title, approach, focus and outcomes | `src/slides/AssessmentSlide.tsx` |
 | `ecomap` | 7 — full ecosystem map | `src/slides/EcosystemSplitSlides.tsx` |
 | `ecogov` | 4 — government chain and five access levels | `src/slides/EcosystemSplitSlides.tsx` |

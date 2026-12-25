@@ -19,6 +19,7 @@ import { SLIDES, type SlideId } from "@/content/facts"
 import { TitleSlide } from "@/slides/TitleSlide"
 import { AssessmentSlide } from "@/slides/AssessmentSlide"
 import { EcosystemGovSlide, EcosystemMapSlide, EcosystemPeopleSlide } from "@/slides/EcosystemSplitSlides"
+import { DistrictShowcaseSlide, HomeShowcaseSlide, LoanShowcaseSlide, MobileShowcaseSlide, MyBusinessShowcaseSlide, SchemeShowcaseSlide, StateShowcaseSlide } from "@/slides/ShowcaseSlides"
 import { ApproachSlide, LeadingSlide, NeedsSlide } from "@/slides/AssessmentSplitSlides"
 import { EcosystemSlide } from "@/slides/EcosystemSlide"
 import { BenefitsSlide } from "@/slides/BenefitsSlide"
@@ -438,6 +439,20 @@ export default function App() {
               <ApproachSlide beat={beat} />
             ) : slide === "asleading" ? (
               <LeadingSlide beat={beat} />
+            ) : slide === "mhome" ? (
+              <HomeShowcaseSlide beat={beat} />
+            ) : slide === "mybiz" ? (
+              <MyBusinessShowcaseSlide beat={beat} />
+            ) : slide === "mscheme" ? (
+              <SchemeShowcaseSlide beat={beat} />
+            ) : slide === "mloan" ? (
+              <LoanShowcaseSlide beat={beat} />
+            ) : slide === "mmobile" ? (
+              <MobileShowcaseSlide beat={beat} />
+            ) : slide === "dstate" ? (
+              <StateShowcaseSlide beat={beat} />
+            ) : slide === "ddistrict" ? (
+              <DistrictShowcaseSlide beat={beat} />
             ) : slide === "assessment" ? (
               <AssessmentSlide beat={beat} />
             ) : (

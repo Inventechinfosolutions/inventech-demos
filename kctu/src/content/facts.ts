@@ -3150,9 +3150,15 @@ export const RELEASE_TAGS = {
   schemesearch: "Eligibility search: Release 2",
   schemematch: "Eligibility search: Release 2",
   insights: "Portal dashboard: Release 2",
+  dstate: "Portal dashboard: Release 2",
+  ddistrict: "Portal dashboard: Release 2",
+  mybiz: "Release 2 as per RFP",
+  mscheme: "Eligibility search: Release 2",
+  mloan: "Release 2 as per RFP",
+  mmobile: "Assistant: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3171,6 +3177,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "cmsflow", label: "Content: Publishing", beats: 7 },
   { id: "cmscontent", label: "Content: What Is Published", beats: 3 },
   { id: "cmstools", label: "Content: Editor Tools", beats: 2 },
+  { id: "mhome", label: "Sample: Home Page", beats: 4 },
   { id: "topic-registration", label: "Topic: Registration and Profile", beats: 1 },
   { id: "regmsme", label: "Registration: MSMEs", beats: 7 },
   { id: "regothers", label: "Registration: Partners & Officers", beats: 3 },
@@ -3180,6 +3187,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "profcreate", label: "Profile: Log In & Details", beats: 3 },
   { id: "profverify", label: "Profile: Verify & Activate", beats: 4 },
   { id: "profmanage", label: "Profile: Manage & Grow", beats: 3 },
+  { id: "mybiz", label: "Sample: My Business", beats: 3 },
   { id: "topic-services", label: "Topic: Services for MSMEs", beats: 1 },
   { id: "hubfirst", label: "Hub: Support, Policies, Industry", beats: 4 },
   { id: "hubsecond", label: "Hub: Quality, Learning, Resources", beats: 4 },
@@ -3188,11 +3196,13 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "schemepublish", label: "Schemes: Publishing", beats: 4 },
   { id: "schemesearch", label: "Schemes: Search & Filter", beats: 4 },
   { id: "schemematch", label: "Schemes: Match to Application", beats: 5 },
+  { id: "mscheme", label: "Sample: Scheme Search", beats: 3 },
   { id: "schemelist", label: "Schemes: What MSMEs Find", beats: 3 },
   { id: "topic-finance", label: "Topic: Access to Finance", beats: 1 },
   { id: "finfind", label: "Finance: Find Options", beats: 4 },
   { id: "finapply", label: "Finance: Apply for a Loan", beats: 6 },
   { id: "finafter", label: "Finance: After You Apply", beats: 5 },
+  { id: "mloan", label: "Sample: Loan Application", beats: 3 },
   { id: "topic-linkages", label: "Topic: Business Linkages and Promotion", beats: 1 },
   { id: "bdspjoin", label: "BDSP: Empanelment", beats: 7 },
   { id: "bdspuse", label: "BDSP: Find and Use", beats: 6 },
@@ -3259,6 +3269,7 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "aiask", label: "AI Assistant: Ask", beats: 4 },
   { id: "aiexample", label: "AI Assistant: Example", beats: 8 },
   { id: "aiguide", label: "AI Assistant: Guidance", beats: 5 },
+  { id: "mmobile", label: "Sample: Mobile and Assistant", beats: 3 },
   { id: "aiexpect", label: "AI Assistant: What to Expect", beats: 4 },
   { id: "topic-integrations", label: "Topic: Government Integrations", beats: 1 },
   { id: "udyam", label: "Login with Udyam", beats: 5 },
@@ -3273,6 +3284,8 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "topic-admin", label: "Topic: Administration", beats: 1 },
   { id: "roles", label: "Roles & Access", beats: 9 },
   { id: "insights", label: "Dashboards & Reports", beats: 7 },
+  { id: "dstate", label: "Sample: State Dashboard", beats: 4 },
+  { id: "ddistrict", label: "Sample: District Dashboard", beats: 3 },
   { id: "security", label: "Security & VAPT", beats: 8 },
   { id: "operations", label: "Platform Operations", beats: 7 },
   { id: "topic-plan", label: "Topic: Implementation Plan", beats: 1 },
