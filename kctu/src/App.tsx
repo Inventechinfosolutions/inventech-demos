@@ -3,6 +3,7 @@ import { ChannelsSlide } from "@/slides/ChannelsSlide"
 import { LibrarySlide } from "@/slides/LibrarySlide"
 import { RecordsSlide } from "@/slides/RecordsSlide"
 import { DividerSlide } from "@/slides/DividerSlide"
+import { ReleasesSlide, SupportSlide } from "@/slides/PlanSplitSlides"
 import { AiAskSlide } from "@/slides/AiAskSlide"
 import { AiExampleSlide } from "@/slides/AiExampleSlide"
 import { AiGuideSlide } from "@/slides/AiGuideSlide"
@@ -216,6 +217,10 @@ export default function App() {
               <RecordsSlide beat={beat} />
             ) : slide === "notifications" ? (
               <NotificationsSlide beat={beat} />
+            ) : slide === "releases" ? (
+              <ReleasesSlide beat={beat} />
+            ) : slide === "support" ? (
+              <SupportSlide beat={beat} />
             ) : slide === "udyam" ? (
               <UdyamSlide beat={beat} />
             ) : slide === "twoway" ? (

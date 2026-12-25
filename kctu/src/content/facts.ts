@@ -3079,6 +3079,30 @@ export const OPERATIONS = {
   uptimeLabel: "uptime to be maintained for the portal, as set in the RFP",
 } as const
 
+export const RELEASES = {
+  titleRight: "Implementation Plan: What Each Release Contains",
+  highlight: "2 releases",
+  subtitle: "as grouped in the RFP’s release plan",
+  cards: [
+    { title: "Release 1", note: "Go-live in week 22", items: ["Information, policies and government services", "Scheme listings and notifications", "Financial institutions and credit score check", "Marketing events, IT tools and onboarding support", "RAMP intervention pages and programme setup", "200 sample DPRs"] },
+    { title: "Release 2", note: "Go-live in week 30", items: ["Registration and login; BDSPs", "Eligible scheme search and portal dashboard", "Circular economy and MSME awards", "SME Connect, directories and credit facilitation", "RAMP events, fund tracking and Brand Karnataka", "AI modules"] },
+  ],
+  note: "The release table does not name a release for integrations, reports or access control",
+} as const
+
+export const SUPPORT = {
+  titleRight: "Implementation Plan: Training and Support",
+  highlight: "Training",
+  subtitle: "and support, from go-live to handover",
+  cards: [
+    { role: "Agency", title: "Manuals", note: "Step-by-step guides\nfor administrators,\nofficials, applicants\nand end users" },
+    { role: "Agency", title: "Training", note: "A capacity-building\nplan each quarter;\nworkshops online\nor in person" },
+    { role: "Agency", title: "Helpdesk", note: "8 AM to 8 PM, Monday\nto Friday and the 1st,\n3rd and 5th Saturdays" },
+    { role: "Agency + KCTU", title: "Handover", note: "Source code, database\nscripts, test cases,\ndocuments and\ntraining material" },
+  ],
+  banner: "Manuals and training are kept up to date as the portal changes",
+} as const
+
 /** Weeks are from the start of the assignment, as in the RFP's schedule of deliverables. */
 export const TIMELINE = {
   titleRight: "Implementation Timeline: Go-Live in Two Releases",
@@ -3366,7 +3390,7 @@ export const RELEASE_TAGS = {
   mmobile: "Assistant: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "journey" | "cms" | "cmswrite" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regofficers" | "regsecurity" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubgrow" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "journey" | "cms" | "cmswrite" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regofficers" | "regsecurity" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubgrow" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict" | "releases" | "support"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3502,8 +3526,10 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "operations", label: "Platform Operations", beats: 7 },
   { id: "topic-plan", label: "Topic: Implementation Plan", beats: 1 },
   { id: "timeline", label: "Implementation Timeline", beats: 9 },
+  { id: "releases", label: "Delivery: What Each Release Has", beats: 4 },
   { id: "aidelivery", label: "Delivery: AI in Our Work", beats: 6 },
   { id: "golive", label: "Delivery: Build to Live", beats: 3 },
+  { id: "support", label: "Delivery: Training & Support", beats: 6 },
   { id: "promises", label: "Delivery: Service Levels", beats: 3 },
   { id: "growth", label: "Delivery: Growth Targets", beats: 3 },
   { id: "meet", label: "Delivery: How We Meet Them", beats: 3 },
