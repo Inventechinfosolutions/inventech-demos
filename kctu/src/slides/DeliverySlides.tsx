@@ -3,7 +3,7 @@ import { motion } from "motion/react"
 import { RolePill } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
 import { Rise, t } from "@/components/showcase"
-import { ArrowRight, ArrowsClockwise, Bell, ChartLineUp, ClipboardText, Database, FileText, Gear, MagnifyingGlass, Monitor, RocketLaunch, ShieldCheck, UsersThree, Wrench, type KctuIcon } from "@/lib/icons"
+import { ArrowRight, ArrowsClockwise, Bell, Calculator, ChartLineUp, CheckCircle, ClipboardText, Code, Database, FileText, Gear, MagnifyingGlass, Monitor, RocketLaunch, ShieldCheck, UsersThree, Wrench, type KctuIcon } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 32, subtitleSize: 24 }
 const TITLE = "Karnataka MSME Portal –"
@@ -159,6 +159,51 @@ export function MeetSlide({ beat }: { beat: number }) {
             {item}
           </span>
         ))}
+      </Rise>
+    </RefSlide>
+  )
+}
+
+export function AiDeliverySlide({ beat }: { beat: number }) {
+  const stages: [KctuIcon, string, string, string, string, string, string][] = [
+    [ClipboardText, "Plan", "Our in-house AI tools", "Break requirements into tasks and a schedule", "Project manager", "#2f7bff", "#0a3fb0"],
+    [Calculator, "Estimate", "Our in-house AI tools", "Size the effort for each module", "Technical lead", "#8b5cf6", "#4f1d9e"],
+    [Code, "Build", "Claude and Cursor", "Help developers write and review code", "Developers and technical lead", "#ff8a3d", "#d9480a"],
+    [FileText, "Document", "Our in-house AI tools", "Draft design documents and manuals", "Team reviewer", "#22b573", "#0a7a48"],
+  ]
+  return (
+    <RefSlide titleLeft={TITLE} titleRight="How AI Speeds Up Our Delivery" subtitle="AI tools at each stage of the work, with a named person checking" layout={LAYOUT}>
+      {stages.map(([Icon, title, tool, help, checker, from, to], i) => {
+        const x = 40 + i * 406
+        return (
+          <Rise key={title} show={beat >= i + 1} className={`absolute flex flex-col items-center overflow-hidden text-center ${CARD}`} style={{ left: x, top: 190, width: 374, height: 596 }}>
+            <div className="relative flex h-[240px] w-full flex-col items-center justify-center overflow-hidden text-white" style={{ background: `linear-gradient(150deg,${from},${to})` }}>
+              <Icon size={210} weight="fill" className="absolute -right-10 -bottom-12 opacity-15" />
+              <span className="flex size-[112px] items-center justify-center rounded-full bg-white/20 ring-4 ring-white/40">
+                <Icon size={66} weight="duotone" />
+              </span>
+              <span className="mt-4 text-[40px] font-extrabold">{title}</span>
+            </div>
+            <span className="mt-7 rounded-full px-5 py-1.5 text-[22px] font-extrabold whitespace-nowrap text-white" style={{ background: to }}>{tool}</span>
+            <p className="m-0 mt-7 h-[100px] px-7 text-[26px] leading-[34px] font-extrabold text-[#0b1f55]">{help}</p>
+            <div className="mt-auto w-full border-t-2 border-dashed border-[#c4d6f0] bg-[#f4f7fc] py-4">
+              <p className="m-0 text-[17px] font-bold text-[#6b7894]">Checked by</p>
+              <p className="m-0 flex items-center justify-center gap-2 text-[22px] font-extrabold text-[#0b1f55]">
+                <CheckCircle size={26} weight="fill" style={{ color: to }} />
+                {checker}
+              </p>
+            </div>
+          </Rise>
+        )
+      })}
+      {[0, 1, 2].map((i) => (
+        <Rise key={i} show={beat >= i + 2} className="absolute z-10 flex size-[56px] items-center justify-center rounded-full bg-white text-[#0a52d6] shadow-[0_8px_18px_rgba(6,25,70,0.3)]" style={{ left: 402 + i * 406, top: 282 }}>
+          <ArrowRight size={30} weight="bold" />
+        </Rise>
+      ))}
+      <Rise show={beat >= 5} className={`absolute flex items-center justify-center gap-5 rounded-[24px] text-[32px] font-extrabold text-white shadow-[0_18px_36px_rgba(6,25,70,0.3)] ${DARK}`} style={{ left: 40, top: 812, width: 1592, height: 96 }}>
+        <UsersThree size={50} weight="fill" className="text-[#ffc43c]" />
+        AI assists; our people review and approve every output
       </Rise>
     </RefSlide>
   )

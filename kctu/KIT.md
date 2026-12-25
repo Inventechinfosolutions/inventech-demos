@@ -632,6 +632,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `mmobile` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
 | `dstate` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
 | `ddistrict` | animated showcase screen, illustrative data | `src/slides/ShowcaseSlides.tsx` |
+| `aidelivery` | 6 — AI tools by delivery stage, with the checker | `src/slides/DeliverySlides.tsx` |
 | `golive` | deployment and service levels | `src/slides/DeliverySlides.tsx` |
 | `promises` | deployment and service levels | `src/slides/DeliverySlides.tsx` |
 | `growth` | deployment and service levels | `src/slides/DeliverySlides.tsx` |

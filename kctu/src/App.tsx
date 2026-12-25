@@ -20,7 +20,7 @@ import { TitleSlide } from "@/slides/TitleSlide"
 import { AssessmentSlide } from "@/slides/AssessmentSlide"
 import { EcosystemGovSlide, EcosystemMapSlide, EcosystemPeopleSlide } from "@/slides/EcosystemSplitSlides"
 import { DistrictShowcaseSlide, HomeShowcaseSlide, LoanShowcaseSlide, MobileShowcaseSlide, MyBusinessShowcaseSlide, SchemeShowcaseSlide, StateShowcaseSlide } from "@/slides/ShowcaseSlides"
-import { GoLiveSlide, GrowthSlide, MeetSlide, PromisesSlide } from "@/slides/DeliverySlides"
+import { AiDeliverySlide, GoLiveSlide, GrowthSlide, MeetSlide, PromisesSlide } from "@/slides/DeliverySlides"
 import { ApproachSlide, LeadingSlide, NeedsSlide } from "@/slides/AssessmentSplitSlides"
 import { EcosystemSlide } from "@/slides/EcosystemSlide"
 import { BenefitsSlide } from "@/slides/BenefitsSlide"
@@ -454,6 +454,8 @@ export default function App() {
               <StateShowcaseSlide beat={beat} />
             ) : slide === "ddistrict" ? (
               <DistrictShowcaseSlide beat={beat} />
+            ) : slide === "aidelivery" ? (
+              <AiDeliverySlide beat={beat} />
             ) : slide === "golive" ? (
               <GoLiveSlide beat={beat} />
             ) : slide === "promises" ? (
