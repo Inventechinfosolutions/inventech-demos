@@ -111,3 +111,4 @@ export { PencilSimpleLine } from "@phosphor-icons/react/dist/csr/PencilSimpleLin
 export { ArrowUUpLeft } from "@phosphor-icons/react/dist/csr/ArrowUUpLeft"
 export { Calculator } from "@phosphor-icons/react/dist/csr/Calculator"
 export { Code } from "@phosphor-icons/react/dist/csr/Code"
+export { Gauge } from "@phosphor-icons/react/dist/csr/Gauge"

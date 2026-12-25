@@ -256,7 +256,7 @@ export function MyBusinessShowcaseSlide({ beat }: { beat: number }) {
   const schemes: [KctuIcon, string, string, string, string][] = [
     [Coins, "CGTMSE", "Collateral-free loan guarantee", "#2f7bff", "#0a3fb0"],
     [Factory, "MSE-CDP", "Cluster development", "#8b5cf6", "#4f1d9e"],
-    [Storefront, "PMEGP", "New manufacturing units", "#22b573", "#0a7a48"],
+    [Storefront, "PM MUDRA", "Loans for micro enterprises", "#22b573", "#0a7a48"],
   ]
   const requests: [string, string, number, string][] = [
     ["Loan request", "Sent to 2 banks", 2, "#0a52d6"],

@@ -419,10 +419,26 @@ export const CMS_SPLIT = {
       { role: "Publisher", title: "Publish or\nSchedule", note: "Publishes now or\non a future date;\ncan unpublish" },
       { role: "Publisher", title: "Maintain", note: "Revises, updates,\narchives or restores\nearlier versions" },
     ],
-    banner: "Portal Admin manages users, roles, workflows and settings",
+    banner: "Site Admin manages users, roles, workflows and settings",
   },
   content: { titleRight: "Content Management: What Gets Published", highlight: "20 microsites", subtitle: "and seven types of content, managed in one system" },
-  tools: { titleRight: "Content Management: Tools for the Editors", highlight: "6 tools", subtitle: "that help the content team publish with confidence" },
+  tools: { titleRight: "Content Management: Tools for the Editors", highlight: "9 tools", subtitle: "to create, publish and measure with confidence",
+    groups: [
+      { title: "Create", items: [["Media repository", "Manage images, videos, audio and documents"], ["English & Kannada", "Multilingual content"], ["Responsive preview", "Preview on desktop, tablet and mobile"]] },
+      { title: "Publish", items: [["Publication scheduling", "Publish now or later, and auto-expire"], ["Content versioning", "Restore earlier versions; files kept at least two years"], ["Sharing", "Syndication to other platforms and social media"]] },
+      { title: "Measure and comply", items: [["Content analytics", "View page usage and engagement"], ["SEO tools", "Meta tags, XML sitemaps and page addresses"], ["GIGW checks", "Automated checks against government website guidelines"]] },
+    ],
+  },
+  write: { titleRight: "Content Management: Content We Write for You", highlight: "English & Kannada", subtitle: "content for every page and microsite",
+    cards: [
+      { role: "Our team", title: "Write", note: "Original pages,\narticles and blogs\non MSMEs, with\nphotos and video" },
+      { role: "Our team + KCTU", title: "Review", note: "Edited, checked for\nplagiarism and\nfinalised in English" },
+      { role: "Our team", title: "Translate", note: "Kannada in 5 working\ndays for 5,000 words,\n2 more days for each\nextra 5,000" },
+      { role: "Publisher", title: "Publish and\nRefresh", note: "On the portal and\nsocial media, with\nregular updates" },
+    ],
+    banner: "Getting started: we move content from the previous website",
+    takeaways: ["Training for content creators and administrators", "User manuals and documentation"],
+  },
 } as const
 
 export const CMS_CONTENT_TYPES = [
@@ -525,7 +541,7 @@ export const ACCESS_CATEGORIES = [
       "Verify mobile / email OTP",
       "Access the portal",
     ],
-    note: "Examples: Implementation Agency (IA), Business Development Service Provider (BDSP), Bank, Anchor Unit, Recycler, Industry Association, Academic Institution.",
+    note: "Examples: Implementation Agency (IA), Business Development Service Provider (BDSP), Bank, Anchor Unit, Recycler, Industry Association, Academic Institution, R&D Institution and others.",
   },
   {
     id: "officer",
@@ -572,19 +588,24 @@ export const REGISTRATION = {
     ],
   },
   others: {
-    titleRight: "Registration: Partners and Government Officers",
-    highlight: "Two more",
-    subtitle: "ways in: for partner organisations and for government officers",
+    titleRight: "Registration: Partner Organisations",
+    highlight: "Partners",
+    subtitle: "register once, then log in with mobile or email",
+    returning: { title: "Already Registered", subtitle: "(Returning partners)", steps: ["Enter mobile number or email ID", "Receive OTP on mobile and email", "Verify OTP and log in"], note: "Partners then update their profile and see the dashboards and reports for their category." },
+  },
+  officers: {
+    titleRight: "Registration: Government Officers",
+    highlight: "Officers",
+    subtitle: "log in securely and manage users",
+    tasksHead: "What authorised officers can do",
+    tasks: ["Add and update official profiles", "Reset passwords and set users active or inactive", "Create logins for other stakeholders"],
   },
   security: {
-    titleRight: "Registration: Secure Access and User Management",
-    highlight: "Secure",
-    subtitle: "login, with access set by role",
-  },
-  gets: {
-    titleRight: "Registration: What Every User Gets",
+    titleRight: "Registration: One Login, Kept Safe",
     highlight: "One login",
     subtitle: "opens the portal, with a digital QR identity",
+    takeaways: [["Quick and secure onboarding", "Single, unified login", "Trusted MSME data from Udyam"], ["User management: create, update, activate / deactivate", "Profile sync with Udyam"]],
+    privacy: "User data is protected under data protection and privacy rules",
   },
 } as const
 
@@ -725,9 +746,23 @@ export const PROFILE = {
 
 /** The business profile slide split for presenting. Lists reuse the PROFILE_ data. */
 export const PROFILE_SPLIT = {
-  create: { titleRight: "Business Profile: Log In and Add Your Details", highlight: "2 steps", subtitle: "for the MSME to start its business profile" },
+  create: { titleRight: "Business Profile: Create and Complete It", highlight: "4 steps", subtitle: "from the representative's login to a complete profile" },
   verify: { titleRight: "Business Profile: Verification and Activation", highlight: "5 checks", subtitle: "by the portal before a profile goes live" },
   manage: { titleRight: "Business Profile: Manage It and Get Discovered", highlight: "Get found", subtitle: "through search, matchmaking and buyer enquiries" },
+  steps: [
+    { role: "MSME", title: "Representative\nLogs In", note: "Registered business\nrepresentative uses\nUdyam number and OTP" },
+    { role: "Portal + Udyam", title: "Udyam Data\nFills In", note: "Enterprise details\narrive from Udyam" },
+    { role: "MSME", title: "Adds the\nRest", note: "Completes what Udyam\ndoes not provide" },
+    { role: "Portal", title: "Shows\nProgress", note: "Completeness meter\nand reminders" },
+  ],
+  fromUdyam: { title: "Filled from Udyam", items: ["Enterprise Information", "Sector & Sub-sector", "Location (Plant / Office)", "Turnover & Employee Count"] },
+  byMsme: { title: "Added by the MSME", items: ["Products / Services", "Export Status", "Certifications (e.g., ISO, BIS)"] },
+  mappingNote: "Fields filled from Udyam are confirmed during data mapping",
+  groups: [
+    { role: "MSME", title: "Keep It Complete", items: ["Completeness meter with automated reminders", "Update details and see history", "Activate or deactivate it", "Admin sets required fields"] },
+    { role: "Portal", title: "Get Discovered", items: ["Search by sector, location and more", "Matchmaking with buyers and partners", "Suggests relevant schemes and opportunities"] },
+    { role: "Portal", title: "Build Trust", items: ["Feedback ratings from partners and buyers", "Average response time", "Last active date"] },
+  ],
 } as const
 
 export const PROFILE_DETAILS = [
@@ -3125,8 +3160,8 @@ export const RELEASE_TAGS = {
   access: "Release 2 as per RFP",
   regmsme: "Release 2 as per RFP",
   regothers: "Release 2 as per RFP",
+  regofficers: "Release 2 as per RFP",
   regsecurity: "Release 2 as per RFP",
-  reggets: "Release 2 as per RFP",
   products: "Release 2 as per RFP",
   productshow: "Release 2 as per RFP",
   udyam: "Release 2 as per RFP",
@@ -3160,7 +3195,7 @@ export const RELEASE_TAGS = {
   mmobile: "Assistant: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "journey" | "cms" | "cmswrite" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regofficers" | "regsecurity" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3175,19 +3210,20 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "bengets", label: "Benefits: What MSMEs Get", beats: 6 },
   { id: "journey", label: "MSME Journey", beats: 9 },
   { id: "topic-cms", label: "Topic: Content Management", beats: 1 },
+  { id: "cmswrite", label: "Content: We Write It", beats: 6 },
   { id: "cmsflow", label: "Content: Publishing", beats: 7 },
   { id: "cmscontent", label: "Content: What Is Published", beats: 3 },
-  { id: "cmstools", label: "Content: Editor Tools", beats: 2 },
+  { id: "cmstools", label: "Content: Editor Tools", beats: 4 },
   { id: "mhome", label: "Sample: Home Page", beats: 4 },
   { id: "topic-registration", label: "Topic: Registration and Profile", beats: 1 },
   { id: "regmsme", label: "Registration: MSMEs", beats: 7 },
-  { id: "regothers", label: "Registration: Partners & Officers", beats: 3 },
-  { id: "regsecurity", label: "Registration: Secure Access", beats: 3 },
-  { id: "reggets", label: "Registration: What Users Get", beats: 3 },
+  { id: "regothers", label: "Registration: Partners", beats: 3 },
+  { id: "regofficers", label: "Registration: Officers", beats: 3 },
+  { id: "regsecurity", label: "Registration: One Safe Login", beats: 4 },
   { id: "topic-profile", label: "Topic: MSME Business Profile", beats: 1 },
-  { id: "profcreate", label: "Profile: Log In & Details", beats: 3 },
+  { id: "profcreate", label: "Profile: Create & Complete", beats: 6 },
   { id: "profverify", label: "Profile: Verify & Activate", beats: 4 },
-  { id: "profmanage", label: "Profile: Manage & Grow", beats: 3 },
+  { id: "profmanage", label: "Profile: Manage & Grow", beats: 5 },
   { id: "mybiz", label: "Sample: My Business", beats: 3 },
   { id: "topic-services", label: "Topic: Services for MSMEs", beats: 1 },
   { id: "hubfirst", label: "Hub: Support, Policies, Industry", beats: 4 },

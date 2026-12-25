@@ -65,11 +65,11 @@ import { RolesSlide } from "@/slides/RolesSlide"
 import { SecuritySlide } from "@/slides/SecuritySlide"
 import { TimelineSlide } from "@/slides/TimelineSlide"
 import { ProductShowSlide, ProductsSlide } from "@/slides/ProductsSlide"
-import { RegGetsSlide, RegMsmeSlide, RegOthersSlide, RegSecuritySlide } from "@/slides/RegistrationSlides"
+import { RegOfficersSlide, RegMsmeSlide, RegOthersSlide, RegSecuritySlide } from "@/slides/RegistrationSlides"
 import { SchemeListSlide, SchemeMatchSlide, SchemePublishSlide, SchemeSearchSlide } from "@/slides/SchemeSplitSlides"
 import { DirectoryAdminSlide, DirectoryIntroSlide, DirectoryJoinSlide, DirectoryPairsSlide, DirectorySearchSlide } from "@/slides/DirectorySplitSlides"
 import { BenefitGetsSlide, JourneySlide } from "@/slides/BenefitSplitSlides"
-import { CmsContentSlide, CmsFlowSlide, CmsToolsSlide } from "@/slides/CmsSplitSlides"
+import { CmsContentSlide, CmsFlowSlide, CmsToolsSlide, CmsWriteSlide } from "@/slides/CmsSplitSlides"
 import { ProfileCreateSlide, ProfileManageSlide, ProfileVerifySlide } from "@/slides/ProfileSplitSlides"
 import { HubFirstSlide, HubSecondSlide, HubUseSlide } from "@/slides/HubSplitSlides"
 import { FinanceAfterSlide, FinanceApplySlide, FinanceCreditSlide, FinanceFindSlide } from "@/slides/FinanceSplitSlides"
@@ -316,8 +316,8 @@ export default function App() {
               <RegOthersSlide beat={beat} />
             ) : slide === "regsecurity" ? (
               <RegSecuritySlide beat={beat} />
-            ) : slide === "reggets" ? (
-              <RegGetsSlide beat={beat} />
+            ) : slide === "regofficers" ? (
+              <RegOfficersSlide beat={beat} />
             ) : slide === "schemepublish" ? (
               <SchemePublishSlide beat={beat} />
             ) : slide === "schemesearch" ? (
@@ -340,6 +340,8 @@ export default function App() {
               <BenefitGetsSlide beat={beat} />
             ) : slide === "journey" ? (
               <JourneySlide beat={beat} />
+            ) : slide === "cmswrite" ? (
+              <CmsWriteSlide beat={beat} />
             ) : slide === "cmsflow" ? (
               <CmsFlowSlide beat={beat} />
             ) : slide === "cmscontent" ? (

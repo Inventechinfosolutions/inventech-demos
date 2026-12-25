@@ -684,10 +684,10 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `insights` | 7 — title, one step per click, figures | `src/slides/InsightsSlide.tsx` |
 | `security` | 8 — title, one test stage per click, commitment | `src/slides/SecuritySlide.tsx` |
 | `operations` | 7 — title, one activity per click, takeaways | `src/slides/OperationsSlide.tsx` |
-| `regmsme` | 7 — registration split, MSME steps | `src/slides/RegistrationSlides.tsx` |
-| `regothers` | 3 — registration split, partners and officers | `src/slides/RegistrationSlides.tsx` |
-| `regsecurity` | 3 — registration split, secure access | `src/slides/RegistrationSlides.tsx` |
-| `reggets` | 3 — registration split, what users get | `src/slides/RegistrationSlides.tsx` |
+| `regmsme` | 7 — MSME sign-up with a registered / not registered fork | `src/slides/RegistrationSlides.tsx` |
+| `regothers` | 3 — partners, first time and returning | `src/slides/RegistrationSlides.tsx` |
+| `regofficers` | 3 — officer login and user tasks | `src/slides/RegistrationSlides.tsx` |
+| `regsecurity` | 4 — sign-in safeguards, what users get, privacy | `src/slides/RegistrationSlides.tsx` |
 | `schemepublish` | 4 — schemes split, publishing | `src/slides/SchemeSplitSlides.tsx` |
 | `schemesearch` | 4 — schemes split, search and filters | `src/slides/SchemeSplitSlides.tsx` |
 | `schemematch` | 5 — schemes split, match to application | `src/slides/SchemeSplitSlides.tsx` |
@@ -736,12 +736,13 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `dprfit` | 4 — AI DPR: standards and outcomes | `src/slides/DprSplitSlides.tsx` |
 | `bengets` | 3 — benefits grid | `src/slides/BenefitSplitSlides.tsx` |
 | `journey` | 8 — end-to-end MSME journey | `src/slides/BenefitSplitSlides.tsx` |
+| `cmswrite` | 6 — content writing and Kannada translation flow, migration and training | `src/slides/CmsSplitSlides.tsx` |
 | `cmsflow` | 7 — content management split, publishing | `src/slides/CmsSplitSlides.tsx` |
 | `cmscontent` | 3 — content management split, types and microsites | `src/slides/CmsSplitSlides.tsx` |
-| `cmstools` | 2 — content management split, editor tools | `src/slides/CmsSplitSlides.tsx` |
-| `profcreate` | 3 — business profile split, log in and details | `src/slides/ProfileSplitSlides.tsx` |
+| `cmstools` | 4 — nine editor tools in three groups | `src/slides/CmsSplitSlides.tsx` |
+| `profcreate` | 6 — four-step flow, then Udyam-filled and MSME-added fields | `src/slides/ProfileSplitSlides.tsx` |
 | `profverify` | 4 — business profile split, checks and activation | `src/slides/ProfileSplitSlides.tsx` |
-| `profmanage` | 3 — business profile split, features and outcomes | `src/slides/ProfileSplitSlides.tsx` |
+| `profmanage` | 5 — keep complete, get discovered, build trust, then outcomes | `src/slides/ProfileSplitSlides.tsx` |
 | `hubfirst` | 4 — service hub split, support, policies, industry | `src/slides/HubSplitSlides.tsx` |
 | `hubsecond` | 4 — service hub split, quality, learning, resources | `src/slides/HubSplitSlides.tsx` |
 | `hubuse` | 5 — service hub split, how an MSME uses it | `src/slides/HubSplitSlides.tsx` |

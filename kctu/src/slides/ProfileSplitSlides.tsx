@@ -1,19 +1,15 @@
-import { PROFILE, PROFILE_CAPABILITIES, PROFILE_CHECKS, PROFILE_DETAILS, PROFILE_INTEGRATIONS, PROFILE_OUTCOMES, PROFILE_SPLIT } from "@/content/facts"
+import type { ReactNode } from "react"
+import { PROFILE, PROFILE_CHECKS, PROFILE_INTEGRATIONS, PROFILE_OUTCOMES, PROFILE_SPLIT } from "@/content/facts"
 import { FinanceReveal } from "@/components/finance"
-import { RolePill, TakeawayRow } from "@/components/flow"
+import { FlowCards, ListCards, RolePill } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
-import { ArrowsClockwise, Bell, Buildings, CheckCircle, Certificate, Envelope, Factory, Globe, IdentificationCard, Key, ListChecks, MagnifyingGlass, MapPin, ShieldCheck, SlidersHorizontal, Star, Tag, ToggleRight, Users, XCircle, type KctuIcon } from "@/lib/icons"
+import { Pop } from "@/components/showcase"
+import { ArrowsClockwise, Buildings, CheckCircle, Database, Envelope, Gauge, IdentificationCard, Key, ListChecks, MagnifyingGlass, ShieldCheck, Star, WarningCircle, XCircle, type KctuIcon } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 34, subtitleSize: 26 }
 const TITLE = "Karnataka MSME Portal –"
-const DETAIL_ICONS = [Buildings, Factory, Tag, Users, MapPin, Globe, Certificate]
 const CHECK_ICONS = [ShieldCheck, ListChecks, IdentificationCard, Buildings, Envelope]
-const FEATURE_ICONS = [CheckCircle, Bell, SlidersHorizontal, ArrowsClockwise, MagnifyingGlass, Star, ToggleRight]
-
-/** One line of a label stored with line breaks for the dense slide. */
-const flat = (text: string) => text.replace(/\n/g, " ")
-
-function Tile({ x, y, w, h, color, icon: Icon, title, body }: { x: number; y: number; w: number; h: number; color: string; icon: KctuIcon; title: string; body?: string }) {
+function Tile({ x, y, w, h, color, icon: Icon, title, body, footer }: { x: number; y: number; w: number; h: number; color: string; icon: KctuIcon; title: string; body?: string; footer?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 rounded-[28px] bg-white px-3 text-center shadow-[0_14px_34px_rgba(11,31,85,0.10)]" style={{ ...at(x, y, w, h), borderTop: `8px solid ${color}` }}>
       <span className="flex size-[84px] shrink-0 items-center justify-center rounded-full" style={{ background: `${color}14`, color }}>
@@ -21,6 +17,7 @@ function Tile({ x, y, w, h, color, icon: Icon, title, body }: { x: number; y: nu
       </span>
       <p className="m-0 text-[24px] leading-[29px] font-extrabold text-[#0b1f55]">{title}</p>
       {body && <p className="m-0 text-[19px] leading-[24px] font-semibold text-[#4a5a78]">{body}</p>}
+      {footer}
     </div>
   )
 }
@@ -35,18 +32,37 @@ function Step({ y, role, text, icon: Icon }: { y: number; role: string; text: st
   )
 }
 
+const STEP_ICONS = [Key, Database, ListChecks, Gauge]
+const GROUP_ICONS = [ArrowsClockwise, MagnifyingGlass, Star]
+
+function FieldGroup({ x, w, color, title, items }: { x: number; w: number; color: string; title: string; items: readonly string[] }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 rounded-[28px] bg-white px-5 shadow-[0_14px_34px_rgba(11,31,85,0.10)]" style={{ ...at(x, 642, w, 216), borderTop: `8px solid ${color}` }}>
+      <p className="m-0 text-[28px] font-extrabold" style={{ color }}>{title}</p>
+      <div className="flex flex-wrap justify-center gap-3">
+        {items.map((item) => (
+          <span key={item} className="rounded-full px-5 py-2 text-[21px] font-bold whitespace-nowrap text-[#0b1f55]" style={{ background: `${color}14` }}>
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function ProfileCreateSlide({ beat }: { beat: number }) {
   const t = PROFILE_SPLIT.create
+  const { steps, fromUdyam, byMsme, mappingNote } = PROFILE_SPLIT
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <FinanceReveal show={beat >= 1}>
-        <Step y={244} role="MSME" icon={Key} text="1. Logs in with the Udyam number and OTP" />
-      </FinanceReveal>
-      <FinanceReveal show={beat >= 2}>
-        <Step y={338} role="MSME" icon={ListChecks} text={`2. ${PROFILE.createLead.replace("Enter and complete your MSME enterprise details", "Enters and completes its enterprise details")}`} />
-        {PROFILE_DETAILS.map((item, i) => (
-          <Tile key={item} x={i < 4 ? 60 + i * 394 : 257 + (i - 4) * 394} y={446 + (i < 4 ? 0 : 228)} w={370} h={208} color={["#0a4296", "#4f1d9e", "#15700d", "#d9540a"][i % 4]} icon={DETAIL_ICONS[i]} title={item} />
-        ))}
+      <FlowCards cards={steps} icons={STEP_ICONS} beat={beat} y={244} h={378} />
+      <FinanceReveal show={beat >= 5}>
+        <FieldGroup x={60} w={820} color="#0a4296" title={fromUdyam.title} items={fromUdyam.items} />
+        <FieldGroup x={904} w={708} color="#15700d" title={byMsme.title} items={byMsme.items} />
+        <p className="m-0 flex items-center justify-center gap-3 text-[22px] font-bold text-[#b23f00]" style={at(60, 874, 1552, 40)}>
+          <WarningCircle size={28} weight="fill" />
+          {mappingNote}
+        </p>
       </FinanceReveal>
     </RefSlide>
   )
@@ -63,11 +79,19 @@ export function ProfileVerifySlide({ beat }: { beat: number }) {
       <FinanceReveal show={beat >= 1}>
         <Step y={240} role="Portal" icon={ShieldCheck} text={PROFILE.verifyLead.replace("System validates your", "Validates the").replace("your ", "")} />
         {PROFILE_CHECKS.map((item, i) => (
-          <Tile key={item.id} x={60 + i * 314} y={336} w={296} h={230} color="#0a4296" icon={CHECK_ICONS[i]} title={item.title} body={item.note} />
+          <Tile key={item.id} x={60 + i * 314} y={332} w={296} h={258} color={beat >= 2 ? "#15700d" : "#0a4296"} icon={CHECK_ICONS[i]} title={item.title} body={item.note} footer={<span className="block h-[44px]" />} />
         ))}
       </FinanceReveal>
+      {PROFILE_CHECKS.map((item, i) => (
+        <Pop key={item.id} show={beat >= 2} delay={0.2 + i * 0.35} className="flex items-center justify-center" style={at(60 + i * 314, 532, 296, 48)}>
+          <span className="flex items-center gap-2 rounded-full bg-[#15800d] px-5 py-1.5 text-[22px] font-extrabold text-white shadow-[0_8px_18px_rgba(21,128,13,0.35)]">
+            <CheckCircle size={30} weight="fill" />
+            Validated
+          </span>
+        </Pop>
+      ))}
       <FinanceReveal show={beat >= 2}>
-        <p className="m-0 flex items-center justify-center text-[24px] font-bold text-[#4a5a78]" style={at(60, 582, 1552, 40)}>
+        <p className="m-0 flex items-center justify-center text-[24px] font-bold text-[#4a5a78]" style={at(60, 598, 1552, 36)}>
           Checked against: {PROFILE_INTEGRATIONS.map((item) => `${item.name} ${item.note}`).join("  •  ")}
         </p>
       </FinanceReveal>
@@ -89,18 +113,16 @@ export function ProfileVerifySlide({ beat }: { beat: number }) {
 
 export function ProfileManageSlide({ beat }: { beat: number }) {
   const t = PROFILE_SPLIT.manage
-  const outcomes = PROFILE_OUTCOMES.map((item) => item.label)
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <FinanceReveal show={beat >= 1}>
-        {PROFILE_CAPABILITIES.map((item, i) => (
-          <Tile key={item.id} x={i < 4 ? 60 + i * 394 : 257 + (i - 4) * 394} y={244 + (i < 4 ? 0 : 214)} w={370} h={198} color={["#0a4296", "#4f1d9e", "#15700d", "#d9540a"][i % 4]} icon={FEATURE_ICONS[i]} title={flat(item.title)} body={item.note} />
-        ))}
-      </FinanceReveal>
-      <FinanceReveal show={beat >= 2}>
-        <TakeawayRow items={outcomes.slice(0, 2)} y={690} />
-        <TakeawayRow items={outcomes.slice(2, 4)} y={776} />
-        <TakeawayRow items={outcomes.slice(4)} y={862} />
+      <ListCards cards={PROFILE_SPLIT.groups} icons={GROUP_ICONS} beat={beat} y={240} h={552} arrows={false} />
+      <FinanceReveal show={beat >= 4}>
+        <div className="flex flex-col items-center justify-center gap-1 rounded-[24px] bg-[#eef5fe] ring-2 ring-[#c4dbf5]" style={at(60, 806, 1552, 122)}>
+          <p className="m-0 text-[22px] font-extrabold text-[#0a4296]">{PROFILE.outcomes}</p>
+          {[PROFILE_OUTCOMES.slice(0, 3), PROFILE_OUTCOMES.slice(3)].map((row) => (
+            <p key={row[0].id} className="m-0 text-[24px] leading-[32px] font-bold whitespace-nowrap text-[#0b1f55]">{row.map((item) => item.label).join("  •  ")}</p>
+          ))}
+        </div>
       </FinanceReveal>
     </RefSlide>
   )
