@@ -716,9 +716,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `propsubmit` | 5 — proposals: submitting | `src/slides/ProposalSplitSlides.tsx` |
 | `propverify` | 5 — proposals: DIC verification | `src/slides/ProposalSplitSlides.tsx` |
 | `proporder` | 6 — proposals: work order to implementation | `src/slides/ProposalSplitSlides.tsx` |
-| `evplan` | 5 — events: planning the calendar | `src/slides/EventsSplitSlides.tsx` |
-| `evpublish` | 5 — events: publishing | `src/slides/EventsSplitSlides.tsx` |
-| `evjoin` | 5 — events: registering (illustrative screen) | `src/slides/EventsSplitSlides.tsx` |
+| `evplan` | 5 — events: planning the calendar (state/district/taluk, officials' training row) | `src/slides/EventsSplitSlides.tsx` |
+| `evpublish` | 5 — events: publishing (proposal → work order → event strip) | `src/slides/EventsSplitSlides.tsx` |
+| `evjoin` | 5 — events: registering (illustrative screen with filters, mode, seats) | `src/slides/EventsSplitSlides.tsx` |
 | `exattend` | 6 — event execution: attendance | `src/slides/ExecutionSplitSlides.tsx` |
 | `exafter` | 4 — event execution: certificates and feedback | `src/slides/ExecutionSplitSlides.tsx` |
 | `exrecords` | 5 — event execution: records and reports | `src/slides/ExecutionSplitSlides.tsx` |
