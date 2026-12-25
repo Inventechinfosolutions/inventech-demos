@@ -757,7 +757,8 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `conflow` | 7 — SME Connect split, six steps | `src/slides/ConnectSplitSlides.tsx` |
 | `conresults` | 3 — SME Connect split, examples and outcomes | `src/slides/ConnectSplitSlides.tsx` |
 | `conrules` | 3 — SME Connect split, trust and rules | `src/slides/ConnectSplitSlides.tsx` |
-| `products` | 9 — title, one product step per click, note, takeaways | `src/slides/ProductsSlide.tsx` |
+| `products` | 5 — identify, onboard and apply, note, notifications | `src/slides/ProductsSlide.tsx` |
+| `productshow` | 5 — display, discover and review, export | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |
 | `StoryStrip` | Follows one illustrative business across a topic (Government Schemes, Access to Finance, SME Connect) | `src/components/story.tsx` |

@@ -64,7 +64,7 @@ import { OperationsSlide } from "@/slides/OperationsSlide"
 import { RolesSlide } from "@/slides/RolesSlide"
 import { SecuritySlide } from "@/slides/SecuritySlide"
 import { TimelineSlide } from "@/slides/TimelineSlide"
-import { ProductsSlide } from "@/slides/ProductsSlide"
+import { ProductShowSlide, ProductsSlide } from "@/slides/ProductsSlide"
 import { RegGetsSlide, RegMsmeSlide, RegOthersSlide, RegSecuritySlide } from "@/slides/RegistrationSlides"
 import { SchemeListSlide, SchemeMatchSlide, SchemePublishSlide, SchemeSearchSlide } from "@/slides/SchemeSplitSlides"
 import { DirectoryAdminSlide, DirectoryIntroSlide, DirectoryJoinSlide, DirectoryPairsSlide, DirectorySearchSlide } from "@/slides/DirectorySplitSlides"
@@ -306,6 +306,8 @@ export default function App() {
               <RampStepsSlide beat={beat} />
             ) : slide === "ramp" ? (
               <RampSlide beat={beat} />
+            ) : slide === "productshow" ? (
+              <ProductShowSlide beat={beat} />
             ) : slide === "products" ? (
               <ProductsSlide beat={beat} />
             ) : slide === "regmsme" ? (

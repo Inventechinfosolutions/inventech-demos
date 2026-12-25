@@ -1821,19 +1821,21 @@ export const BRAND_SPLIT = {
 } as const
 
 export const BRAND_PRODUCTS = {
-  titleRight: "Brand Karnataka: From ODOP Product to Public Showcase",
-  highlight: "31 ODOP",
-  subtitle: "products (One District One Product) under one brand",
-  cards: [
+  list: { titleRight: "Brand Karnataka: Getting a Product Listed", highlight: "31 ODOP", subtitle: "products (One District One Product) under one brand" },
+  show: { titleRight: "Brand Karnataka: Showcasing the Product", highlight: "Public", subtitle: "can find approved units and their products" },
+  listCards: [
     { role: "Department", title: "Identify", note: "Department users\nand invited external\nusers pick products" },
     { role: "Department", title: "Onboard", note: "Onboarding tasks,\nprogress updates\nand document\nuploads" },
     { role: "MSME", title: "Apply", note: "A form per product\ntype, open for set\ndates, with known\ndetails filled in" },
+  ],
+  showCards: [
     { role: "Portal", title: "Display", note: "Approved units\nand products shown\nby category" },
     { role: "Public", title: "Discover", note: "Public view with\nQR codes, and\nproduct or unit\nsearch" },
     { role: "Department", title: "Review", note: "Feedback, surveys,\ndashboards\nand reports" },
   ],
   banner: "Traditional art, craft and culture products are included along with ODOP",
-  takeaways: ["Automatic notifications", "SMS, email and WhatsApp", "Export to PDF, Excel, CSV and JSON"],
+  listTakeaways: ["Automatic notifications", "SMS, email and WhatsApp"],
+  showTakeaways: ["Export to PDF, Excel, CSV and JSON"],
 } as const
 
 export const BRAND_PILLARS = [
@@ -3129,6 +3131,7 @@ export const RELEASE_TAGS = {
   regsecurity: "Release 2 as per RFP",
   reggets: "Release 2 as per RFP",
   products: "Release 2 as per RFP",
+  productshow: "Release 2 as per RFP",
   udyam: "Release 2 as per RFP",
   proposal: "Release 2 as per RFP",
   execution: "Release 2 as per RFP",
@@ -3160,7 +3163,7 @@ export const RELEASE_TAGS = {
   mmobile: "Assistant: Release 2",
 } as const
 
-export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
+export type SlideId = "title" | "asneeds" | "asapproach" | "asleading" | "assessment" | "ecomap" | "ecogov" | "ecopeople" | "ecosystem" | "benefits" | "bengets" | "benvisit" | "journey" | "cms" | "cmsflow" | "cmscontent" | "cmstools" | "access" | "regmsme" | "regothers" | "regsecurity" | "reggets" | "profile" | "profcreate" | "profverify" | "profmanage" | "hub" | "hubfirst" | "hubsecond" | "hubuse" | "schemes" | "schemepublish" | "schemesearch" | "schemematch" | "schemelist" | "finance" | "finfind" | "fincredit" | "finapply" | "finafter" | "bdsp" | "bdspjoin" | "bdspuse" | "bdsprank" | "connect" | "conwho" | "conflow" | "conresults" | "conrules" | "directories" | "dirintro" | "dirpairs" | "dirjoin" | "dirsearch" | "diradmin" | "ceidea" | "celist" | "cerecycler" | "cemonitor" | "circular" | "awsetup" | "awapply" | "awjudge" | "awreport" | "awards" | "bkwhy" | "bkcycle" | "bktools" | "brand" | "products" | "productshow" | "rampall" | "rampoffer" | "rampbuild" | "ramptargets" | "rampsteps" | "ramp" | "propsubmit" | "propverify" | "proporder" | "proposal" | "evplan" | "evpublish" | "evjoin" | "events" | "exattend" | "exafter" | "exrecords" | "execution" | "fundrelease" | "fundspend" | "fundview" | "tracker" | "formbuild" | "formadapt" | "formcollect" | "forms" | "fbgive" | "fbraise" | "fblearn" | "grievance" | "dprwhen" | "dprflow" | "dprfit" | "dpr" | "assistant" | "integrations" | "notifications" | "admin" | "roles" | "insights" | "security" | "operations" | "timeline" | "udyam" | "twoway" | "platforms" | "gains" | DividerId | "alerts" | "channels" | "library" | "records" | "aiask" | "aiexample" | "aiguide" | "aiexpect" | "thanks" | "aidelivery" | "golive" | "promises" | "growth" | "meet" | "mhome" | "mybiz" | "mscheme" | "mloan" | "mmobile" | "dstate" | "ddistrict"
 
 export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "title", label: "Karnataka MSME Portal", beats: 3 },
@@ -3235,7 +3238,8 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "bkwhy", label: "Brand Karnataka: Why", beats: 4 },
   { id: "bkcycle", label: "Brand Karnataka: Promotion Cycle", beats: 8 },
   { id: "bktools", label: "Brand Karnataka: Tools & Outcomes", beats: 5 },
-  { id: "products", label: "Brand Karnataka Products", beats: 9 },
+  { id: "products", label: "Brand Karnataka: Listing a Product", beats: 5 },
+  { id: "productshow", label: "Brand Karnataka: Showcase", beats: 5 },
   { id: "topic-ramp", label: "Topic: RAMP Programme", beats: 1 },
   { id: "rampall", label: "RAMP: All Interventions", beats: 6 },
   { id: "rampoffer", label: "RAMP: Four in Detail", beats: 5 },
