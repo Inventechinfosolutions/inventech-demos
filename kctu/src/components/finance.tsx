@@ -16,12 +16,8 @@ export const PARTNER_LOGOS = [
   { id: "ksfc", src: ASSETS.financeLogoKsfc, className: "h-9" },
 ] as const
 
-export const BUREAU_LOGOS = [
-  { id: "cibil", src: ASSETS.financeLogoCibil, className: "h-8" },
-  { id: "crif", src: ASSETS.financeLogoCrif, className: "h-6" },
-  { id: "equifax", src: ASSETS.financeLogoEquifax, className: "h-6" },
-  { id: "experian", src: ASSETS.financeLogoExperian, className: "h-7" },
-] as const
+/** Shown as names: the logo images available for CRIF and Equifax are cut off. */
+export const BUREAUS = ["CIBIL", "CRIF", "Equifax", "Experian"] as const
 
 const PRODUCT_ICONS = {
   coins: ASSETS.financeIconCoins,
@@ -184,8 +180,8 @@ export function FinanceCreditPanel() {
         <p className="text-[13px] leading-[1.2] font-semibold text-[#1d3354]">{FINANCE.creditBody}</p>
       </div>
       <div className="mt-1 flex items-center justify-around rounded-[12px] bg-white px-1.5 py-1.5 ring-1 ring-[#d7ead9]">
-        {BUREAU_LOGOS.map((logo) => (
-          <img key={logo.id} src={asset(logo.src, 1)} alt="" className={cn("w-auto object-contain", logo.className)} />
+        {BUREAUS.map((name) => (
+          <span key={name} className="text-[14px] font-extrabold text-[#143a72]">{name}</span>
         ))}
       </div>
     </section>

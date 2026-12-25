@@ -338,7 +338,7 @@ export function SchemeShowcaseSlide({ beat }: { beat: number }) {
   const schemes: [KctuIcon, string, string, string[], string, string][] = [
     [Coins, "CGTMSE", "Collateral-free loan guarantee", ["No collateral needed", "For eligible MSMEs", "Through member banks"], "#2f7bff", "#0a3fb0"],
     [Factory, "MSE-CDP", "Cluster development support", ["Common facilities", "Technology upgrade", "For MSE clusters"], "#8b5cf6", "#4f1d9e"],
-    [Storefront, "PMEGP", "Support for new units", ["New manufacturing units", "Bank-linked support", "Apply online"], "#22b573", "#0a7a48"],
+    [Storefront, "PM MUDRA", "Loans for micro enterprises", ["No collateral needed", "Machinery and working capital", "Through banks and NBFCs"], "#22b573", "#0a7a48"],
   ]
   return (
     <Screen slide={MOCKS.mscheme} height={686} footer={<StoryStrip step={4} steps={SCHEME_STORY.steps} />}>

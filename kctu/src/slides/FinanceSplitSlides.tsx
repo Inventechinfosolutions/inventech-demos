@@ -1,5 +1,5 @@
 import { FINANCE, FINANCE_DISCOVER, FINANCE_POINTS, FINANCE_PRODUCTS, FINANCE_SPLIT, FINANCE_STORY } from "@/content/facts"
-import { BUREAU_LOGOS, FinanceReveal, PARTNER_LOGOS } from "@/components/finance"
+import { BUREAUS, FinanceReveal, PARTNER_LOGOS } from "@/components/finance"
 import { Banner, FlowCards, RolePill, TakeawayRow } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
 import { StoryStrip } from "@/components/story"
@@ -91,7 +91,13 @@ export function FinanceCreditSlide({ beat }: { beat: number }) {
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
       <Step i={0} beat={beat} role="MSME" title="Chooses a credit bureau" note={FINANCE.credit}>
-        <LogoTiles logos={BUREAU_LOGOS} />
+        <div className="grid w-full grid-cols-2 gap-4">
+          {BUREAUS.map((name) => (
+            <span key={name} className="flex h-[96px] items-center justify-center rounded-[20px] text-[32px] font-extrabold text-[#06296b] ring-2 ring-[#c4dbf5]">
+              {name}
+            </span>
+          ))}
+        </div>
       </Step>
       <Step i={1} beat={beat} role="Portal" title={"Opens the bureau’s site"} note="Takes the MSME to the official credit bureau website">
         <Big icon={ArrowSquareOut} tone={COLUMN_TONES[1]} />
