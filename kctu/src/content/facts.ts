@@ -6,6 +6,8 @@ export const ORG = {
   client: "Inventech Info Solutions Pvt. Ltd.",
   portal: "Karnataka MSME Portal",
   portalSub: "A Unified Digital Ecosystem for MSME Growth",
+  presentation: "Technical Presentation on Approach and Methodology",
+  rfpNo: "RFP No. RAMP/2026-27/001/22052026",
 } as const
 
 export const TITLE_LEFT = [
@@ -110,10 +112,11 @@ export const ASSESSMENT_OUTCOMES = [
 export const ASSESSMENT_SPLIT = {
   needs: {
     titleRight: "What MSMEs Need Today",
-    subtitle: "A first look: Industries Dept and RAMP websites",
-    highlight: "Find, apply, connect",
+    subtitle: "today, and how one portal answers them",
+    highlight: "5 needs",
     needHead: "The need",
     answerHead: "What our portal does",
+    source: "From a first look at the Industries Dept and RAMP websites",
     rows: [
       { who: "MSME", need: "Services are spread across separate sites", answer: "One place to start, linked to those systems" },
       { who: "MSME", need: "Schemes are mostly documents to read", answer: "Scheme search, eligibility and recommendations" },
@@ -121,7 +124,7 @@ export const ASSESSMENT_SPLIT = {
       { who: "MSME", need: "Events need a clear way to join", answer: "Event calendar and online registration" },
       { who: "Officials", need: "RAMP progress needs one tracked view", answer: "RAMP targets and fund tracking" },
     ],
-    note: "First look at public pages only – to be confirmed during the assessment",
+    note: "public pages only, to be confirmed during the assessment",
   },
   approach: {
     titleRight: "Our Assessment Approach",
@@ -166,7 +169,7 @@ export const ECO_SPLIT = {
     msme: { title: "MSMEs", lines: ["Register and apply", "Find support", "Buy and sell"] },
     portal: { title: "Karnataka\nMSME Portal", note: "Unified digital platform" },
     partners: { title: "Partners", names: ["Implementation Agencies", "BDSPs", "Banks and FIs", "Anchor Units", "Recyclers", "Industry Associations", "Academic Institutions", "R&D Institutions"] },
-    connected: { title: "Connected systems", links: ["Udyam (data)", "Single Window (link)", "iPGRS (link)"], guide: "GeM, ONDC, Amazon Saheli (guidance)" },
+    connected: { title: "Connected systems", links: ["Udyam (two-way data)", "Single Window (link)", "iPGRS (link)", "Udyam MSME Dashboard (data)", "Central Govt portals (link)", "State Govt portals (link)", "Micro-scheme portals (link)", "SMS, email and WhatsApp (alerts)"], guide: "GeM, ONDC, Amazon Saheli (guidance)" },
     builder: "Built and run by the Implementation and O&M Agency",
   },
   government: {

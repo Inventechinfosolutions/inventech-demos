@@ -621,7 +621,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 
 | Id | Beats | File |
 |---|---|---|
-| `title` | 3 — title, ecosystem, vision | `src/slides/TitleSlide.tsx` |
+| `title` | 3 — cover title and RFP line, map, vision | `src/slides/TitleSlide.tsx` |
 | `asneeds` | 7 — five needs and what the portal does, first-look warning | `src/slides/AssessmentSplitSlides.tsx` |
 | `asapproach` | 8 — five steps with roles, focus areas, outcomes | `src/slides/AssessmentSplitSlides.tsx` |
 | `asleading` | 5 — three practices from other states, first-look warning | `src/slides/AssessmentSplitSlides.tsx` |
@@ -761,4 +761,5 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `productshow` | 5 — display, discover and review, export | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |
 | `thanks` | 1 | `src/slides/ThanksSlide.tsx` |
+| `Pop`, `Loop` | Spring-in and repeating motion; still in capture mode | `src/components/showcase.tsx` |
 | `StoryStrip` | Follows one illustrative business across a topic (Government Schemes, Access to Finance, SME Connect) | `src/components/story.tsx` |

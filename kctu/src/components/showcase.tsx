@@ -24,3 +24,23 @@ export function Count({ to, show }: { to: number; show: boolean }) {
   }, [to, show])
   return <>{value.toLocaleString("en-IN")}</>
 }
+
+/** Springs into place from small, for icons and nodes. */
+export function Pop({ show, delay = 0, className, children, style }: { show: boolean; delay?: number; className?: string; children: ReactNode; style?: CSSProperties }) {
+  return (
+    <motion.div className={className} style={style} initial={false} animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0.4 }} transition={capture ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 18, delay: show ? delay : 0 }}>
+      {children}
+    </motion.div>
+  )
+}
+
+type Keyframes = { x?: number[]; y?: number[]; scale?: number[]; opacity?: number[]; rotate?: number[] }
+
+/** Repeats a gentle movement while the slide is on screen. Still in capture mode. */
+export function Loop({ to, duration, delay = 0, ease = "easeInOut", className, style, children }: { to: Keyframes; duration: number; delay?: number; ease?: "easeInOut" | "linear" | "easeOut"; className?: string; style?: CSSProperties; children?: ReactNode }) {
+  return (
+    <motion.div className={className} style={style} animate={capture ? undefined : to} transition={{ duration, delay, ease, repeat: Infinity }}>
+      {children}
+    </motion.div>
+  )
+}
