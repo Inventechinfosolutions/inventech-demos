@@ -755,9 +755,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `bdspuse` | 7 — BDSP split, services and five steps including the provider’s | `src/slides/BdspSplitSlides.tsx` |
 | `bdsprank` | 4 — BDSP split, ranking and outcomes | `src/slides/BdspSplitSlides.tsx` |
 | `conwho` | 4 — SME Connect split, who needs and offers | `src/slides/ConnectSplitSlides.tsx` |
-| `conflow` | 7 — SME Connect split, six steps | `src/slides/ConnectSplitSlides.tsx` |
-| `conresults` | 3 — SME Connect split, examples and outcomes | `src/slides/ConnectSplitSlides.tsx` |
-| `conrules` | 3 — SME Connect split, trust and rules | `src/slides/ConnectSplitSlides.tsx` |
+| `conflow` | 8 — SME Connect split, six steps and what a need contains | `src/slides/ConnectSplitSlides.tsx` |
+| `conresults` | 4 — SME Connect split, examples, 19 sectors and outcomes | `src/slides/ConnectSplitSlides.tsx` |
+| `conrules` | 4 — SME Connect split, what users, portal and Department do | `src/slides/ConnectSplitSlides.tsx` |
 | `products` | 5 — identify, onboard and apply, note, notifications | `src/slides/ProductsSlide.tsx` |
 | `productshow` | 5 — display, discover and review, export | `src/slides/ProductsSlide.tsx` |
 | `timeline` | 9 — title, one milestone per click, O&M band | `src/slides/TimelineSlide.tsx` |

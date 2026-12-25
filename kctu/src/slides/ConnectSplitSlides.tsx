@@ -1,14 +1,13 @@
-import { CONNECT, CONNECT_CAPABILITIES, CONNECT_DEMAND, CONNECT_FEATURES, CONNECT_OUTCOMES, CONNECT_SCENARIOS, CONNECT_SPLIT, CONNECT_STORY } from "@/content/facts"
+import { CONNECT, CONNECT_CAPABILITIES, CONNECT_DEMAND, CONNECT_OUTCOMES, CONNECT_SCENARIOS, CONNECT_SPLIT, CONNECT_STORY } from "@/content/facts"
 import { FinanceReveal } from "@/components/finance"
-import { FlowCards, TakeawayRow, TwoWayLink } from "@/components/flow"
+import { FlowCards, ListCards, RolePill, TwoWayLink } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
 import { StoryStrip } from "@/components/story"
-import { Bell, Buildings, CheckCircle, Factory, FileText, GraduationCap, Handshake, ListChecks, Lock, MagnifyingGlass, ShieldCheck, ShoppingCart, SlidersHorizontal, Gear, Lightbulb, UsersThree, ArrowsClockwise, ChartBar, type KctuIcon } from "@/lib/icons"
+import { ArrowRight, Bell, Buildings, CheckCircle, Factory, FileText, GraduationCap, Handshake, MagnifyingGlass, ShieldCheck, ShoppingCart, SlidersHorizontal, Gear, Lightbulb, UsersThree, ArrowsClockwise, type KctuIcon } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 34, subtitleSize: 26 }
 const TITLE = "Karnataka MSME Portal –"
 const CARD = "rounded-[24px] bg-white shadow-[0_14px_34px_rgba(11,31,85,0.10)]"
-const FEATURE_ICONS = [ShieldCheck, ListChecks, ArrowsClockwise, SlidersHorizontal, ChartBar, Lock]
 
 /** One line of a label stored with line breaks for the dense slide. */
 const flat = (text: string) => text.replace(/\n/g, " ")
@@ -59,7 +58,17 @@ export function ConnectFlowSlide({ beat }: { beat: number }) {
   const t = CONNECT_SPLIT.flow
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <FlowCards cards={t.cards} icons={[ShieldCheck, FileText, MagnifyingGlass, CheckCircle, Bell, Handshake]} beat={beat} y={260} h={490} gap={44} noteSize={20} />
+      <FlowCards cards={t.cards} icons={[ShieldCheck, FileText, MagnifyingGlass, CheckCircle, Bell, Handshake]} beat={beat} y={244} h={462} gap={44} noteSize={20} />
+      <FinanceReveal show={beat >= 7}>
+        <div className={`flex flex-col items-center justify-center gap-4 px-6 ${CARD}`} style={{ ...at(60, 724, 1552, 138), borderTop: "8px solid #4f1d9e" }}>
+          <p className="m-0 text-[25px] font-extrabold text-[#4f1d9e]">{t.needLead}</p>
+          <div className="flex justify-center gap-3">
+            {t.need.map((item) => (
+              <span key={item} className="rounded-full bg-[#f3effc] px-4 py-1.5 text-[20px] font-bold whitespace-nowrap text-[#2f1065]">{item}</span>
+            ))}
+          </div>
+        </div>
+      </FinanceReveal>
       <StoryStrip step={2} steps={CONNECT_STORY.steps} />
     </RefSlide>
   )
@@ -74,18 +83,33 @@ export function ConnectResultsSlide({ beat }: { beat: number }) {
       <FinanceReveal show={beat >= 1}>
         {CONNECT_SCENARIOS.map((item, i) => {
           const Icon = icons[i]
+          const [from, to] = t.links[i]
           return (
-            <div key={item.id} className={`flex flex-col items-center justify-center gap-4 px-5 text-center ${CARD}`} style={{ ...at(60 + i * 394, 244, 370, 290), borderTop: "10px solid #0a4296" }}>
-              <Icon size={96} weight="duotone" className="text-[#0a4296]" />
-              <p className="m-0 text-[27px] leading-[33px] font-extrabold text-[#0b1f55]">{flat(item.label)}</p>
+            <div key={item.id} className={`flex flex-col items-center justify-center gap-3 px-4 text-center ${CARD}`} style={{ ...at(60 + i * 394, 240, 370, 300), borderTop: "10px solid #0a4296" }}>
+              <Icon size={70} weight="duotone" className="text-[#0a4296]" />
+              <p className="m-0 flex min-h-[62px] items-center text-[25px] leading-[31px] font-extrabold text-[#0b1f55]">{flat(item.label)}</p>
+              <span className="flex items-center gap-2">
+                <RolePill role={from} />
+                <ArrowRight size={26} weight="bold" className="text-[#8aa6d1]" />
+                <RolePill role={to} />
+              </span>
             </div>
           )
         })}
       </FinanceReveal>
       <FinanceReveal show={beat >= 2}>
-        <TakeawayRow items={outcomes.slice(0, 2)} y={590} />
-        <TakeawayRow items={outcomes.slice(2, 4)} y={682} />
-        <TakeawayRow items={outcomes.slice(4)} y={774} />
+        <div className="flex flex-wrap content-center justify-center gap-x-3 gap-y-2.5" style={at(60, 556, 1552, 180)}>
+          {t.sectors.map((item) => (
+            <span key={item} className="rounded-full bg-[#f3effc] px-4 py-1 text-[21px] font-bold whitespace-nowrap text-[#2f1065] ring-2 ring-[#d5c8f4]">{item}</span>
+          ))}
+        </div>
+      </FinanceReveal>
+      <FinanceReveal show={beat >= 3}>
+        <div className="flex flex-col items-center justify-center rounded-[24px] bg-[#eef5fe] ring-2 ring-[#c4dbf5]" style={at(60, 750, 1552, 116)}>
+          {[outcomes.slice(0, 3), outcomes.slice(3)].map((row) => (
+            <p key={row[0]} className="m-0 text-[24px] leading-[38px] font-bold whitespace-nowrap text-[#0b1f55]">{row.join("  •  ")}</p>
+          ))}
+        </div>
       </FinanceReveal>
       <StoryStrip step={4} steps={CONNECT_STORY.steps} />
     </RefSlide>
@@ -96,20 +120,7 @@ export function ConnectRulesSlide({ beat }: { beat: number }) {
   const t = CONNECT_SPLIT.rules
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <FinanceReveal show={beat >= 1}>
-        {CONNECT_FEATURES.map((item, i) => {
-          const Icon = FEATURE_ICONS[i]
-          return (
-            <div key={item} className={`flex flex-col items-center justify-center gap-4 px-6 text-center ${CARD}`} style={{ ...at(60 + (i % 3) * 526, 244 + Math.floor(i / 3) * 262, 500, 240), borderTop: `10px solid ${["#0a4296", "#4f1d9e", "#15700d"][i % 3]}` }}>
-              <Icon size={84} weight="duotone" className="text-[#0a4296]" />
-              <p className="m-0 text-[25px] leading-[31px] font-extrabold text-[#0b1f55]">{item}</p>
-            </div>
-          )
-        })}
-      </FinanceReveal>
-      <FinanceReveal show={beat >= 2}>
-        <TakeawayRow items={t.extra} y={784} />
-      </FinanceReveal>
+      <ListCards cards={t.columns} icons={[UsersThree, ArrowsClockwise, SlidersHorizontal]} beat={beat} y={240} h={622} arrows={false} />
       <StoryStrip step={3} steps={CONNECT_STORY.steps} />
     </RefSlide>
   )
