@@ -671,9 +671,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `twoway` | 4 — title, Udyam, portal link, commitment | `src/slides/TwoWaySlide.tsx` |
 | `platforms` | 6 — title, one platform per click, note | `src/slides/PlatformsSlide.tsx` |
 | `gains` | 6 — title, one benefit per click | `src/slides/GainsSlide.tsx` |
-| `aiask` | 4 — title, one step per click | `src/slides/AiAskSlide.tsx` |
+| `aiask` | 4 — title, one step per click (sample screens) | `src/slides/AiAskSlide.tsx` |
 | `aiexample` | 8 — title, one message per click, one scheme per click | `src/slides/AiExampleSlide.tsx` |
-| `aiguide` | 5 — title, one stage per click, note | `src/slides/AiGuideSlide.tsx` |
+| `aiguide` | 5 — title, one stage per click, note (sample chat screens) | `src/slides/AiGuideSlide.tsx` |
 | `aiexpect` | 4 — title, capabilities, limits, release and outcome | `src/slides/AiExpectSlide.tsx` |
 | `topic-*` | 1 — topic divider; titles in `DIVIDERS` | `src/slides/DividerSlide.tsx` |
 | `alerts` | 4 — title, one stage per click | `src/slides/AlertsSlide.tsx` |

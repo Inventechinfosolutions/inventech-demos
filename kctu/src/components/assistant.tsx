@@ -182,7 +182,7 @@ export function AssistantChatPanel() {
 
 const SCHEME_SPOTS = {
   pmegp: { src: ASSETS.botPmegp, y: 578, h: 90, fill: "#f5effd", iy: 591, ny: 636, ys: [588, 610, 632] },
-  msecdp: { src: ASSETS.botMsecdp, y: 682, h: 90, fill: "#fff6ea", iy: 691, ny: 743, ys: [690, 714, 739] },
+  mudra: { src: ASSETS.botMsecdp, y: 682, h: 90, fill: "#fff6ea", iy: 691, ny: 743, ys: [690, 714, 739] },
   cgtmse: { src: ASSETS.botCgtmse, y: 788, h: 94, fill: "#eef9ea", iy: 798, ny: 846, ys: [798, 822, 846] },
 } as const
 

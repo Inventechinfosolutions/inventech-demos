@@ -2780,15 +2780,15 @@ export const ASSISTANT_SOURCES = [
 ] as const
 
 export const ASSISTANT_CHAT = [
-  { id: "ask", from: "user", name: "MSME:", text: "I want to purchase new machinery. Are there\nany government schemes available?" },
-  { id: "clarify", from: "bot", name: "AI Assistant:", text: "I can help you explore relevant schemes.\nPlease share your business sector, location and\napproximate investment." },
-  { id: "details", from: "user", name: "MSME:", text: " Manufacturing, Bengaluru, investment ₹ 20 lakh." },
+  { id: "ask", from: "user", name: "MSME:", text: "I am starting a new manufacturing unit and need\nmachinery. Are there any government schemes?" },
+  { id: "clarify", from: "bot", name: "AI Assistant:", text: "I can help you explore relevant schemes.\nPlease share your location and approximate\ninvestment." },
+  { id: "details", from: "user", name: "MSME:", text: " Bengaluru, investment ₹ 20 lakh." },
   { id: "answer", from: "bot", name: "AI Assistant:", text: "Here are potentially relevant schemes and\ntheir eligibility details. You can review the official\nguidelines and application links." },
 ] as const
 
 export const ASSISTANT_SCHEMES = [
   { id: "pmegp", name: "PMEGP", points: ["Support for new manufacturing units", "Subsidy up to 35% (as per guidelines)"], lead: "Apply online:", link: "Official link" },
-  { id: "msecdp", name: "MSE-CDP", points: ["Technology upgradation support", "Financial assistance for machinery"], lead: "Scheme details:", link: "View guidelines" },
+  { id: "mudra", name: "PM MUDRA", points: ["Loans for micro enterprises", "Through banks and lending institutions"], lead: "Scheme details:", link: "View guidelines" },
   { id: "cgtmse", name: "CGTMSE", points: ["Collateral-free loan guarantee", "Applicable for eligible MSMEs"], lead: "More information:", link: "Scheme page" },
 ] as const
 
@@ -3145,11 +3145,10 @@ export const AI_ASK = {
   titleRight: "AI Assistant: Open It, Pick a Language and Ask",
   highlight: "24/7",
   subtitle: "guidance in English or Kannada on schemes and services",
-  cards: [
-    { title: "1. Open the Assistant", note: "Access the chatbot from", points: ["Karnataka MSME Portal (website)", "WhatsApp"] },
-    { title: "2. Select a Language", note: "Choose your preferred language", points: ["English", "Kannada (ಕನ್ನಡ)"] },
-    { title: "3. Ask a Question", note: "Ask about", points: ["Government schemes", "Policies and guidelines", "Subsidies and incentives", "Loans and financing", "Registration and portal services"] },
-  ],
+  sample: "Illustrative screens",
+  open: { title: "1. Open the Assistant", web: "Karnataka MSME Portal", webAsk: "Ask the assistant", whatsapp: "MSME Assistant on WhatsApp", hello: "Hello! How can I help?" },
+  language: { title: "2. Select a Language", prompt: "Choose your language", options: ["English", "ಕನ್ನಡ (Kannada)"] },
+  ask: { title: "3. Ask a Question", prompt: "Ask about", topics: ["Government schemes", "Policies and guidelines", "Subsidies and incentives", "Loans and financing", "Registration and portal services"], input: "Type your question…" },
 } as const
 
 export const AI_EXAMPLE = {
@@ -3162,17 +3161,16 @@ export const AI_GUIDE = {
   titleRight: "AI Assistant: Understands, Guides and Follows Up",
   highlight: "Step-by-step",
   subtitle: "help that remembers the conversation",
-  cards: [
-    { title: "4. AI Understands\nand Responds", note: "Using", points: ["Scheme and policy information", "FAQs and portal content", "Relevant links and forms", "Images, PDFs and videos"] },
-    { title: "5. Step-by-Step\nGuidance", note: "Profile creation, applications and tracking", points: ["How to create an MSME profile", "How to find an eligible scheme", "How to apply for a loan or subsidy", "How to track an application"] },
-    { title: "6. Continue the\nConversation", note: "Across sessions", points: ["Retains context across\nconversations", "Ask follow-up questions", "Share your feedback and rating"] },
-  ],
+  sample: "Illustrative screens",
+  understand: { title: "4. Understands and Responds", ask: "What is CGTMSE?", answer: "A credit guarantee that supports collateral-free loans for eligible MSMEs.", files: ["Guidelines (PDF)", "Application form link", "Explainer video"], note: "Common questions get ready answers, from scheme information, FAQs and portal content" },
+  guide: { title: "5. Step-by-Step Guidance", ask: "How do I track my application?", steps: ["Log in to the portal", "Open My Applications", "Select it to see the status"], also: "Also guides:", topics: ["MSME profile", "Finding a scheme", "Loan or subsidy"] },
+  resume: { title: "6. Continue Later", welcome: "Welcome back. Last time you asked about schemes for machinery. Shall we continue?", reply: "Yes. Which one needs no collateral?", rate: "Rate this answer", note: "Context is kept across sessions" },
   banner: "Guidance on policies, schemes and programmes",
 } as const
 
 export const AI_EXPECT = {
   titleRight: "AI Assistant: What MSMEs Can Expect",
-  highlight: "Release 2",
+  highlight: "Guidance only",
   subtitle: "what the assistant can and cannot do",
   cards: [
     { title: "24/7 Help", note: "Virtual assistance\nat any time" },
@@ -3182,8 +3180,8 @@ export const AI_EXPECT = {
     { title: "Feedback", note: "User feedback, ratings\nand chatbot analytics" },
     { title: "Secure", note: "Secure authentication\nand data privacy" },
   ],
-  banner: "Guidance only: it does not approve loans, subsidies or scheme applications",
-  release: "The virtual assistant is part of Release 2",
+  limitsTitle: "Guidance only. The assistant does not:",
+  limits: ["Approve loans, subsidies or applications", "Confirm your eligibility", "Submit applications for you", "Reply in languages other than English and Kannada"],
   outcome: "Faster guidance, better scheme discovery and a simpler MSME experience",
 } as const
 
@@ -3280,6 +3278,10 @@ export const RELEASE_TAGS = {
   exattend: "Release 2 as per RFP",
   exafter: "Release 2 as per RFP",
   exrecords: "Release 2 as per RFP",
+  aiask: "Release 2 as per RFP",
+  aiexample: "Release 2 as per RFP",
+  aiguide: "Release 2 as per RFP",
+  aiexpect: "Release 2 as per RFP",
   evplan: "Release 2 as per RFP",
   evpublish: "Release 2 as per RFP",
   evjoin: "Release 2 as per RFP",

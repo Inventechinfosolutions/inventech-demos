@@ -1,4 +1,5 @@
 /** Presenter-size chat bubble and scheme result. Positions are in the 1672×941 space used by `RefSlide`. */
+import type { ReactNode } from "react"
 import { at } from "@/components/refSlide"
 import { ArrowSquareOut, CheckCircle, Robot, User } from "@/lib/icons"
 
@@ -34,4 +35,18 @@ export function SchemeCard({ name, points, lead, link, y }: { name: string; poin
       </p>
     </div>
   )
+}
+
+/** A sample screen in its own panel; positions are in the `RefSlide` space. */
+export function ScreenPanel({ x, title, tone, children }: { x: number; title: string; tone: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3 rounded-[28px] bg-[#f6f9fe] px-6 py-5 shadow-[0_14px_34px_rgba(11,31,85,0.12)]" style={{ ...at(x, 240, 484, 560), borderTop: `10px solid ${tone}` }}>
+      <p className="m-0 text-center text-[29px] font-extrabold whitespace-nowrap text-[#0b1f55]">{title}</p>
+      {children}
+    </div>
+  )
+}
+
+export function Said({ me = false, children }: { me?: boolean; children: ReactNode }) {
+  return <p className={`m-0 max-w-[88%] rounded-[18px] px-4 py-2 text-[21px] leading-[28px] font-bold ${me ? "self-end bg-[#fff3e6] text-[#10192f]" : "self-start bg-white text-[#10192f] shadow-[0_4px_12px_rgba(11,31,85,0.10)]"}`}>{children}</p>
 }

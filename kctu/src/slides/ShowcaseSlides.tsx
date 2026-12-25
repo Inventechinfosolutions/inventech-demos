@@ -493,10 +493,10 @@ export function MobileShowcaseSlide({ beat }: { beat: number }) {
           </div>
           <div className="flex flex-col gap-3 bg-[#f4f7fc] p-4">
             {[
-              ["me", "I want to buy new machinery. Any schemes?"],
+              ["me", "I am starting a new unit and need machinery."],
               ["bot", "Happy to help. Your sector, district and investment?"],
               ["me", "Manufacturing, Bengaluru, ₹20 lakh"],
-              ["bot", "You can check PMEGP, MSE-CDP and CGTMSE."],
+              ["bot", "You can check PMEGP, PM MUDRA and CGTMSE."],
             ].map(([who, text], i) => (
               <Rise key={text} show={beat >= 2} delay={0.3 + i * 0.35} className={who === "me" ? "flex justify-end" : "flex"}>
                 <p className={`${bubble} ${who === "me" ? "bg-[linear-gradient(90deg,#ff8a3d,#e2500a)] text-white" : "bg-white text-[#10192f] shadow"}`}>{text}</p>
