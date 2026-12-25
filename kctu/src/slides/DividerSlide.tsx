@@ -4,6 +4,7 @@ import { DIVIDER_STORIES, DIVIDERS, ORG, type DividerId } from "@/content/facts"
 import { ease } from "@/components/ecosystem"
 import { FlagRibbon, KaEmblem, KctuMark, LandmarkWash } from "@/components/graphics"
 import { asset } from "@/lib/asset"
+import { PresenterNotes } from "@/components/presenterNotes"
 
 const capture = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("capture")
 
@@ -38,6 +39,7 @@ export function DividerSlide({ id }: { id: DividerId }) {
           </div>
         )}
       </motion.div>
+      <PresenterNotes id={id} />
     </div>
   )
 }

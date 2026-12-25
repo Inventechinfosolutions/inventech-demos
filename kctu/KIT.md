@@ -677,7 +677,7 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `aiexample` | 8 — title, one message per click, one scheme per click | `src/slides/AiExampleSlide.tsx` |
 | `aiguide` | 5 — title, one stage per click, note (sample chat screens) | `src/slides/AiGuideSlide.tsx` |
 | `aiexpect` | 4 — title, capabilities, limits, release and outcome | `src/slides/AiExpectSlide.tsx` |
-| `topic-*` | 1 — topic divider; titles in `DIVIDERS` | `src/slides/DividerSlide.tsx` |
+| `topic-*` | 1 — topic divider; titles in `DIVIDERS`; eye button opens presenter notes from `src/content/notes.ts` (`?notes=1` opens them on load) | `src/slides/DividerSlide.tsx`, `src/components/presenterNotes.tsx` |
 | `alerts` | 4 — title, one stage per click | `src/slides/AlertsSlide.tsx` |
 | `channels` | 4 — title, channel screens, sample message, bulk note | `src/slides/ChannelsSlide.tsx` |
 | `library` | 3 — sample library screen, then files | `src/slides/LibrarySlide.tsx` |
