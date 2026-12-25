@@ -728,9 +728,9 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `formbuild` | 4 — dynamic forms: building (illustrative, named fields and rules) | `src/slides/FormsSplitSlides.tsx` |
 | `formadapt` | 4 — dynamic forms: conditional example (prefill and repeat) | `src/slides/FormsSplitSlides.tsx` |
 | `formcollect` | 5 — dynamic forms: publish and analyse (sample results screen) | `src/slides/FormsSplitSlides.tsx` |
-| `fbgive` | 4 — feedback: giving | `src/slides/GrievanceSplitSlides.tsx` |
-| `fbraise` | 5 — grievance: through iPGRS | `src/slides/GrievanceSplitSlides.tsx` |
-| `fblearn` | 3 — feedback: what the Department learns | `src/slides/GrievanceSplitSlides.tsx` |
+| `fbgive` | 4 — feedback: giving (sample feedback form) | `src/slides/GrievanceSplitSlides.tsx` |
+| `fbraise` | 5 — grievance: through iPGRS (sample handover screens) | `src/slides/GrievanceSplitSlides.tsx` |
+| `fblearn` | 3 — feedback: what the Department learns (sample report) | `src/slides/GrievanceSplitSlides.tsx` |
 | `dprwhen` | 3 — AI DPR: releases | `src/slides/DprSplitSlides.tsx` |
 | `dprflow` | 7 — AI DPR: from details to report | `src/slides/DprSplitSlides.tsx` |
 | `dprfit` | 4 — AI DPR: standards and outcomes | `src/slides/DprSplitSlides.tsx` |
