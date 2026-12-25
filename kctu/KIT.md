@@ -708,8 +708,8 @@ Visual flow slides (`roles`, `insights`, `security`, `operations`) use Phosphor 
 | `bkwhy` | 4 — Brand Karnataka: animated Made in Karnataka badge, pillars and microsite | `src/slides/BrandSplitSlides.tsx` |
 | `bkcycle` | 8 — Brand Karnataka: promotion cycle | `src/slides/BrandSplitSlides.tsx` |
 | `bktools` | 5 — Brand Karnataka: tools and outcomes | `src/slides/BrandSplitSlides.tsx` |
-| `rampall` | 6 — all 17 RFP interventions in five groups | `src/slides/RampSplitSlides.tsx` |
-| `rampoffer` | 5 — RAMP: interventions | `src/slides/RampSplitSlides.tsx` |
+| `rampall` | 7 — all 17 RFP interventions in five groups, with roles | `src/slides/RampSplitSlides.tsx` |
+| `rampoffer` | 6 — RAMP: four interventions and roles | `src/slides/RampSplitSlides.tsx` |
 | `rampbuild` | 7 — RAMP: programme structure | `src/slides/RampSplitSlides.tsx` |
 | `ramptargets` | 4 — RAMP: targets (illustrative figures) | `src/slides/RampSplitSlides.tsx` |
 | `rampsteps` | 9 — RAMP: setup steps and outcomes | `src/slides/RampSplitSlides.tsx` |

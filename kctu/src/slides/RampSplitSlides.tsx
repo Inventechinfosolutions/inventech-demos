@@ -1,19 +1,36 @@
 import { RAMP_LEVELS, RAMP_OUTCOMES, RAMP_SPLIT } from "@/content/facts"
 import { FinanceReveal } from "@/components/finance"
-import { Banner, FlowCards, ListCards } from "@/components/flow"
+import { Banner, FlowCards, ListCards, RolePill } from "@/components/flow"
 import { at, RefSlide } from "@/components/refSlide"
-import { CheckCircle, ClipboardText, Database, Factory, Gear, GearSix, ListChecks, MapPin, RocketLaunch, Target, Trophy } from "@/lib/icons"
+import { ClipboardText, Database, Factory, Gear, GearSix, ListChecks, MapPin, RocketLaunch, Target, Trophy } from "@/lib/icons"
 
 const LAYOUT = { logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 32, subtitleSize: 26 }
 const TITLE = "Karnataka MSME Portal –"
 const CARD = "rounded-[28px] bg-white shadow-[0_14px_34px_rgba(11,31,85,0.10)]"
 const TONES = ["#4f1d9e", "#0a4296", "#15700d", "#d9540a"]
 
+/** Who publishes and who uses, side by side. */
+function Roles({ roles, y }: { roles: readonly (readonly string[])[]; y: number }) {
+  return (
+    <>
+      {roles.map(([role, text], i) => (
+        <p key={role} className="m-0 flex items-center justify-center gap-4 rounded-full bg-[#eef5fe] text-[25px] font-extrabold text-[#0b1f55] ring-2 ring-[#c4dbf5]" style={at(60 + i * 786, y, 766, 70)}>
+          <RolePill role={role} />
+          {text}
+        </p>
+      ))}
+    </>
+  )
+}
+
 export function RampOfferSlide({ beat }: { beat: number }) {
   const t = RAMP_SPLIT.offer
   return (
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
-      <ListCards cards={t.cards} icons={[Target, Gear, RocketLaunch, Trophy]} beat={beat} y={248} h={650} arrows={false} />
+      <ListCards cards={t.cards} icons={[Target, Gear, RocketLaunch, Trophy]} beat={beat} y={236} h={596} arrows={false} />
+      <FinanceReveal show={beat >= 5}>
+        <Roles roles={t.roles} y={850} />
+      </FinanceReveal>
     </RefSlide>
   )
 }
@@ -128,12 +145,11 @@ export function RampStepsSlide({ beat }: { beat: number }) {
     <RefSlide titleLeft={TITLE} titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={LAYOUT}>
       <FlowCards cards={t.steps} icons={[GearSix, Database, ListChecks, Target, MapPin, RocketLaunch]} beat={beat} y={244} h={404} gap={34} noteSize={20} />
       <FinanceReveal show={beat >= 7}>
-        {RAMP_OUTCOMES.map((item, i) => (
-          <span key={item} className="flex items-center justify-center gap-2 rounded-full bg-[#eef5fe] text-[21px] font-extrabold whitespace-nowrap text-[#0b1f55] ring-2 ring-[#c4dbf5]" style={at(60 + (i % 2) * 786, 662 + Math.floor(i / 2) * 48, 766, 42)}>
-            <CheckCircle size={24} weight="fill" className="text-[#15800d]" />
-            {item}
-          </span>
-        ))}
+        <div className="flex flex-col items-center justify-center gap-1 rounded-[24px] bg-[#eef5fe] ring-2 ring-[#c4dbf5]" style={at(60, 662, 1552, 142)}>
+          {[0, 2, 4].map((i) => (
+            <p key={i} className="m-0 text-[23px] leading-[38px] font-bold whitespace-nowrap text-[#0b1f55]">{RAMP_OUTCOMES.slice(i, i + 2).join("  •  ")}</p>
+          ))}
+        </div>
       </FinanceReveal>
       <FinanceReveal show={beat >= 8}>
         <Banner text={t.warn} y={820} warn />
@@ -149,7 +165,7 @@ export function RampAllSlide({ beat }: { beat: number }) {
     <RefSlide titleLeft="Karnataka MSME Portal –" titleRight={t.titleRight} subtitle={t.subtitle} highlight={t.highlight} layout={{ logoX: 72, emblemX: 1145, titleX: 40, titleY: 76, titleSize: 32, subtitleSize: 26 }}>
       {t.groups.map(([head, ...items], g) => (
         <FinanceReveal key={head} show={beat >= g + 1}>
-          <div className="flex items-center rounded-[22px] border-l-[12px] border-[#4f1d9e] bg-white shadow-[0_8px_22px_rgba(11,31,85,0.10)]" style={{ position: "absolute", left: 60, top: 244 + g * 138, width: 1552, height: 124 }}>
+          <div className="flex items-center rounded-[22px] border-l-[12px] border-[#4f1d9e] bg-white shadow-[0_8px_22px_rgba(11,31,85,0.10)]" style={{ position: "absolute", left: 60, top: 236 + g * 120, width: 1552, height: 110 }}>
             <span className="w-[350px] shrink-0 px-6 text-[26px] leading-[32px] font-extrabold text-[#0b1f55]">{head}</span>
             <div className="flex flex-1 flex-wrap items-center gap-3 pr-4">
               {items.map((item) => (
@@ -161,6 +177,9 @@ export function RampAllSlide({ beat }: { beat: number }) {
           </div>
         </FinanceReveal>
       ))}
+      <FinanceReveal show={beat >= 6}>
+        <Roles roles={t.roles} y={844} />
+      </FinanceReveal>
     </RefSlide>
   )
 }

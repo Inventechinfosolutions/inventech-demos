@@ -2065,7 +2065,8 @@ export const BRAND_OUTCOMES = [
 ] as const
 
 export const RAMP_SPLIT = {
-  all: { titleRight: "RAMP: All Interventions", highlight: "17 interventions", subtitle: "listed in the RFP, grouped for easy reading",
+  all: { titleRight: "RAMP: All Interventions", highlight: "RAMP", subtitle: "Raising and Accelerating MSME Performance: 17 interventions",
+    roles: [["Officials", "Publish the details of each intervention"], ["MSME", "Reads, checks eligibility and enrols"]],
     detailed: ["ZED", "LEAN", "Incubation", "Hackathon"],
     groups: [
       ["Quality and productivity", "ZED", "LEAN", "Technology Clinics"],
@@ -2074,7 +2075,8 @@ export const RAMP_SPLIT = {
       ["Support services", "BDSP", "Existing Service Providers", "Enterprise Facilitation Desk"],
       ["People, finance and sustainability", "Capacity Building", "Skilling", "Women-headed MSMEs", "Funding Support to MSEs", "Environmental and Social Support"],
     ] },
-  offer: { titleRight: "RAMP: What It Offers MSMEs", highlight: "4 examples", subtitle: "shown in detail, each with its own page",
+  offer: { titleRight: "RAMP: What It Offers MSMEs", highlight: "4 examples", subtitle: "shown here; all 17 get their own page",
+    roles: [["Officials", "Publish and update each page"], ["MSME", "Reads the page and signs up"]],
     cards: [
       { title: "ZED", note: "Zero Defect Zero Effect", items: ["Purpose and benefits", "Who is eligible", "Certification training agencies", "Awareness workshop sign-up", "Support and contacts"] },
       { title: "LEAN", note: "Lean Manufacturing Competitiveness", items: ["Purpose and benefits", "Who is eligible", "Certification training agencies", "Awareness workshop sign-up", "Support and contacts"] },
@@ -3227,6 +3229,8 @@ export const RECORDS = {
 
 /** Release labels taken from the release plan table in the RFP. */
 export const RELEASE_TAGS = {
+  ramptargets: "District tracking: Release 2",
+  rampsteps: "District tracking: Release 2",
   dprflow: "Release 2 as per RFP",
   fundrelease: "Release 2 as per RFP",
   fundspend: "Release 2 as per RFP",
@@ -3367,8 +3371,8 @@ export const SLIDES: { id: SlideId; label: string; beats: number }[] = [
   { id: "products", label: "Brand Karnataka: Listing a Product", beats: 6 },
   { id: "productshow", label: "Brand Karnataka: Showcase", beats: 4 },
   { id: "topic-ramp", label: "Topic: RAMP Programme", beats: 1 },
-  { id: "rampall", label: "RAMP: All Interventions", beats: 6 },
-  { id: "rampoffer", label: "RAMP: Four in Detail", beats: 5 },
+  { id: "rampall", label: "RAMP: All Interventions", beats: 7 },
+  { id: "rampoffer", label: "RAMP: Four in Detail", beats: 6 },
   { id: "rampbuild", label: "RAMP: Programme Structure", beats: 7 },
   { id: "ramptargets", label: "RAMP: Targets", beats: 4 },
   { id: "rampsteps", label: "RAMP: Setup Steps", beats: 9 },
