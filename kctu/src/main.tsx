@@ -1,13 +1,15 @@
-import { StrictMode } from "react"
+import { lazy, StrictMode, Suspense } from "react"
 import { createRoot } from "react-dom/client"
 import "./index.css"
-import App from "./App.tsx"
-import Landing from "./landing/Landing.tsx"
+
+// The deck and the landing page are separate downloads, so neither slows the other.
+const App = lazy(() => import("./App.tsx"))
+const Landing = lazy(() => import("./landing/Landing.tsx"))
 
 const showDeck = new URLSearchParams(window.location.search).has("slide")
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {showDeck ? <App /> : <Landing />}
+    <Suspense fallback={null}>{showDeck ? <App /> : <Landing />}</Suspense>
   </StrictMode>,
 )

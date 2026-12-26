@@ -1,7 +1,7 @@
 Karnataka MSME Portal – illustrative footage
 
 These short, edited clips illustrate business activities. They do not identify the featured people or businesses as Karnataka MSMEs or imply endorsement.
-Footage from Pexels. See https://www.pexels.com/license/ for usage terms.
+Footage from Pexels unless listed under Wikimedia Commons below. See https://www.pexels.com/license/ for usage terms.
 
 robots    https://www.pexels.com/video/automated-car-factory-6450803/
 welding   https://www.pexels.com/video/professional-welding-steel-6046358/
@@ -16,3 +16,34 @@ waste     https://www.pexels.com/video/person-sorting-organic-waste-7551495/
 hands     https://www.pexels.com/video/a-person-typing-on-his-laptop-4352276/
 report    https://www.pexels.com/video/close-up-video-of-a-person-using-a-laptop-7651999/
 handshake https://www.pexels.com/video/business-people-shaking-hands-7149005/
+
+Wikimedia Commons. These licences require the credit shown in "Website policies and credits" on the page.
+lathe     "CNC lathe", Vandurit inserti, CC BY 3.0, trimmed
+          https://commons.wikimedia.org/wiki/File:CNC_lathe.webm
+milling   "EGU-Metall CNC-Fräsen Aluminium", EGU-Metall, CC BY-SA 3.0, trimmed and graded
+          https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm
+scrap     "Recyclage Métal", Damien-VICART, CC BY 3.0, trimmed and cropped
+          https://commons.wikimedia.org/wiki/File:Recyclage_M%C3%A9tal.webm
+coffee    "Ripen coffee fruits, Kodagu, Karnataka", Subhashish Panigrahi, CC BY-SA 3.0, trimmed and sped up
+          https://commons.wikimedia.org/wiki/File:Ripen_coffee_fruits,_Kodagu,_Karnataka.webm
+toy       "Rattle bell toy, Channapatna, Karnataka, India", Subhashish Panigrahi, CC BY-SA 4.0, trimmed
+          https://commons.wikimedia.org/wiki/File:Rattle_bell_toy,_Channapatna,_Karnataka,_India.webm
+
+District map (src/landing/content/districts.ts)
+          "Karnataka districts map - Updated", C1MM and Nayvik, CC BY-SA 3.0, simplified
+          https://commons.wikimedia.org/wiki/File:Karnataka_districts_map_-_Updated.svg
+
+Awards picture (src/landing/assets/trophy.webp)
+          Supplied by the project team. Source and licence to be confirmed before launch.
+
+Hero picture (src/landing/assets/hero-owner.webp)
+          Computer-generated. It does not show a real business owner. Supplied by the project team; right to use it to be confirmed before launch.
+
+Experts and businesses pictures (src/landing/assets/advice.webp, biz-lathe.webp, biz-silk.webp, biz-coffee.webp)
+          Cropped from design pictures supplied by the project team. They look computer-generated and do not show real consultants or businesses. Source and right to use them to be confirmed before launch.
+
+RAMP banner picture (src/landing/assets/ramp-team.webp)
+          Cut from a design picture supplied by the project team. It looks computer-generated and does not show real workers. Source and right to use it to be confirmed before launch.
+
+Project report picture (src/landing/assets/report-owner.webp)
+          Cropped from a design picture supplied by the project team. It looks computer-generated and does not show a real business owner. Source and right to use it to be confirmed before launch.
