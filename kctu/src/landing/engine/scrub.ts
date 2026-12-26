@@ -1,7 +1,7 @@
 import { movieIndex, type MovieIndex } from "./samples"
 
-const urls = import.meta.glob<string>("./reels/*.{mp4,webp}", { eager: true, query: "?url", import: "default" })
-export const reel = (name: string, ext: "mp4" | "webp") => urls[`./reels/${name}.${ext}`]
+const urls = import.meta.glob<string>("../reels/*.{mp4,webp}", { eager: true, query: "?url", import: "default" })
+export const reel = (name: string, ext: "mp4" | "webp") => urls[`../reels/${name}.${ext}`]
 
 type Source = {
   name: string
@@ -23,7 +23,7 @@ export type Frame = { image: CanvasImageSource | null; actual: number; n: number
 export function makeScrubber(requestPaint: () => void) {
   const sources = new Map<string, Source>()
   const frames = new Map<string, HTMLCanvasElement>()
-  const limit = matchMedia("(max-width: 800px)").matches ? 16 : 24
+  const limit = matchMedia("(max-width: 800px)").matches ? 16 : 32
   let selected: Source | null = null
   let codec: VideoDecoder | null = null
   let decoding = false

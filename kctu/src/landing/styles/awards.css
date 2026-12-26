@@ -1,0 +1,92 @@
+/* Awards: steps on the left; on the right a card that fills the panel for each step, then shrinks to uncover a still trophy picture with light, shine and dust added in code. */
+.msme .awards {
+  --show: clamp(440px, 100svh - var(--bar) - 110px, 660px); /* the whole right panel */
+  --win: 14.5rem; /* the card once the trophy is uncovered */
+  --pic: calc(var(--show) - var(--win) + 48px);
+  --trophy: calc(100% - (var(--pic) - 30px) * .6375);
+  position: relative; background: #f4f6fb; overflow: clip;
+  & .aw-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); align-items: center; align-content: center; gap: clamp(32px, 6vw, 96px); min-height: calc(100svh - var(--bar)); padding-block: clamp(20px, 4vh, 48px); }
+  &.pinned .aw-stage { position: sticky; top: 0; min-height: 100vh; padding-top: calc(var(--bar) + 16px); }
+
+  & .aw-tag { display: flex; align-items: center; gap: 14px; color: var(--blue); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; &::before { content: ""; width: 36px; height: 3px; background: var(--gold); } & span { padding: 3px 12px; border: 1px solid #c9ab6d; border-radius: 99px; color: #7a520c; font-size: .8438rem; font-weight: 500; letter-spacing: 0; text-transform: none; } }
+  & h2 { margin: 18px 0 14px; font-size: clamp(2.125rem, 3.5vw, 3.375rem); line-height: 1.08; color: var(--navy); }
+  & h2 em { display: block; padding-bottom: .08em; font-style: normal; color: transparent; background: linear-gradient(100deg, #96640f 25%, #cf9a35 45%, #96640f 65%) 100% 0 / 220% 100%; background-clip: text; animation: aw-sheen 7s ease-in-out infinite; }
+  & .aw-lead { max-width: 44ch; color: #475467; font-size: 1.125rem; }
+
+  & .aw-steps {
+    margin: clamp(14px, 2.8vh, 28px) 0 clamp(16px, 2.8vh, 28px) -10px;
+    & li { position: relative; padding-bottom: clamp(2px, 1vh, 10px); &:last-child { padding-bottom: 0; } }
+    & li:not(:last-child)::before, & li:not(:last-child)::after { content: ""; position: absolute; left: 32px; top: 58px; bottom: -10px; width: 2px; background: #d3dae6; }
+    & li:not(:last-child)::after { background: var(--blue); transform-origin: 50% 0; scale: 1 var(--k); }
+    & button { position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; width: 100%; padding: 9px 10px; border-radius: 12px; text-align: left; &:hover b { color: var(--blue); } }
+    & i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid #cbd4e2; border-radius: 50%; background: #fff; color: var(--blue); transition: background .3s, color .3s, border-color .3s, box-shadow .3s; & svg { width: 21px; height: 21px; } }
+    & b { display: block; font: 600 1.1875rem/1.3 var(--head); color: var(--navy); transition: color .3s; } & small { display: block; color: #475467; font-size: 1rem; line-height: 1.45; }
+    & .done i, & .on i { border-color: var(--blue); background: var(--blue); color: #fff; } & .on i { box-shadow: 0 0 0 6px #174ea626; } & .on b { color: var(--blue); }
+  }
+
+  & .aw-show { position: relative; height: var(--show); }
+  & .aw-frame { position: absolute; inset: 0 0 auto; height: var(--pic); visibility: hidden; &.on { visibility: visible; } border-radius: 18px; background: #02061a; overflow: hidden; isolation: isolate; }
+  /* The card covers the last 48px of the frame, so the picture ends a little lower than the trophy's base. */
+  & .aw-pic { position: absolute; top: 0; right: 0; height: calc(100% - 30px); aspect-ratio: 1983 / 793; pointer-events: none; mask: linear-gradient(#000 88%, transparent); }
+  & .aw-zoom { position: absolute; inset: 0; transform-origin: 74% 92%; animation: aw-zoom 16s ease-in-out infinite alternate; & > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; } }
+  & .aw-shine {
+    filter: brightness(1.9) saturate(1.1); /* The second mask keeps the light on the trophy, with soft edges so no box shows on the dark background. */
+    mask: linear-gradient(115deg, transparent 44%, #000 50%, transparent 56%) 100% 0 / 300% 100% no-repeat, radial-gradient(ellipse 6.5% 46% at 74.5% 42%, #000 55%, transparent); mask-composite: intersect; animation: aw-sweep 6s ease-in-out infinite;
+  }
+  & .aw-beams {
+    overflow: hidden; mix-blend-mode: screen;
+    & i { position: absolute; top: -20%; right: 2%; width: 9%; height: 110%; transform-origin: 50% 0; transform: rotate(40deg); background: linear-gradient(#4aa3ff70, transparent 85%); filter: blur(16px); animation: aw-sway 9s ease-in-out infinite alternate; }
+    & i + i { right: -4%; width: 6%; animation-duration: 12s; animation-delay: -5s; }
+  }
+  & .aw-zoom > .aw-spark {
+    inset: auto; left: 78.7%; top: 25.9%; width: 0; height: 0;
+    &::before, &::after { content: ""; position: absolute; left: -46px; top: -1px; width: 92px; height: 2px; background: linear-gradient(90deg, transparent, #fff3c9, transparent); animation: aw-twinkle 3.6s ease-in-out infinite; }
+    &::after { rotate: 90deg; }
+  }
+
+  & .aw-pause { position: absolute; z-index: 1; right: 14px; top: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #ffffff70; border-radius: 50%; background: #02061a99; color: #fff; & svg { width: 18px; height: 18px; } &:hover { background: #ffffff2e; } }
+
+  & .aw-card { --side: 26px; position: absolute; inset: calc(var(--r) * (var(--show) - var(--win))) calc(var(--r) * var(--side)) 0; display: flex; flex-direction: column; border: 1px solid #d9dfe9; border-radius: 14px; background: #fff; box-shadow: 0 26px 50px -30px #102a4370; overflow: hidden; }
+  & .aw-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 15px 28px; border-bottom: 1px solid #e2e7ef; background: #f8f9fd; & b { display: flex; align-items: center; gap: 10px; color: var(--blue); font-weight: 600; } & svg { width: 22px; height: 22px; } & span { color: #475467; font-size: .9375rem; } }
+  & h3 { padding: 20px 28px 4px; font-size: 1.375rem; line-height: 1.3; color: var(--navy); & small { color: #5b6675; font: 400 .9375rem/1 "Inter", "Kannada", sans-serif; letter-spacing: 0; } }
+  &:not(.pinned) .aw-card { transition: opacity .7s, translate .7s, inset .7s; }
+  & .aw-halo { position: absolute; inset: 0; background: radial-gradient(circle at var(--trophy) 34%, #ffd98a8c, transparent 46%); mix-blend-mode: screen; opacity: 0; transition: opacity .8s; pointer-events: none; &.on { opacity: 1; } }
+
+  & .aw-screens { flex: 1; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; }
+  & .aw-screen { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; & > ul { flex: 1; } opacity: 0; visibility: hidden; transform: translateX(28px); transition: opacity .12s, transform .12s, visibility .12s; &.on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s .1s, transform .35s .1s, visibility 0s .1s; } }
+  & .aw-rows { display: grid; grid-auto-rows: 1fr; padding: 2px 28px 16px; font-size: 1.1875rem; & li { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 18px; min-height: 48px; padding-block: 6px; border-bottom: 1px solid #e2e7ef; line-height: 1.3; &:last-child { border: 0; } &::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: var(--blue); transform-origin: 0 50%; scale: var(--k, 0) 1; } } & svg { width: 38px; height: 38px; color: #7d8ba3; transition: color .3s; } & b { font-weight: 600; } & span { color: #5b6675; font-size: .9375rem; } & .on { & svg, & span { color: var(--green); } & span { font-weight: 600; } } }
+  & .aw-win { display: flex; align-items: center; gap: 22px; height: 100%; padding: 14px 28px; & > i { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(140deg, #f7dd97, #cf9a35); color: #3f2a03; & svg { width: 42px; height: 42px; } } & h3 { padding: 2px 0; } & p { margin-bottom: 6px; color: #7a520c; font-weight: 600; } & small { display: block; color: #5b6675; font-size: .9375rem; line-height: 1.4; } }
+  & .aw-chosen { flex-direction: column; justify-content: center; text-align: center; & > i { width: 150px; height: 150px; box-shadow: 0 0 0 14px #d5a45126; & svg { width: 72px; height: 72px; } } & h3 { font-size: 1.75rem; } & p { font-size: 1.1875rem; } }
+  & .aw-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; padding: 0 28px 20px; grid-auto-rows: 1fr; font-size: 1.1875rem; & li { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; min-height: 66px; padding-block: 8px; font-weight: 600; line-height: 1.35; } & li:nth-child(-n + 2) { border-bottom: 1px solid #e2e7ef; } & li { transition: color .3s; } & .on { color: var(--blue); &::after { content: "✓"; position: absolute; right: 0; top: calc(50% - 56px); font-size: 1.5rem; } } & svg { flex: none; width: 60px; height: 60px; stroke: #96640f; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } }
+
+  & .aw-in { opacity: 0; translate: 0 16px; }
+  &.seen .aw-in { opacity: 1; translate: none; transition: opacity .7s var(--d, 0s), translate .7s var(--d, 0s); }
+  &.still { & .aw-zoom, & .aw-zoom *, & .aw-spark::before, & .aw-spark::after, & h2 em { animation-play-state: paused; } }
+
+  .calm & {
+    & .aw-in { opacity: 1; translate: none; }
+    & .aw-shine, & .aw-beams, & canvas, & .aw-spark { display: none; }
+  }
+  .contrast & { background: #fff; & h2 em { background: none; color: #6b4300; } & .aw-lead, & .aw-steps small, & .aw-tag span, & .aw-rows li *, & .aw-win *, & .aw-head span, & h3 small { color: #000; } & .aw-card { border: 2px solid #000; } & .aw-cats svg { stroke: #000; } }
+  .kn & { & h2 { line-height: 1.28; } & .aw-tag { letter-spacing: 0; } }
+
+  @media (min-width: 861px) and (max-height: 820px) {
+    --win: 12.5rem; --show: clamp(420px, 100svh - var(--bar) - 48px, 600px); & .aw-stage { padding-block: 14px; } &.pinned .aw-stage { padding-top: calc(var(--bar) + 10px); }
+    & h2 { margin: 10px 0 8px; font-size: clamp(2rem, 2.9vw, 2.625rem); } & .aw-lead { font-size: 1.0625rem; } & .aw-head { padding-block: 10px; } & h3 { padding-top: 12px; font-size: 1.25rem; } & .aw-cats { padding-bottom: 8px; } & .aw-steps { margin-block: 10px; & li { padding-bottom: 0; } & button { padding-block: 6px; } & small { font-size: .9688rem; } & li::before, & li::after { top: 52px !important; bottom: -6px !important; } }
+  }
+  @media (min-width: 861px) and (max-width: 1100px) { & .aw-stage { gap: 32px; } & .aw-card { --side: 14px; } & .aw-rows, & .aw-win { padding-inline: 18px; } & .aw-win:not(.aw-chosen) > i { width: 60px; height: 60px; } & .aw-cats, & h3, & .aw-head { padding-inline: 18px; } & .aw-cats { column-gap: 14px; font-size: 1rem; } }
+  @media (max-width: 860px) {
+    --show: 34rem; --win: 16rem; --trophy: 60%;
+    & .aw-pause { right: auto; left: 14px; }
+    /* The picture and card sit just above the steps, so a tap on a step changes something in view. */
+    & .aw-stage { display: flex; flex-direction: column; align-items: stretch; gap: 0; min-height: 0; padding-block: 48px; } & .aw-copy { display: contents; } & .aw-show { margin-top: 24px; } & .aw-steps, & .aw-go { order: 1; } & .aw-steps { margin-top: 24px; }
+    & .aw-rows, & .aw-win { padding-inline: 18px; } & .aw-win:not(.aw-chosen) { gap: 16px; & > i { width: 60px; height: 60px; & svg { width: 30px; height: 30px; } } }
+    & h2 { font-size: clamp(2rem, 8.4vw, 2.75rem); } & .aw-pic { right: max(-60px, 50% - 460px); }
+    & .aw-card { --side: 12px; } & .aw-head, & h3 { padding-inline: 18px; } & .aw-cats { column-gap: 14px; padding-inline: 18px; font-size: 1rem; & svg { width: 46px; height: 46px; } }
+  }
+}
+@keyframes aw-zoom { to { transform: scale(1.07); } }
+@keyframes aw-sweep { 0%, 25% { mask-position: 100% 0, 0 0; } 80%, 100% { mask-position: 0 0, 0 0; } }
+@keyframes aw-sway { from { transform: rotate(44deg); } to { transform: rotate(28deg); } }
+@keyframes aw-twinkle { 0%, 100% { transform: scale(.25); opacity: .2; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes aw-sheen { 0%, 35% { background-position: 100% 0; } 75%, 100% { background-position: -20% 0; } }
